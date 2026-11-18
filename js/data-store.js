@@ -5522,8 +5522,55 @@
   }
 
   function setTeacherPin(pin) {
-    getState().teacherPin = pin.trim();
+    getState().teacherPin = String(pin || '').trim();
+    getState().pinUpdatedAt = new Date().toISOString();
     saveDatabase();
+  }
+
+  function isDefaultPin() {
+    return String(getTeacherPin()).trim() === '1234';
+  }
+
+  function getPinLastUpdated() {
+    return getState().pinUpdatedAt || null;
+  }
+
+  function changeTeacherPin(oldPin, newPin, confirmPin) {
+    const currentPin = String(getTeacherPin()).trim();
+    const enteredOld = String(oldPin || '').trim();
+    const enteredNew = String(newPin || '').trim();
+    const enteredConfirm = String(confirmPin || '').trim();
+
+    if (!enteredOld) {
+      return { success: false, message: 'Vui lòng nhập mật khẩu quản trị hiện tại.' };
+    }
+    if (enteredOld !== currentPin) {
+      return { success: false, message: 'Mật khẩu hiện tại không chính xác! Vui lòng thử lại.' };
+    }
+    if (!enteredNew) {
+      return { success: false, message: 'Vui lòng nhập mật khẩu mới.' };
+    }
+    if (enteredNew.length < 4) {
+      return { success: false, message: 'Mật khẩu mới phải có tối thiểu 4 ký tự để đảm bảo an toàn.' };
+    }
+    if (enteredNew.length > 32) {
+      return { success: false, message: 'Mật khẩu mới không được vượt quá 32 ký tự.' };
+    }
+    if (enteredNew !== enteredConfirm) {
+      return { success: false, message: 'Xác nhận mật khẩu mới không trùng khớp! Vui lòng nhập lại.' };
+    }
+
+    getState().teacherPin = enteredNew;
+    getState().pinUpdatedAt = new Date().toISOString();
+    saveDatabase();
+    return { success: true, message: 'Đổi mật khẩu tài khoản Quản trị viên thành công!' };
+  }
+
+  function resetTeacherPinToDefault() {
+    getState().teacherPin = '1234';
+    getState().pinUpdatedAt = new Date().toISOString();
+    saveDatabase();
+    return { success: true, message: 'Đã khôi phục mã PIN về mặc định (1234) thành công!' };
   }
 
   function isPinRequired() {
@@ -5601,6 +5648,10 @@
     importSetFromShareableCode,
     getTeacherPin,
     setTeacherPin,
+    isDefaultPin,
+    getPinLastUpdated,
+    changeTeacherPin,
+    resetTeacherPinToDefault,
     isPinRequired,
     setPinRequired,
     // Học sinh

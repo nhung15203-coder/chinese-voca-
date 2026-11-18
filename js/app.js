@@ -120,8 +120,34 @@ const App = (function () {
     if (banner) banner.classList.add('hidden');
 
     renderRoleStudentOptions();
+    updateRoleTeacherPinDisplay();
     refreshIcons();
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function updateRoleTeacherPinDisplay() {
+    const hintLabel = document.getElementById('roleTeacherPinHintLabel');
+    const infoText = document.getElementById('roleTeacherPinInfoText');
+    const errEl = document.getElementById('roleTeacherPinError');
+    if (errEl) errEl.classList.add('hidden');
+
+    const isDefault = DataStore.isDefaultPin();
+    if (hintLabel) {
+      if (isDefault) {
+        hintLabel.textContent = 'Mặc định: 1234';
+        hintLabel.className = 'text-[10px] text-emerald-700 font-semibold font-mono';
+      } else {
+        hintLabel.textContent = '🔒 Đã đặt mã riêng';
+        hintLabel.className = 'text-[10px] text-indigo-700 font-bold';
+      }
+    }
+    if (infoText) {
+      if (isDefault) {
+        infoText.innerHTML = 'Mã PIN mặc định: <strong class="text-emerald-700 font-mono">1234</strong> (Đổi trong Cài đặt)';
+      } else {
+        infoText.innerHTML = '🔒 Mật khẩu Quản trị đã được bảo mật riêng';
+      }
+    }
   }
 
   function renderRoleStudentOptions() {
@@ -183,6 +209,7 @@ const App = (function () {
   function loginAsTeacher() {
     const input = document.getElementById('roleTeacherPinInput');
     const errEl = document.getElementById('roleTeacherPinError');
+    const errText = document.getElementById('roleTeacherPinErrorText');
     const pin = (input ? input.value : '').trim();
 
     if (DataStore.verifyTeacherPin(pin)) {
@@ -194,6 +221,13 @@ const App = (function () {
       navigateTo('teacher');
     } else {
       if (errEl) errEl.classList.remove('hidden');
+      if (errText) {
+        if (DataStore.isDefaultPin()) {
+          errText.textContent = 'Mã PIN chưa chính xác! Vui lòng thử lại (mặc định là 1234).';
+        } else {
+          errText.textContent = 'Mã PIN chưa chính xác! Nếu quên, bạn có thể bấm "Quên mã PIN?" bên dưới.';
+        }
+      }
       if (input) {
         input.focus();
         input.select();
@@ -1900,10 +1934,40 @@ const App = (function () {
     document.getElementById('cfgRandomOrder').checked = !!s.randomOrder;
     document.getElementById('cfgAllowRetry').value = s.allowRetryCount || 0;
 
-    const pinInput = document.getElementById('cfgTeacherPin');
     const pinCheck = document.getElementById('cfgRequirePin');
-    if (pinInput) pinInput.value = DataStore.getTeacherPin();
     if (pinCheck) pinCheck.checked = DataStore.isPinRequired();
+
+    renderAdminPinSettingsCard();
+  }
+
+  function renderAdminPinSettingsCard() {
+    const badge = document.getElementById('adminPinStatusBadge');
+    const updatedTime = document.getElementById('adminPinUpdatedTime');
+    if (!badge) return;
+
+    const isDefault = DataStore.isDefaultPin();
+    if (isDefault) {
+      badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200';
+      badge.innerHTML = '<i data-lucide="alert-triangle" class="w-3.5 h-3.5 text-amber-600"></i><span>Đang dùng mã mặc định (1234) - Khuyến nghị đổi</span>';
+    } else {
+      badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200';
+      badge.innerHTML = '<i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600"></i><span>Đã thiết lập mã PIN bảo mật riêng</span>';
+    }
+
+    if (updatedTime) {
+      const lastUp = DataStore.getPinLastUpdated();
+      if (lastUp) {
+        try {
+          const d = new Date(lastUp);
+          updatedTime.textContent = `Cập nhật: ${d.toLocaleTimeString('vi-VN', {hour: '2-digit', minute:'2-digit'})} ngày ${d.toLocaleDateString('vi-VN')}`;
+        } catch (e) {
+          updatedTime.textContent = 'Đã cập nhật gần đây';
+        }
+      } else {
+        updatedTime.textContent = isDefault ? 'Chưa thay đổi lần nào' : 'Đã lưu trên thiết bị';
+      }
+    }
+    refreshIcons();
   }
 
   function saveTeacherSettings() {
@@ -1917,16 +1981,198 @@ const App = (function () {
     };
     DataStore.updateSettings(newSettings);
 
-    const pinInput = document.getElementById('cfgTeacherPin');
     const pinCheck = document.getElementById('cfgRequirePin');
-    if (pinInput && pinInput.value.trim()) {
-      DataStore.setTeacherPin(pinInput.value.trim());
-    }
     if (pinCheck) {
       DataStore.setPinRequired(pinCheck.checked);
     }
 
     alert('Đã lưu cấu hình bài kiểm tra thành công!');
+  }
+
+  // ==========================================
+  // QUẢN LÝ MẬT KHẨU & BẢO MẬT ADMIN
+  // ==========================================
+
+  function showChangePinModal() {
+    const cur = document.getElementById('inputCurrentAdminPin');
+    const n = document.getElementById('inputNewAdminPin');
+    const c = document.getElementById('inputConfirmAdminPin');
+    const alertMsg = document.getElementById('changePinAlertMsg');
+    const matchText = document.getElementById('pinMatchStatusText');
+    const strengthBar = document.getElementById('pinStrengthBar');
+    const strengthText = document.getElementById('pinStrengthText');
+
+    if (cur) cur.value = '';
+    if (n) n.value = '';
+    if (c) c.value = '';
+    if (alertMsg) {
+      alertMsg.className = 'hidden';
+      alertMsg.textContent = '';
+    }
+    if (matchText) {
+      matchText.className = 'hidden';
+      matchText.textContent = '';
+    }
+    if (strengthBar) {
+      strengthBar.className = 'h-full w-0 bg-rose-500 transition-all duration-300';
+      strengthBar.style.width = '0%';
+    }
+    if (strengthText) {
+      strengthText.textContent = 'Chưa nhập';
+      strengthText.className = 'text-[10px] font-bold text-slate-400';
+    }
+
+    const modal = document.getElementById('modalChangeAdminPin');
+    if (modal) modal.classList.remove('hidden');
+    refreshIcons();
+    if (cur) setTimeout(() => cur.focus(), 100);
+  }
+
+  function closeChangePinModal() {
+    const modal = document.getElementById('modalChangeAdminPin');
+    if (modal) modal.classList.add('hidden');
+  }
+
+  function toggleInputVisibility(inputId, iconId) {
+    const input = document.getElementById(inputId);
+    const icon = document.getElementById(iconId);
+    if (!input) return;
+    if (input.type === 'password') {
+      input.type = 'text';
+      if (icon) icon.setAttribute('data-lucide', 'eye-off');
+    } else {
+      input.type = 'password';
+      if (icon) icon.setAttribute('data-lucide', 'eye');
+    }
+    refreshIcons();
+  }
+
+  function checkNewPinStrength(val) {
+    const strengthBar = document.getElementById('pinStrengthBar');
+    const strengthText = document.getElementById('pinStrengthText');
+    if (!strengthBar || !strengthText) return;
+
+    const trimmed = (val || '').trim();
+    if (!trimmed) {
+      strengthBar.style.width = '0%';
+      strengthBar.className = 'h-full w-0 bg-slate-300 transition-all duration-300';
+      strengthText.textContent = 'Chưa nhập';
+      strengthText.className = 'text-[10px] font-bold text-slate-400';
+      return;
+    }
+
+    let score = 0;
+    if (trimmed.length >= 4) score += 1;
+    if (trimmed.length >= 6) score += 1;
+    if (/\d/.test(trimmed) && /[a-zA-Z]/.test(trimmed)) score += 1;
+    if (/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(trimmed)) score += 1;
+
+    if (trimmed.length < 4) {
+      strengthBar.style.width = '25%';
+      strengthBar.className = 'h-full bg-rose-500 transition-all duration-300';
+      strengthText.textContent = 'Quá ngắn (< 4 ký tự)';
+      strengthText.className = 'text-[10px] font-bold text-rose-600';
+    } else if (score <= 1) {
+      strengthBar.style.width = '40%';
+      strengthBar.className = 'h-full bg-amber-500 transition-all duration-300';
+      strengthText.textContent = 'Bình thường (4-5 số)';
+      strengthText.className = 'text-[10px] font-bold text-amber-600';
+    } else if (score === 2) {
+      strengthBar.style.width = '75%';
+      strengthBar.className = 'h-full bg-indigo-500 transition-all duration-300';
+      strengthText.textContent = 'Khá tốt';
+      strengthText.className = 'text-[10px] font-bold text-indigo-600';
+    } else {
+      strengthBar.style.width = '100%';
+      strengthBar.className = 'h-full bg-emerald-500 transition-all duration-300';
+      strengthText.textContent = 'Rất mạnh & An toàn';
+      strengthText.className = 'text-[10px] font-bold text-emerald-600';
+    }
+
+    checkPinConfirmationMatch();
+  }
+
+  function checkPinConfirmationMatch() {
+    const newPin = (document.getElementById('inputNewAdminPin')?.value || '').trim();
+    const confirmPin = (document.getElementById('inputConfirmAdminPin')?.value || '').trim();
+    const matchText = document.getElementById('pinMatchStatusText');
+    if (!matchText) return;
+
+    if (!confirmPin) {
+      matchText.classList.add('hidden');
+      return;
+    }
+
+    matchText.classList.remove('hidden');
+    if (newPin === confirmPin) {
+      matchText.className = 'text-[10px] font-bold text-emerald-600 mt-1';
+      matchText.textContent = '✓ Mật khẩu xác nhận trùng khớp!';
+    } else {
+      matchText.className = 'text-[10px] font-bold text-rose-600 mt-1';
+      matchText.textContent = '✗ Mật khẩu xác nhận chưa khớp!';
+    }
+  }
+
+  function submitChangeAdminPin() {
+    const cur = (document.getElementById('inputCurrentAdminPin')?.value || '').trim();
+    const n = (document.getElementById('inputNewAdminPin')?.value || '').trim();
+    const c = (document.getElementById('inputConfirmAdminPin')?.value || '').trim();
+    const alertMsg = document.getElementById('changePinAlertMsg');
+
+    const res = DataStore.changeTeacherPin(cur, n, c);
+
+    if (alertMsg) {
+      alertMsg.classList.remove('hidden');
+      if (res.success) {
+        alertMsg.className = 'px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-800';
+        alertMsg.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i><span>${res.message}</span>`;
+        refreshIcons();
+
+        renderAdminPinSettingsCard();
+        updateRoleTeacherPinDisplay();
+
+        setTimeout(() => {
+          closeChangePinModal();
+        }, 1200);
+      } else {
+        alertMsg.className = 'px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 bg-rose-50 border border-rose-200 text-rose-800';
+        alertMsg.innerHTML = `<i data-lucide="alert-circle" class="w-4 h-4 text-rose-600"></i><span>${res.message}</span>`;
+        refreshIcons();
+      }
+    }
+  }
+
+  function confirmResetAdminPin() {
+    const confirmed = confirm('Bạn có chắc chắn muốn đặt lại mật khẩu Quản trị viên về mặc định là 1234 không?');
+    if (confirmed) {
+      const res = DataStore.resetTeacherPinToDefault();
+      alert(res.message);
+      renderAdminPinSettingsCard();
+      updateRoleTeacherPinDisplay();
+    }
+  }
+
+  function showForgotPinModal() {
+    const modal = document.getElementById('modalForgotPin');
+    if (modal) modal.classList.remove('hidden');
+    refreshIcons();
+  }
+
+  function closeForgotPinModal() {
+    const modal = document.getElementById('modalForgotPin');
+    if (modal) modal.classList.add('hidden');
+  }
+
+  function executeResetAdminPinFromModal() {
+    DataStore.resetTeacherPinToDefault();
+    closeForgotPinModal();
+    updateRoleTeacherPinDisplay();
+    alert('Đã khôi phục mã PIN Quản trị viên về 1234 thành công! Bạn có thể nhập 1234 để đăng nhập ngay bây giờ.');
+    const pinInput = document.getElementById('roleTeacherPinInput');
+    if (pinInput) {
+      pinInput.value = '1234';
+      pinInput.focus();
+    }
   }
 
   // Quản lý học sinh trong giáo viên
@@ -2377,13 +2623,24 @@ const App = (function () {
     exportBackup,
     handleRestoreFile,
     resetToDefaultSample,
-    // Chia sẻ & Bảo mật
+    // Chia sẻ & Bảo mật Mật khẩu Admin
     showShareCurrentSetModal,
     closeShareModal,
     copyShareLink,
     showTeacherPinModal,
     closeTeacherPinModal,
     confirmTeacherPin,
+    showChangePinModal,
+    closeChangePinModal,
+    toggleInputVisibility,
+    checkNewPinStrength,
+    checkPinConfirmationMatch,
+    submitChangeAdminPin,
+    confirmResetAdminPin,
+    showForgotPinModal,
+    closeForgotPinModal,
+    executeResetAdminPinFromModal,
+    updateRoleTeacherPinDisplay,
     shareQuizResultToTeacher,
     closeShareResultModal,
     copyResultToClipboard

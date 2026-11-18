@@ -287,6 +287,28 @@
         resComplex.words[1].hanzi === '老师'
       );
 
+      // 31. Bảo mật Admin: Đổi mật khẩu có xác thực mật khẩu cũ và độ dài tối thiểu
+      const changeFail1 = DataStore.changeTeacherPin('wrong_pin', '5678', '5678');
+      const changeFail2 = DataStore.changeTeacherPin('1234', '12', '12'); // quá ngắn
+      const changeFail3 = DataStore.changeTeacherPin('1234', '5678', '9999'); // không khớp
+      const changeSuccess = DataStore.changeTeacherPin('1234', 'admin2026', 'admin2026');
+      assert('31. Bảo mật Admin: Kiểm tra chặt chẽ đổi mật khẩu (Mật khẩu cũ, Độ dài, Khớp xác nhận)', 
+        !changeFail1.success && 
+        !changeFail2.success && 
+        !changeFail3.success && 
+        changeSuccess.success && 
+        DataStore.verifyTeacherPin('admin2026') && 
+        !DataStore.isDefaultPin()
+      );
+
+      // 32. Bảo mật Admin: Khôi phục mật khẩu về mặc định (1234)
+      const resetRes = DataStore.resetTeacherPinToDefault();
+      assert('32. Bảo mật Admin: Khôi phục mã PIN về mặc định (1234) thành công', 
+        resetRes.success && 
+        DataStore.getTeacherPin() === '1234' && 
+        DataStore.isDefaultPin()
+      );
+
       // Reset về trạng thái sạch sau kiểm thử
       DataStore.logout();
 
