@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hướng Dẫn Đưa Trang Web Lên Mạng & Chia Sẻ Cho Học Sinh</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-50 text-slate-800 p-4 sm:p-8 max-w-4xl mx-auto space-y-6">
+
+  <!-- Header -->
+  <div class="bg-gradient-to-r from-emerald-600 to-indigo-700 rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div>
+      <div class="inline-flex items-center gap-2 bg-white/20 px-3 py-1 rounded-full text-xs font-semibold text-emerald-100 mb-2">
+        100% Miễn Phí Vĩnh Viễn • Không Cần Biết Lập Trình
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-black tracking-tight">
+        Hướng Dẫn Đưa Web Lên Mạng & Chia Sẻ Cho Học Sinh
+      </h1>
+      <p class="text-xs text-emerald-100 mt-1">Dành cho Thầy/Cô muốn chia sẻ bài học tiếng Trung qua Zalo, Facebook hoặc quét mã QR</p>
+    </div>
+    <div>
+      <a href="index.html" class="px-5 py-3 bg-white text-emerald-800 font-extrabold text-xs rounded-xl shadow-lg hover:bg-emerald-50 transition inline-flex items-center gap-2 whitespace-nowrap">
+        Vào Phần Mềm ➜
+      </a>
+    </div>
+  </div>
+
+  <!-- CÁCH 1: Netlify Drop -->
+  <div class="bg-white rounded-3xl p-6 border-2 border-emerald-500 shadow-md space-y-4">
+    <div class="flex items-center justify-between">
+      <span class="bg-emerald-100 text-emerald-800 font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider">
+        Cách 1: Nhanh nhất (30 giây có link ngay) ⭐
+      </span>
+      <span class="text-xs text-slate-400 font-semibold">Khuyên dùng cho giáo viên</span>
+    </div>
+
+    <h2 class="text-xl font-extrabold text-slate-900">
+      Kéo thả thư mục lên Netlify Drop (Không cần cài đặt, không cần đăng ký)
+    </h2>
+    <p class="text-xs text-slate-600 leading-relaxed">
+      Netlify cung cấp dịch vụ lưu trữ trang web miễn phí vĩnh viễn chỉ bằng thao tác kéo thả chuột đơn giản:
+    </p>
+
+    <div class="space-y-3 text-xs">
+      <div class="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-200 space-y-2">
+        <div class="flex items-center gap-2 font-bold text-emerald-900">
+          <span class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs">1</span>
+          <span>Truy cập trang web kéo thả của Netlify:</span>
+        </div>
+        <p class="pl-8 text-slate-700">Mở trình duyệt web và vào đường link: <a href="https://app.netlify.com/drop" target="_blank" class="font-bold text-emerald-700 underline text-sm">https://app.netlify.com/drop</a></p>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-200 space-y-2">
+        <div class="flex items-center gap-2 font-bold text-emerald-900">
+          <span class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs">2</span>
+          <span>Kéo và thả thư mục phần mềm:</span>
+        </div>
+        <p class="pl-8 text-slate-700">Mở ổ đĩa máy tính, nhấn giữ chuột vào thư mục <code class="bg-white px-2 py-0.5 rounded font-mono border border-emerald-200 font-bold">phần mềm kiểm tra từ vựng</code> và <strong>kéo thả vào vòng tròn trên trang Netlify Drop</strong>.</p>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-200 space-y-2">
+        <div class="flex items-center gap-2 font-bold text-emerald-900">
+          <span class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs">3</span>
+          <span>Nhận đường link website cho lớp học:</span>
+        </div>
+        <p class="pl-8 text-slate-700">Chỉ sau khoảng 10 giây, trang web sẽ hiển thị một đường link trực tuyến (ví dụ: <code class="bg-white px-2 py-0.5 rounded font-mono text-indigo-700 font-bold">https://chinese-vocab-12345.netlify.app</code>). Thầy/Cô chỉ cần gửi link này vào nhóm Zalo lớp là học sinh mở ra học được ngay trên điện thoại di động!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CÁC TÍNH NĂNG CHIA SẺ TRONG PHẦN MỀM -->
+  <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+    <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+      <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-xs font-bold">★</span>
+      Các Tính Năng Chia Sẻ Thông Minh Đã Được Tích Hợp
+    </h3>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+      <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+        <h4 class="font-bold text-indigo-700 text-sm flex items-center gap-1.5">
+          <span>🔗 Chia sẻ bài học qua Link & Mã QR</span>
+        </h4>
+        <p class="text-slate-600 leading-relaxed">
+          Cạnh tên mỗi bộ bài học có nút <strong>"Chia sẻ bài học"</strong>. Bấm vào để lấy link gửi Zalo hoặc chiếu mã QR lớn lên bảng cho cả lớp quét điện thoại vào học.
+        </p>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+        <h4 class="font-bold text-indigo-700 text-sm flex items-center gap-1.5">
+          <span>🔒 Khóa Giáo viên bằng mã PIN</span>
+        </h4>
+        <p class="text-slate-600 leading-relaxed">
+          Vào mục Cài đặt bật tính năng <strong>Khóa bằng mã PIN</strong> (mặc định: <code>1234</code>) để học sinh không thể vào chỉnh sửa hoặc xóa mất bộ từ của giáo viên.
+        </p>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+        <h4 class="font-bold text-emerald-700 text-sm flex items-center gap-1.5">
+          <span>📱 Tối ưu hoàn hảo cho Điện thoại</span>
+        </h4>
+        <p class="text-slate-600 leading-relaxed">
+          Giao diện tự động co giãn đẹp mắt trên iPhone, iPad, Android. Có sẵn bàn phím ảo Pinyin để học sinh bấm dấu nhanh trên màn hình cảm ứng.
+        </p>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+        <h4 class="font-bold text-emerald-700 text-sm flex items-center gap-1.5">
+          <span>📋 Gửi kết quả về Zalo cho Giáo viên</span>
+        </h4>
+        <p class="text-slate-600 leading-relaxed">
+          Sau khi thi xong, học sinh bấm nút <strong>"Gửi kết quả cho Thầy/Cô (Zalo)"</strong> để gửi ngay bảng điểm chi tiết kèm danh sách từ làm sai cho cô giáo.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CÁCH 2: Chia sẻ trong mạng nội bộ lớp học -->
+  <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-3 text-xs">
+    <h3 class="text-base font-bold text-slate-900">
+      Cách 2: Chia sẻ trực tiếp trong lớp học (Mạng Wi-Fi nội bộ không cần Internet)
+    </h3>
+    <p class="text-slate-600 leading-relaxed">
+      Nếu Thầy/Cô dạy trực tiếp trên lớp và máy tính cùng điện thoại học sinh kết nối chung một mạng Wi-Fi:
+    </p>
+    <div class="p-3.5 bg-amber-50 border border-amber-200 rounded-xl text-amber-900">
+      Chỉ cần nhấp đúp chuột vào tệp: <strong><code>CHIA_SE_MANG_NOI_BO.bat</code></strong>. Màn hình sẽ hiện địa chỉ IP (ví dụ: <code>http://192.168.1.15:8080</code>) để học sinh mở trên điện thoại vào học ngay lập tức.
+    </div>
+  </div>
+
+  <div class="text-center pt-2">
+    <a href="index.html" class="px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm rounded-2xl shadow-xl shadow-indigo-200 transition inline-flex items-center gap-2">
+      Mở Phần Mềm Ngay ➜
+    </a>
+  </div>
+
+</body>
+</html>

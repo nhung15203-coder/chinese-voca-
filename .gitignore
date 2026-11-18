@@ -1,0 +1,17 @@
+# Hệ điều hành & file tạm
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Trình soạn thảo & IDE
+.vscode/
+.idea/
+*.suo
+*.user
+*.sublime-project
+*.sublime-workspace
+
+# Log & file tạm thời
+*.log
+tmp/
+temp/
