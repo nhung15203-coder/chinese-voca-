@@ -366,7 +366,15 @@
         typeof AudioService.isSpeechRecognitionSupported === 'function'
       );
 
-      // Reset về trạng thái sạch sau kiểm thử
+      // 39. Quyền truy cập Micro & Trợ lý cấp quyền (Microphone Permission Support)
+      assert('39. Quyền Micro (Microphone Permission): Có hàm xin quyền & cấp quyền an toàn',
+        typeof AudioService !== 'undefined' &&
+        typeof AudioService.requestMicrophoneAccess === 'function' &&
+        typeof AudioService.startSpeechRecognition === 'function' &&
+        typeof AudioService.startAudioRecording === 'function'
+      );
+
+    // Reset về trạng thái sạch sau kiểm thử
       DataStore.logout();
 
       // Tổng kết

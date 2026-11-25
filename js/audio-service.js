@@ -286,7 +286,8 @@
 
       recognition.onerror = (event) => {
         console.warn('Lỗi SpeechRecognition:', event.error);
-        if (onError) onError(event.error);
+        const isNotAllowed = (event.error === 'not-allowed');
+        if (onError) onError({ isNotAllowed, error: event.error });
       };
 
       recognition.onend = () => {
@@ -366,10 +367,11 @@
       })
       .catch(err => {
         console.warn('Lỗi getUserMedia:', err);
-        const errMsg = err.name === 'NotAllowedError' 
+        const isNotAllowed = (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError');
+        const errMsg = isNotAllowed 
           ? 'Chưa được cấp quyền truy cập Micro. Hãy bấm Cho phép (Allow) trên thanh địa chỉ trình duyệt nhé!' 
           : (err.message || 'Lỗi kết nối Micro.');
-        if (onError) onError(errMsg);
+        if (onError) onError({ isNotAllowed, message: errMsg, raw: err });
       });
   }
 
@@ -404,6 +406,21 @@
   }
 
 
+  /**
+   * Yêu cầu người dùng cấp quyền truy cập Micro trực tiếp
+   */
+  function requestMicrophoneAccess() {
+    if (typeof navigator === 'undefined' || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      return Promise.reject(new Error('Trình duyệt không hỗ trợ truy cập Micro qua getUserMedia.'));
+    }
+    return navigator.mediaDevices.getUserMedia({ audio: true })
+      .then(stream => {
+        // Dừng tracks ngay sau khi kiểm tra cấp quyền thành công
+        stream.getTracks().forEach(track => track.stop());
+        return true;
+      });
+  }
+
   return {
     speakChinese,
     stopSpeaking,
@@ -416,6 +433,7 @@
     stopSpeechRecognition,
     startAudioRecording,
     stopAudioRecording,
-    playRecordedVoice
+    playRecordedVoice,
+    requestMicrophoneAccess
   };
 });

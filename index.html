@@ -1040,6 +1040,13 @@
               </p>
             </div>
 
+            <div>
+              <button type="button" onclick="App.showMicPermissionModal()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] font-semibold transition border border-slate-200 shadow-2xs cursor-pointer">
+                <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-amber-500"></i>
+                <span>Chưa cấp quyền Micro hoặc lỗi thu âm? Xem hướng dẫn bật</span>
+              </button>
+            </div>
+
             <!-- Văn bản nhận diện được thời gian thực -->
             <div id="dictLiveTranscriptBox" class="hidden bg-white rounded-2xl p-4 border border-rose-200 shadow-2xs text-left space-y-1">
               <span class="text-[11px] font-bold text-rose-600 uppercase tracking-wider block">Giọng nói nhận diện được:</span>
@@ -2155,7 +2162,95 @@
     </div>
   </div>
 
-  <!-- SCRIPTS -->
+  <!-- Modal: Hướng Dẫn & Cấp Quyền Truy Cập Micro (Microphone Permission) -->
+<div id="modalMicPermission" class="hidden fixed inset-0 z-50 flex items-center justify-center modal-backdrop p-4">
+  <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4 animate-in fade-in zoom-in duration-200 border border-slate-100">
+    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center border border-rose-100 shadow-sm">
+          <i data-lucide="mic" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="font-black text-slate-900 text-base">Cấp Quyền Sử Dụng Micro (Microphone)</h3>
+          <p class="text-[11px] text-slate-400">Kích hoạt để luyện nói & chấm điểm phát âm tiếng Trung</p>
+        </div>
+      </div>
+      <button onclick="App.closeMicPermissionModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition cursor-pointer">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <!-- Cảnh báo nếu đang mở bằng file:// -->
+    <div id="micProtocolAlert" class="hidden p-3.5 bg-amber-50 rounded-2xl border border-amber-200 text-amber-900 text-xs space-y-2">
+      <div class="flex items-center gap-2 font-bold text-amber-900">
+        <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600"></i>
+        <span>Bạn đang mở trực tiếp từ tệp (file:///...)</span>
+      </div>
+      <p class="leading-relaxed">
+        Trình duyệt (Chrome / Cốc Cốc / Edge) mặc định sẽ <strong>khóa Micro</strong> đối với các trang mở trực tiếp từ ổ cứng máy tính vì chính sách bảo mật trình duyệt.
+      </p>
+      <div class="p-2.5 bg-white/80 rounded-xl border border-amber-200/80 font-semibold text-slate-800">
+        👉 <strong>Cách bật Micro 100% cực nhanh:</strong> Hãy nhấp đúp file <strong class="text-indigo-600">KHOI_DONG.bat</strong> trong thư mục phần mềm (sẽ tự động chạy máy chủ nội bộ <code class="text-indigo-600 font-mono">http://localhost:8080</code>) rồi bấm <strong>"Cho phép" (Allow)</strong> khi trình duyệt hỏi!
+      </div>
+    </div>
+
+    <!-- Hướng dẫn bật quyền trên trình duyệt -->
+    <div class="space-y-2.5 text-xs text-slate-600">
+      <div class="font-bold text-slate-800 flex items-center gap-1.5 text-xs">
+        <i data-lucide="help-circle" class="w-4 h-4 text-indigo-600"></i>
+        <span>Các bước bật quyền Micro trong 5 giây:</span>
+      </div>
+
+      <div class="grid grid-cols-1 gap-2">
+        <div class="flex items-start gap-2.5 p-2.5 bg-slate-50 rounded-2xl border border-slate-100">
+          <span class="w-5 h-5 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold text-[11px] shrink-0">1</span>
+          <div class="space-y-0.5">
+            <p class="font-bold text-slate-800">Nhìn lên thanh địa chỉ trên cùng của trình duyệt</p>
+            <p class="text-slate-500 text-[11px]">Bấm vào biểu tượng <strong>Ổ khóa 🔒</strong> (hoặc biểu tượng <strong>Tùy chỉnh trang web</strong> / <strong>Micro gạch chéo 🚫🎙️</strong> ngay cạnh URL).</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-2.5 p-2.5 bg-slate-50 rounded-2xl border border-slate-100">
+          <span class="w-5 h-5 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold text-[11px] shrink-0">2</span>
+          <div class="space-y-0.5">
+            <p class="font-bold text-slate-800">Chuyển Microphone sang "Cho phép" (Allow)</p>
+            <p class="text-slate-500 text-[11px]">Gạt công tắc hoặc chọn menu thả xuống đổi từ <strong>Chặn (Block)</strong> sang <strong>Cho phép (Allow)</strong>.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-2.5 p-2.5 bg-slate-50 rounded-2xl border border-slate-100">
+          <span class="w-5 h-5 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold text-[11px] shrink-0">3</span>
+          <div class="space-y-0.5">
+            <p class="font-bold text-slate-800">Bấm thử lại hoặc nhấn F5 tải lại</p>
+            <p class="text-slate-500 text-[11px]">Bấm nút <strong>"Kiểm tra & Cấp quyền Micro"</strong> bên dưới để hệ thống kích hoạt trực tiếp.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trạng thái phản hồi kiểm tra -->
+    <div id="micStatusFeedback" class="hidden p-3 rounded-2xl text-xs font-semibold"></div>
+
+    <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+      <button type="button" onclick="App.openLocalhostServer()" class="px-3.5 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs rounded-xl transition flex items-center gap-1.5 shadow-sm cursor-pointer">
+        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+        <span>Mở qua Localhost (Khuyên dùng)</span>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="App.closeMicPermissionModal()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs rounded-xl transition cursor-pointer">
+          Đóng
+        </button>
+        <button type="button" id="btnRequestMicDirectly" onclick="App.requestMicPermissionDirectly()" class="px-4 py-2 bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-700 hover:to-pink-700 text-white font-bold text-xs rounded-xl transition flex items-center gap-1.5 shadow-md shadow-rose-200 cursor-pointer">
+          <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+          <span>Kiểm tra & Cấp quyền</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCRIPTS -->
   <script src="js/xlsx.full.min.js"></script>
   <script src="js/qrcode-helper.js"></script>
   <script src="js/pinyin-utils.js"></script>

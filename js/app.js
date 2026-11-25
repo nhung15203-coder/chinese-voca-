@@ -1634,8 +1634,20 @@ const App = (function () {
       transcriptText.textContent = 'Đang thu âm giọng nói...';
     }
 
+    // Nếu mở từ file://, chủ động cảnh báo để người dùng mở qua Localhost
+    if (window.location.protocol === 'file:') {
+      showMicPermissionModal(true);
+    }
+
     // Bắt đầu ghi âm qua MediaRecorder (để học sinh nghe lại giọng)
-    AudioService.startAudioRecording();
+    AudioService.startAudioRecording({
+      onError: (err) => {
+        console.warn('startAudioRecording error:', err);
+        if (err && err.isNotAllowed) {
+          showMicPermissionModal();
+        }
+      }
+    });
 
     // Bắt đầu nhận diện giọng nói tiếng Trung
     AudioService.startSpeechRecognition({
@@ -1649,9 +1661,18 @@ const App = (function () {
       },
       onError: (err) => {
         console.warn('SpeechRecognition error:', err);
-        if (statusText) {
-          statusText.innerHTML = `<span class="text-amber-700 font-bold">Chưa nhận diện rõ giọng nói. Bạn hãy kiểm tra lại Micro nhé!</span>`;
+        const isNotAllowed = (err === 'not-allowed') || (err && (err.isNotAllowed || err.error === 'not-allowed'));
+        if (isNotAllowed) {
+          showMicPermissionModal();
+          if (statusText) {
+            statusText.innerHTML = `<span class="text-rose-600 font-bold flex items-center justify-center gap-1.5"><i data-lucide="alert-triangle" class="w-4 h-4"></i> Chưa cấp quyền Micro! Bấm vào nút bên dưới để cấp quyền.</span>`;
+          }
+        } else {
+          if (statusText) {
+            statusText.innerHTML = `<span class="text-amber-700 font-bold">Chưa nhận diện rõ giọng nói. Bạn hãy kiểm tra lại Micro nhé!</span>`;
+          }
         }
+        refreshIcons();
       },
       onEnd: () => {
         if (isSpeakingRecording) {
@@ -3145,6 +3166,79 @@ const App = (function () {
     init();
   }
 
+  // ==========================================
+  // HƯỚNG DẪN & CẤP QUYỀN MICRO (MICROPHONE PERMISSION)
+  // ==========================================
+
+  function showMicPermissionModal(forceProtocolAlert = false) {
+    const modal = document.getElementById('modalMicPermission');
+    if (!modal) return;
+    const alertEl = document.getElementById('micProtocolAlert');
+    const isFileProtocol = (window.location.protocol === 'file:') || forceProtocolAlert;
+    if (alertEl) {
+      if (isFileProtocol) {
+        alertEl.classList.remove('hidden');
+      } else {
+        alertEl.classList.add('hidden');
+      }
+    }
+    const feedbackEl = document.getElementById('micStatusFeedback');
+    if (feedbackEl) {
+      feedbackEl.classList.add('hidden');
+      feedbackEl.textContent = '';
+    }
+    modal.classList.remove('hidden');
+    refreshIcons();
+  }
+
+  function closeMicPermissionModal() {
+    const modal = document.getElementById('modalMicPermission');
+    if (modal) modal.classList.add('hidden');
+  }
+
+  function openLocalhostServer() {
+    window.location.href = 'http://localhost:8080';
+  }
+
+  function requestMicPermissionDirectly() {
+    const btn = document.getElementById('btnRequestMicDirectly');
+    const feedbackEl = document.getElementById('micStatusFeedback');
+    if (btn) btn.disabled = true;
+
+    if (feedbackEl) {
+      feedbackEl.classList.remove('hidden');
+      feedbackEl.className = 'p-3 rounded-2xl text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 flex items-center gap-2';
+      feedbackEl.innerHTML = '<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> Đang kết nối yêu cầu quyền Micro từ trình duyệt...';
+      refreshIcons();
+    }
+
+    AudioService.requestMicrophoneAccess()
+      .then(() => {
+        if (feedbackEl) {
+          feedbackEl.className = 'p-3 rounded-2xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 flex items-center gap-2';
+          feedbackEl.innerHTML = '<i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i> Cấp quyền Micro thành công! Micro đã sẵn sàng.';
+          refreshIcons();
+        }
+        showToast('✅ Đã cấp quyền Micro thành công! Bạn có thể luyện nói ngay.');
+        setTimeout(() => {
+          closeMicPermissionModal();
+          if (btn) btn.disabled = false;
+        }, 1200);
+      })
+      .catch((err) => {
+        if (btn) btn.disabled = false;
+        if (feedbackEl) {
+          feedbackEl.className = 'p-3 rounded-2xl text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200 flex items-start gap-2';
+          const isFile = (window.location.protocol === 'file:');
+          const msg = isFile 
+            ? 'Không thể bật Micro trực tiếp trên file://. Vui lòng bấm "Mở qua Localhost" hoặc chạy KHOI_DONG.bat!'
+            : 'Trình duyệt đang chặn Micro. Bạn hãy bấm vào biểu tượng Ổ khóa 🔒 ở góc trái thanh địa chỉ để chuyển sang "Cho phép" (Allow)!';
+          feedbackEl.innerHTML = `<i data-lucide="alert-circle" class="w-4 h-4 text-rose-600 shrink-0 mt-0.5"></i> <div>${msg}</div>`;
+          refreshIcons();
+        }
+      });
+  }
+
   return {
     init,
     navigateTo,
@@ -3254,6 +3348,10 @@ const App = (function () {
     insertDictationPinyinChar,
     // Luyện nói lại câu mẫu (Speaking Practice)
     toggleSpeakingRecording,
-    playRecordedStudentVoice
+    playRecordedStudentVoice,
+    showMicPermissionModal,
+    closeMicPermissionModal,
+    openLocalhostServer,
+    requestMicPermissionDirectly
   };
 })();

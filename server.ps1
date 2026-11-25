@@ -25,7 +25,8 @@ Start-Process "http://localhost:$port"
 # Dùng Python nếu có, hoặc .NET HttpListener
 try {
     $listener = New-Object System.Net.HttpListener
-    $listener.Prefixes.Add("http://*:$port/")
+    $listener.Prefixes.Add("http://localhost:$port/")
+    $listener.Prefixes.Add("http://127.0.0.1:$port/")
     $listener.Start()
 
     while ($listener.IsListening) {
