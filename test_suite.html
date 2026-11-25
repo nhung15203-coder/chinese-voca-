@@ -62,6 +62,7 @@
   <script src="js/xlsx.full.min.js"></script>
   <script src="js/pinyin-utils.js"></script>
   <script src="js/srs-engine.js"></script>
+  <script src="js/audio-service.js"></script>
   <script src="js/dictation-engine.js"></script>
   <script src="js/data-store.js"></script>
 
@@ -352,6 +353,17 @@
       const evalPinyinNumbered = DictationEngine.evaluateAnswer('ni3 hao3', 'nǐ hǎo', 'pinyin');
       assert('37. Dictation Engine: So khớp Pinyin chuẩn xác, nhận diện tự động số thanh (ni3 hao3 -> nǐ hǎo)',
         evalPinyinPerfect.accuracy === 100 && evalPinyinNumbered.accuracy === 100
+      );
+
+      // 38. Luyện Nói Lại (Speaking & Shadowing): Chấm điểm phát âm và đối chiếu giọng nói
+      const evalSpeechPerfect = DictationEngine.evaluateSpeechAnswer('很高兴认识你', '很高兴认识你');
+      const evalSpeechMissing = DictationEngine.evaluateSpeechAnswer('很高兴', '很高兴认识你');
+      assert('38. Luyện Nói Lại (Shadowing): Nhận diện giọng nói, so khớp phát âm và tính điểm chuẩn xác',
+        evalSpeechPerfect.accuracy === 100 &&
+        evalSpeechPerfect.feedbackMessage.includes('Phát âm xuất sắc') &&
+        evalSpeechMissing.accuracy < 100 &&
+        typeof AudioService !== 'undefined' &&
+        typeof AudioService.isSpeechRecognitionSupported === 'function'
       );
 
       // Reset về trạng thái sạch sau kiểm thử

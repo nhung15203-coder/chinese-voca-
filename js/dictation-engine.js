@@ -640,6 +640,54 @@
     return [];
   }
 
+  /**
+   * ĐÁNH GIÁ VÀ CHẤM ĐIỂM PHÁT ÂM (LUYỆN NÓI LẠI / SHADOWING)
+   * @param {string} spokenText - Văn bản nhận diện được từ giọng nói học sinh
+   * @param {string} targetHanzi - Câu chữ Hán chuẩn được cho
+   * @returns {Object} { accuracy, feedbackMessage, diffHtml, spokenText, targetHanzi }
+   */
+  function evaluateSpeechAnswer(spokenText, targetHanzi) {
+    const rawSpoken = (spokenText || '').trim();
+    const rawTarget = (targetHanzi || '').trim();
+
+    const cleanSpoken = cleanPunctuation(rawSpoken);
+    const cleanTarget = cleanPunctuation(rawTarget);
+
+    if (!cleanSpoken) {
+      return {
+        accuracy: 0,
+        isPerfect: false,
+        totalChars: cleanTarget.length,
+        correctChars: 0,
+        diffHtml: `<span class="text-rose-600 italic">Chưa nhận diện được giọng nói. Hãy nói to và rõ hơn nhé!</span>`,
+        feedbackMessage: 'Chưa thu được giọng nói. Bạn hãy kiểm tra lại Micro và nói to rõ hơn nhé!',
+        spokenText: ''
+      };
+    }
+
+    // Tận dụng thuật toán LCS từ evaluateHanziAnswer
+    const result = evaluateHanziAnswer(cleanSpoken, cleanTarget);
+
+    let speechFeedback = 'Hãy nghe lại câu mẫu và nói lại thật rõ từng âm tiết nhé!';
+    if (result.accuracy === 100) {
+      speechFeedback = 'Phát âm xuất sắc! Rất chuẩn âm điệu người bản xứ! (发音非常标准 🎉)';
+    } else if (result.accuracy >= 80) {
+      speechFeedback = 'Rất tốt! Bạn phát âm rõ ràng, chuẩn xác gần như toàn bộ câu!';
+    } else if (result.accuracy >= 60) {
+      speechFeedback = 'Khá tốt! Hãy chú ý phát âm rõ hơn các từ bị bôi đỏ nhé.';
+    }
+
+    return {
+      accuracy: result.accuracy,
+      isPerfect: result.isPerfect,
+      totalChars: result.totalChars,
+      correctChars: result.correctChars,
+      diffHtml: result.diffHtml,
+      feedbackMessage: speechFeedback,
+      spokenText: rawSpoken
+    };
+  }
+
   return {
     TOPICS,
     LEVELS,
@@ -653,6 +701,7 @@
     cleanPunctuation,
     cleanPinyin,
     evaluateAnswer,
+    evaluateSpeechAnswer,
     saveDictationResult,
     getDictationHistory
   };

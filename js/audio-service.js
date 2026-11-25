@@ -217,11 +217,205 @@
     }
   }
 
+  // ==========================================
+  // NHẬN DIỆN VÀ GHI ÂM GIỌNG NÓI HỌC SINH (SPEAKING / SHADOWING)
+  // ==========================================
+
+  let activeRecognition = null;
+  let isRecognizing = false;
+
+  let mediaRecorder = null;
+  let audioChunks = [];
+  let recordedAudioBlob = null;
+  let recordedAudioUrl = null;
+  let isRecording = false;
+
+  /**
+   * Kiểm tra xem trình duyệt có hỗ trợ Web Speech Recognition không
+   */
+  function isSpeechRecognitionSupported() {
+    return Boolean(
+      (typeof window !== 'undefined') &&
+      (window.SpeechRecognition || window.webkitSpeechRecognition)
+    );
+  }
+
+  /**
+   * Bắt đầu nhận diện giọng nói tiếng Trung của học sinh
+   */
+  function startSpeechRecognition(options = {}) {
+    const { lang = 'zh-CN', onResult, onError, onEnd, onStart } = options;
+
+    if (!isSpeechRecognitionSupported()) {
+      if (onError) onError('Trình duyệt hiện tại không hỗ trợ Web Speech Recognition.');
+      return null;
+    }
+
+    try {
+      stopSpeechRecognition();
+      const SpeechRecognitionClass = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const recognition = new SpeechRecognitionClass();
+      recognition.lang = lang || 'zh-CN';
+      recognition.continuous = false;
+      recognition.interimResults = true;
+      recognition.maxAlternatives = 1;
+
+      recognition.onstart = () => {
+        isRecognizing = true;
+        if (onStart) onStart();
+      };
+
+      recognition.onresult = (event) => {
+        let interimTranscript = '';
+        let finalTranscript = '';
+        for (let i = event.resultIndex; i < event.results.length; ++i) {
+          if (event.results[i].isFinal) {
+            finalTranscript += event.results[i][0].transcript;
+          } else {
+            interimTranscript += event.results[i][0].transcript;
+          }
+        }
+        if (onResult) {
+          onResult({
+            finalTranscript: finalTranscript.trim(),
+            interimTranscript: interimTranscript.trim(),
+            transcript: (finalTranscript || interimTranscript).trim()
+          });
+        }
+      };
+
+      recognition.onerror = (event) => {
+        console.warn('Lỗi SpeechRecognition:', event.error);
+        if (onError) onError(event.error);
+      };
+
+      recognition.onend = () => {
+        isRecognizing = false;
+        activeRecognition = null;
+        if (onEnd) onEnd();
+      };
+
+      recognition.start();
+      activeRecognition = recognition;
+      return recognition;
+    } catch (e) {
+      console.warn('Không thể khởi chạy SpeechRecognition:', e);
+      if (onError) onError(e.message || 'Lỗi khởi động micro');
+      return null;
+    }
+  }
+
+  /**
+   * Dừng nhận diện giọng nói
+   */
+  function stopSpeechRecognition() {
+    if (activeRecognition) {
+      try {
+        activeRecognition.stop();
+      } catch (e) {
+        // Ignore
+      }
+      activeRecognition = null;
+    }
+    isRecognizing = false;
+  }
+
+  /**
+   * Bắt đầu ghi âm giọng nói qua MediaRecorder để học sinh tự nghe lại
+   */
+  function startAudioRecording(options = {}) {
+    const { onStart, onStop, onError } = options;
+
+    if (typeof navigator === 'undefined' || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      if (onError) onError('Trình duyệt không hỗ trợ truy cập Micro ghi âm.');
+      return;
+    }
+
+    audioChunks = [];
+    recordedAudioBlob = null;
+    if (recordedAudioUrl) {
+      try { URL.revokeObjectURL(recordedAudioUrl); } catch (e) {}
+      recordedAudioUrl = null;
+    }
+
+    navigator.mediaDevices.getUserMedia({ audio: true })
+      .then(stream => {
+        try {
+          mediaRecorder = new MediaRecorder(stream);
+          mediaRecorder.ondataavailable = (e) => {
+            if (e.data && e.data.size > 0) {
+              audioChunks.push(e.data);
+            }
+          };
+          mediaRecorder.onstop = () => {
+            isRecording = false;
+            stream.getTracks().forEach(track => track.stop());
+            if (audioChunks.length > 0) {
+              recordedAudioBlob = new Blob(audioChunks, { type: 'audio/webm;codecs=opus' });
+              recordedAudioUrl = URL.createObjectURL(recordedAudioBlob);
+            }
+            if (onStop) onStop(recordedAudioUrl);
+          };
+          mediaRecorder.start();
+          isRecording = true;
+          if (onStart) onStart();
+        } catch (err) {
+          stream.getTracks().forEach(track => track.stop());
+          if (onError) onError(err.message || 'Không thể ghi âm.');
+        }
+      })
+      .catch(err => {
+        console.warn('Lỗi getUserMedia:', err);
+        const errMsg = err.name === 'NotAllowedError' 
+          ? 'Chưa được cấp quyền truy cập Micro. Hãy bấm Cho phép (Allow) trên thanh địa chỉ trình duyệt nhé!' 
+          : (err.message || 'Lỗi kết nối Micro.');
+        if (onError) onError(errMsg);
+      });
+  }
+
+  /**
+   * Dừng ghi âm giọng nói
+   */
+  function stopAudioRecording() {
+    if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+      try {
+        mediaRecorder.stop();
+      } catch (e) {
+        // Ignore
+      }
+    }
+    isRecording = false;
+  }
+
+  /**
+   * Phát lại giọng của học sinh vừa ghi âm
+   */
+  function playRecordedVoice(onEnd = null) {
+    if (!recordedAudioUrl) return false;
+    try {
+      const audio = new Audio(recordedAudioUrl);
+      if (onEnd) audio.onended = onEnd;
+      audio.play();
+      return true;
+    } catch (e) {
+      console.warn('Không thể phát lại giọng đã ghi:', e);
+      return false;
+    }
+  }
+
+
   return {
     speakChinese,
     stopSpeaking,
     playCorrectSound,
     playWrongSound,
-    playCompletionFanfare
+    playCompletionFanfare,
+    // Tính năng nhận diện và ghi âm giọng nói (Luyện Nói / Shadowing)
+    isSpeechRecognitionSupported,
+    startSpeechRecognition,
+    stopSpeechRecognition,
+    startAudioRecording,
+    stopAudioRecording,
+    playRecordedVoice
   };
 });

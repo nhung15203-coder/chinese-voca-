@@ -160,24 +160,35 @@ Học sinh chỉ cần nhấp chuột vào ký tự mong muốn để chèn ngay
 
 ---
 
-### Chế độ 5: Luyện Nghe Chép Lại (听写 Dictation ⭐ MỚI)
-Chế độ rèn luyện kỹ năng nghe hiểu và chép chính tả toàn diện từ vựng và câu văn tiếng Trung:
+### Chế độ 5: Luyện Nghe Chép & Luyện Nói (听写 & 跟读 ⭐ MỚI)
+Chế độ rèn luyện kỹ năng nghe hiểu, chép chính tả và phát âm toàn diện từ vựng và câu văn tiếng Trung:
 1. **Chọn bài nghe**: Lọc nhanh theo **Trình độ HSK (HSK 1 - 4)** và **Chủ đề** (Chào hỏi, Ẩm thực, Học tập, Du lịch, Gia đình, Công việc).
-2. **Chọn chế độ chép**:
+2. **Chọn chế độ luyện tập linh hoạt**:
    - **Chép Chữ Hán (汉字)**: Rèn luyện kỹ năng nhận diện âm thanh và gõ chữ Hán.
    - **Chép Pinyin (拼音)**: Rèn luyện kỹ năng bắt chuẩn thanh điệu và ngữ âm (có bàn phím ảo Pinyin hỗ trợ gõ nhanh).
-3. **Tùy chọn 4 tốc độ nghe linh hoạt**:
+   - **Luyện Nói Lại (跟读 - Shadowing)**: Đọc to câu được cho, hệ thống tự động nhận diện giọng nói và chấm điểm phát âm!
+3. **Chức năng Luyện Nói Lại (Phát âm theo mẫu 🎙️)**:
+   - Màn hình hiển thị câu mẫu chữ Hán to rõ kèm Pinyin có dấu và bản dịch nghĩa.
+   - Nhấp vào **nút Micro màu đỏ** và đọc to câu tiếng Trung.
+   - Hệ thống tự động thu âm và nhận diện giọng nói qua trí tuệ nhân tạo (Web Speech Recognition chuẩn `zh-CN`).
+   - Tự động **chấm điểm phát âm từ 0% đến 100%**:
+     - 🟩 **Từ màu xanh lá**: Bạn phát âm chuẩn xác.
+     - 🟥 **Từ màu đỏ gạch ngang**: Bạn phát âm chưa rõ hoặc bị nhận diện nhầm.
+   - **Tính năng đối chiếu giọng nói độc quyền**:
+     - Bấm nút **"🎧 Nghe câu mẫu"**: Nghe lại giọng đọc của người bản xứ.
+     - Bấm nút **"🎙️ Nghe lại giọng tôi"**: Nghe lại chính giọng mình vừa thu âm để so sánh đối chiếu ngữ điệu!
+4. **Tùy chọn 4 tốc độ nghe linh hoạt**:
    - **`0.5x`**: Cực chậm, nghe tách bạch từng âm tiết.
    - **`0.75x`**: Chậm rãi, bắt chuẩn thanh điệu.
    - **`1.0x`**: Tốc độ người bản xứ tự nhiên.
    - **`1.25x`**: Tốc độ nhanh thử thách phản xạ.
-4. **Phím tắt nhanh**:
+5. **Phím tắt nhanh**:
    - Bấm **`Ctrl + Space`**: Phát lại âm thanh câu mẫu ngay lập tức.
    - Bấm **`Enter`**: Kiểm tra kết quả hoặc chuyển câu tiếp theo.
-5. **Chấm điểm & Phân tích lỗi sai chi tiết (LCS Diff Highlighter)**:
+6. **Chấm điểm & Phân tích lỗi sai chi tiết (LCS Diff Highlighter)**:
    - Hệ thống tự động tính tỷ lệ chính xác (0 - 100%).
-   - Bôi màu **Xanh lá**: Từ/ký tự bạn đã nghe và gõ chuẩn xác.
-   - Bôi màu **Đỏ gạch ngang**: Ký tự/từ bạn gõ sai hoặc thừa.
+   - Bôi màu **Xanh lá**: Từ/ký tự bạn đã nghe/nói chuẩn xác.
+   - Bôi màu **Đỏ gạch ngang**: Ký tự/từ bạn gõ/nói sai hoặc thừa.
    - Bôi màu **Tím gạch chân**: Ký tự/từ bị thiếu cần bổ sung.
    - Hiển thị Chữ Hán chuẩn, Pinyin có dấu và bản dịch nghĩa tiếng Việt kèm nút nghe lại.
 
