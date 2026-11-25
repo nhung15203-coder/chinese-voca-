@@ -333,6 +333,7 @@ const App = (function () {
       'viewDashboard', 
       'viewFlashcard', 
       'viewQuiz', 
+      'viewDictation',
       'viewResult', 
       'viewReviewNotebook', 
       'viewTeacher'
@@ -344,10 +345,11 @@ const App = (function () {
 
     // Cập nhật tab điều hướng header
     const btnStu = document.getElementById('navBtnStudent');
+    const btnDic = document.getElementById('navBtnDictation');
     const btnRev = document.getElementById('navBtnReviewNotebook');
     const btnTea = document.getElementById('navBtnTeacher');
 
-    [btnStu, btnRev, btnTea].forEach(btn => {
+    [btnStu, btnDic, btnRev, btnTea].forEach(btn => {
       if (btn) {
         btn.classList.remove('bg-white', 'text-indigo-600', 'shadow-sm');
         btn.classList.add('text-slate-600');
@@ -362,6 +364,14 @@ const App = (function () {
       }
       renderDashboardStats();
       renderStudentHistory();
+    } else if (viewName === 'dictation') {
+      const dictEl = document.getElementById('viewDictation');
+      if (dictEl) dictEl.classList.remove('hidden');
+      if (btnDic) {
+        btnDic.classList.add('bg-white', 'text-indigo-600', 'shadow-sm');
+        btnDic.classList.remove('text-slate-600');
+      }
+      initDictationView();
     } else if (viewName === 'flashcard') {
       document.getElementById('viewFlashcard').classList.remove('hidden');
     } else if (viewName === 'quiz') {
@@ -1223,6 +1233,359 @@ const App = (function () {
     input.focus();
   }
 
+  // ==========================================
+  // CHẾ ĐỘ 5: LUYỆN NGHE CHÉP LẠI (DICTATION / 听写)
+  // ==========================================
+
+  let dictationQueue = [];
+  let dictationIndex = 0;
+  let dictationMode = 'hanzi'; // 'hanzi' | 'pinyin'
+  let dictationSpeed = 1.0;    // 0.5 | 0.75 | 1.0 | 1.25
+  let dictationListenCount = 0;
+  let isDictationChecked = false;
+  let isDictationAudioPlaying = false;
+
+  function initDictationView() {
+    const levelSelect = document.getElementById('dictFilterLevel');
+    const topicSelect = document.getElementById('dictFilterTopic');
+    const selectedLevel = levelSelect ? levelSelect.value : 'Tất cả';
+    const selectedTopic = topicSelect ? topicSelect.value : 'all';
+
+    if (typeof DictationEngine === 'undefined') {
+      console.warn('DictationEngine chưa được nạp.');
+      return;
+    }
+
+    dictationQueue = DictationEngine.filterExercises({
+      level: selectedLevel,
+      topic: selectedTopic
+    });
+
+    if (dictationQueue.length === 0) {
+      dictationQueue = DictationEngine.getAllExercises();
+    }
+
+    // Xáo trộn nhẹ để đa dạng
+    dictationQueue = dictationQueue.sort(() => Math.random() - 0.5);
+
+    dictationIndex = 0;
+    renderDictationVirtualKeyboard();
+    setupDictationLiveToneConverter();
+    renderCurrentDictation();
+    refreshIcons();
+  }
+
+  function handleDictationFilterChange() {
+    initDictationView();
+  }
+
+  function setDictationMode(mode) {
+    dictationMode = mode;
+    const hanziBtn = document.getElementById('dictModeHanziBtn');
+    const pinyinBtn = document.getElementById('dictModePinyinBtn');
+    const inputLabel = document.getElementById('dictInputLabel');
+    const inputHint = document.getElementById('dictInputModeHint');
+    const vkContainer = document.getElementById('dictVirtualKeyboard');
+    const input = document.getElementById('dictAnswerInput');
+
+    if (mode === 'hanzi') {
+      if (hanziBtn) {
+        hanziBtn.className = 'flex-1 py-1.5 text-xs font-extrabold rounded-lg transition-all bg-white text-indigo-700 shadow-xs cursor-pointer';
+      }
+      if (pinyinBtn) {
+        pinyinBtn.className = 'flex-1 py-1.5 text-xs font-semibold text-slate-600 rounded-lg transition-all hover:text-slate-900 cursor-pointer';
+      }
+      if (inputLabel) inputLabel.textContent = 'Gõ lại câu chữ Hán bạn vừa nghe được:';
+      if (inputHint) inputHint.textContent = 'Nhập chữ Hán tương ứng';
+      if (vkContainer) vkContainer.classList.add('hidden');
+      if (input) input.placeholder = 'Lắng nghe âm thanh và gõ chữ Hán vào đây...';
+    } else {
+      if (pinyinBtn) {
+        pinyinBtn.className = 'flex-1 py-1.5 text-xs font-extrabold rounded-lg transition-all bg-white text-indigo-700 shadow-xs cursor-pointer';
+      }
+      if (hanziBtn) {
+        hanziBtn.className = 'flex-1 py-1.5 text-xs font-semibold text-slate-600 rounded-lg transition-all hover:text-slate-900 cursor-pointer';
+      }
+      if (inputLabel) inputLabel.textContent = 'Gõ lại phiên âm Pinyin của câu bạn vừa nghe được:';
+      if (inputHint) inputHint.textContent = 'Gõ Pinyin (có dấu hoặc số thanh như ni3 hao3)';
+      if (vkContainer) vkContainer.classList.remove('hidden');
+      if (input) input.placeholder = 'Ví dụ: nǐ hǎo (hoặc gõ số ni3 hao3)...';
+    }
+
+    if (!isDictationChecked && input) {
+      input.focus();
+    }
+  }
+
+  function setDictationSpeed(speed) {
+    dictationSpeed = speed;
+    const speedButtons = document.querySelectorAll('.dict-speed-btn');
+    speedButtons.forEach(btn => {
+      btn.className = 'dict-speed-btn px-3 py-1 text-xs font-bold rounded-xl transition text-slate-600 hover:text-slate-900 cursor-pointer';
+    });
+
+    const activeBtnId = `dictSpeedBtn_${String(speed).replace('.', '_')}`;
+    const activeBtn = document.getElementById(activeBtnId);
+    if (activeBtn) {
+      activeBtn.className = 'dict-speed-btn px-3 py-1 text-xs font-bold rounded-xl transition bg-amber-600 text-white shadow-xs cursor-pointer';
+    }
+  }
+
+  function renderCurrentDictation() {
+    if (dictationQueue.length === 0) return;
+
+    const exercise = dictationQueue[dictationIndex];
+    isDictationChecked = false;
+    dictationListenCount = 0;
+
+    const currIdxEl = document.getElementById('dictCurrentIndex');
+    const totalEl = document.getElementById('dictTotalCount');
+    if (currIdxEl) currIdxEl.textContent = dictationIndex + 1;
+    if (totalEl) totalEl.textContent = dictationQueue.length;
+
+    const lvlEl = document.getElementById('dictExerciseLevelBadge');
+    const topicTextEl = document.getElementById('dictExerciseTopicText');
+    if (lvlEl) lvlEl.textContent = exercise.level || 'HSK 1';
+    
+    if (typeof DictationEngine !== 'undefined') {
+      const topicMeta = DictationEngine.getTopicMeta(exercise.topic);
+      if (topicTextEl) topicTextEl.textContent = topicMeta.name;
+    }
+
+    const playCountEl = document.getElementById('dictPlayCount');
+    if (playCountEl) playCountEl.textContent = '0';
+
+    const statusTextEl = document.getElementById('dictAudioStatusText');
+    if (statusTextEl) {
+      statusTextEl.innerHTML = '<span>Bấm nút loa để nghe câu phát âm chuẩn</span>';
+    }
+
+    const input = document.getElementById('dictAnswerInput');
+    if (input) {
+      input.value = '';
+      input.disabled = false;
+      input.className = 'w-full px-5 py-4 text-lg font-bold text-slate-900 bg-slate-50 border-2 border-slate-200 rounded-2xl transition focus:bg-white focus:border-amber-500 focus:ring-4 focus:ring-amber-100 placeholder:text-slate-400 placeholder:font-normal resize-none';
+      input.focus();
+    }
+
+    const resCard = document.getElementById('dictResultCard');
+    if (resCard) resCard.classList.add('hidden');
+
+    const checkBtn = document.getElementById('dictCheckBtn');
+    if (checkBtn) checkBtn.classList.remove('hidden');
+
+    // Tự động phát âm lần đầu sau khi chuyển câu
+    setTimeout(() => {
+      playCurrentDictationAudio();
+    }, 350);
+
+    refreshIcons();
+  }
+
+  function playCurrentDictationAudio() {
+    if (dictationQueue.length === 0) return;
+    const exercise = dictationQueue[dictationIndex];
+    if (!exercise) return;
+
+    dictationListenCount++;
+    const playCountEl = document.getElementById('dictPlayCount');
+    if (playCountEl) playCountEl.textContent = dictationListenCount;
+
+    const playBtn = document.getElementById('dictPlayBtn');
+    const statusText = document.getElementById('dictAudioStatusText');
+
+    if (playBtn) {
+      playBtn.classList.add('animate-pulse', 'ring-4', 'ring-amber-300');
+    }
+    if (statusText) {
+      statusText.innerHTML = '<span class="text-amber-700 font-extrabold flex items-center justify-center gap-1.5"><i data-lucide="radio" class="w-4 h-4 animate-pulse"></i> Đang phát âm câu mẫu (tốc độ ' + dictationSpeed + 'x)...</span>';
+      refreshIcons();
+    }
+
+    AudioService.speakChinese(
+      exercise.hanzi,
+      dictationSpeed,
+      () => {
+        isDictationAudioPlaying = true;
+      },
+      () => {
+        isDictationAudioPlaying = false;
+        if (playBtn) {
+          playBtn.classList.remove('animate-pulse', 'ring-4', 'ring-amber-300');
+        }
+        if (statusText) {
+          statusText.innerHTML = '<span class="text-emerald-700 font-bold flex items-center justify-center gap-1"><i data-lucide="check" class="w-3.5 h-3.5"></i> Đã phát xong! Hãy gõ nội dung bạn nghe được.</span>';
+          refreshIcons();
+        }
+      }
+    );
+  }
+
+  function checkDictationAnswer() {
+    if (isDictationChecked || dictationQueue.length === 0) return;
+
+    const exercise = dictationQueue[dictationIndex];
+    const input = document.getElementById('dictAnswerInput');
+    const userAnswer = (input ? input.value : '').trim();
+
+    if (!userAnswer) {
+      alert('Vui lòng nhập câu bạn vừa nghe được trước khi kiểm tra!');
+      if (input) input.focus();
+      return;
+    }
+
+    isDictationChecked = true;
+    const target = dictationMode === 'pinyin' ? exercise.pinyin : exercise.hanzi;
+    const evalResult = DictationEngine.evaluateAnswer(userAnswer, target, dictationMode);
+
+    if (evalResult.accuracy >= 80) {
+      AudioService.playCorrectSound();
+    } else {
+      AudioService.playWrongSound();
+    }
+
+    const resCard = document.getElementById('dictResultCard');
+    const scoreBadge = document.getElementById('dictScoreBadge');
+    const titleEl = document.getElementById('dictFeedbackTitle');
+    const subEl = document.getElementById('dictFeedbackSub');
+    const diffEl = document.getElementById('dictDiffContent');
+    const hanziEl = document.getElementById('dictStandardHanzi');
+    const pinyinEl = document.getElementById('dictStandardPinyin');
+    const meaningEl = document.getElementById('dictStandardMeaning');
+
+    if (scoreBadge) {
+      scoreBadge.textContent = evalResult.accuracy + '%';
+      if (evalResult.accuracy === 100) {
+        scoreBadge.className = 'text-2xl font-black px-3.5 py-1 rounded-2xl text-white bg-emerald-600 shadow-md';
+      } else if (evalResult.accuracy >= 80) {
+        scoreBadge.className = 'text-2xl font-black px-3.5 py-1 rounded-2xl text-white bg-teal-600 shadow-md';
+      } else if (evalResult.accuracy >= 60) {
+        scoreBadge.className = 'text-2xl font-black px-3.5 py-1 rounded-2xl text-white bg-amber-600 shadow-md';
+      } else {
+        scoreBadge.className = 'text-2xl font-black px-3.5 py-1 rounded-2xl text-white bg-rose-600 shadow-md';
+      }
+    }
+
+    if (titleEl) {
+      if (evalResult.accuracy === 100) titleEl.textContent = 'Xuất sắc! (完美)';
+      else if (evalResult.accuracy >= 80) titleEl.textContent = 'Rất tốt! (优秀)';
+      else if (evalResult.accuracy >= 60) titleEl.textContent = 'Đạt yêu cầu! (及格)';
+      else titleEl.textContent = 'Cần luyện tập thêm! (加油)';
+    }
+
+    if (subEl) subEl.textContent = evalResult.feedbackMessage;
+    if (diffEl) diffEl.innerHTML = evalResult.diffHtml;
+    if (hanziEl) hanziEl.textContent = exercise.hanzi;
+    if (pinyinEl) pinyinEl.textContent = exercise.pinyin;
+    if (meaningEl) meaningEl.textContent = exercise.meaning;
+
+    if (resCard) {
+      resCard.classList.remove('hidden');
+      if (evalResult.accuracy >= 80) {
+        resCard.className = 'rounded-3xl border-2 border-emerald-300 bg-emerald-50/40 p-5 sm:p-6 space-y-4 transition-all duration-300';
+      } else {
+        resCard.className = 'rounded-3xl border-2 border-amber-300 bg-amber-50/30 p-5 sm:p-6 space-y-4 transition-all duration-300';
+      }
+    }
+
+    if (input) {
+      input.disabled = true;
+    }
+
+    DictationEngine.saveDictationResult({
+      exerciseId: exercise.id,
+      level: exercise.level,
+      topic: exercise.topic,
+      hanzi: exercise.hanzi,
+      userAnswer: userAnswer,
+      accuracy: evalResult.accuracy,
+      mode: dictationMode,
+      speed: dictationSpeed
+    });
+
+    refreshIcons();
+  }
+
+  function skipCurrentDictation() {
+    if (dictationQueue.length === 0) return;
+    const input = document.getElementById('dictAnswerInput');
+    if (input) input.value = '(Đã xem đáp án)';
+    checkDictationAnswer();
+  }
+
+  function nextDictationExercise() {
+    if (dictationIndex < dictationQueue.length - 1) {
+      dictationIndex++;
+      renderCurrentDictation();
+    } else {
+      AudioService.playCompletionFanfare();
+      alert('Chúc mừng! Bạn đã hoàn thành toàn bộ lượt nghe chép này! 🎉');
+      navigateTo('dashboard');
+    }
+  }
+
+  function renderDictationVirtualKeyboard() {
+    const container = document.getElementById('dictVirtualKeysContainer');
+    if (!container || typeof PinyinUtils === 'undefined') return;
+
+    container.innerHTML = PinyinUtils.VIRTUAL_KEYBOARD_KEYS.map(group => `
+      <div class="flex items-center gap-1 bg-white px-2 py-1 rounded-xl border border-slate-200 shadow-2xs">
+        <span class="text-[10px] font-bold text-slate-400 mr-1">${group.label}:</span>
+        ${group.chars.map(c => `
+          <button type="button" onclick="App.insertDictationPinyinChar('${c}')" class="w-7 h-7 flex items-center justify-center font-bold text-xs bg-slate-50 hover:bg-amber-500 hover:text-white rounded-lg border border-slate-200 transition text-slate-800 cursor-pointer">
+            ${c}
+          </button>
+        `).join('')}
+      </div>
+    `).join('');
+  }
+
+  function insertDictationPinyinChar(char) {
+    const input = document.getElementById('dictAnswerInput');
+    if (!input || input.disabled) return;
+
+    const start = input.selectionStart || input.value.length;
+    const end = input.selectionEnd || input.value.length;
+    const val = input.value;
+    input.value = val.substring(0, start) + char + val.substring(end);
+    input.focus();
+    input.selectionStart = input.selectionEnd = start + char.length;
+  }
+
+  function setupDictationLiveToneConverter() {
+    const input = document.getElementById('dictAnswerInput');
+    if (!input || input._dictationListenerAttached) return;
+    input._dictationListenerAttached = true;
+
+    input.addEventListener('input', function () {
+      if (dictationMode !== 'pinyin') return;
+      const settings = DataStore.getSettings();
+      if (!settings.liveToneConvert) return;
+
+      const val = input.value;
+      if (/[a-zA-ZüÜ]+[1-5]/.test(val)) {
+        const cursor = input.selectionStart;
+        const converted = PinyinUtils.numberedToAccented(val);
+        if (converted !== val) {
+          input.value = converted;
+          input.selectionStart = input.selectionEnd = Math.min(cursor, converted.length);
+        }
+      }
+    });
+
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        if (isDictationChecked) {
+          nextDictationExercise();
+        } else {
+          checkDictationAnswer();
+        }
+      }
+    });
+  }
+
+
   /**
    * Tự động chuyển đổi số thanh thành dấu ngay khi học sinh đang gõ
    * Ví dụ: gõ "lao3" -> biến thành "lǎo"!
@@ -1261,6 +1624,14 @@ const App = (function () {
 
   function setupKeyboardListeners() {
     document.addEventListener('keydown', function (e) {
+      // Khi đang ở chế độ Nghe Chép Lại
+      if (currentView === 'dictation') {
+        if (e.code === 'Space' && (e.ctrlKey || e.metaKey)) {
+          e.preventDefault();
+          playCurrentDictationAudio();
+        }
+      }
+
       // Khi đang học Flashcard
       if (currentView === 'flashcard') {
         if (e.code === 'Space') {
@@ -2643,6 +3014,17 @@ const App = (function () {
     updateRoleTeacherPinDisplay,
     shareQuizResultToTeacher,
     closeShareResultModal,
-    copyResultToClipboard
+    copyResultToClipboard,
+    // Chế độ Nghe Chép Lại (Dictation)
+    initDictationView,
+    handleDictationFilterChange,
+    setDictationMode,
+    setDictationSpeed,
+    renderCurrentDictation,
+    playCurrentDictationAudio,
+    checkDictationAnswer,
+    skipCurrentDictation,
+    nextDictationExercise,
+    insertDictationPinyinChar
   };
 })();

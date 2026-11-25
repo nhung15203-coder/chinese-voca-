@@ -62,6 +62,7 @@
   <script src="js/xlsx.full.min.js"></script>
   <script src="js/pinyin-utils.js"></script>
   <script src="js/srs-engine.js"></script>
+  <script src="js/dictation-engine.js"></script>
   <script src="js/data-store.js"></script>
 
   <script>
@@ -307,6 +308,50 @@
         resetRes.success && 
         DataStore.getTeacherPin() === '1234' && 
         DataStore.isDefaultPin()
+      );
+
+      // 33. Dictation Engine: Module Nghe Chép Lại sẵn sàng hoạt động
+      assert('33. Dictation Engine: Module DictationEngine sẵn sàng hoạt động độc lập',
+        typeof DictationEngine !== 'undefined' && 
+        typeof DictationEngine.getAllExercises === 'function' &&
+        typeof DictationEngine.evaluateAnswer === 'function'
+      );
+
+      // 34. Dictation Engine: Đa dạng trình độ (HSK 1 - 4) và chủ đề (6 chủ đề)
+      const allEx = DictationEngine.getAllExercises();
+      const hasHsk1 = allEx.some(e => e.level === 'HSK 1');
+      const hasHsk2 = allEx.some(e => e.level === 'HSK 2');
+      const hasHsk3 = allEx.some(e => e.level === 'HSK 3');
+      const hasHsk4 = allEx.some(e => e.level === 'HSK 4');
+      const hasDaily = allEx.some(e => e.topic === 'daily');
+      const hasFood = allEx.some(e => e.topic === 'food');
+      const hasSchool = allEx.some(e => e.topic === 'school');
+      const hasTravel = allEx.some(e => e.topic === 'travel');
+      const hasWork = allEx.some(e => e.topic === 'work');
+      assert('34. Dictation Engine: Đầy đủ các trình độ HSK 1 - 4 và 6 chủ đề phong phú',
+        allEx.length >= 25 && hasHsk1 && hasHsk2 && hasHsk3 && hasHsk4 && hasDaily && hasFood && hasSchool && hasTravel && hasWork
+      );
+
+      // 35. Dictation Engine: Hỗ trợ 4 tốc độ phát âm (0.5x, 0.75x, 1.0x, 1.25x)
+      const speeds = DictationEngine.SPEEDS;
+      const rates = speeds.map(s => s.rate);
+      assert('35. Dictation Engine: Hỗ trợ linh hoạt 4 tốc độ đọc từ 0.5x đến 1.25x',
+        rates.includes(0.5) && rates.includes(0.75) && rates.includes(1.0) && rates.includes(1.25)
+      );
+
+      // 36. Dictation Engine: So khớp Chữ Hán và tính điểm chính xác (LCS Diff)
+      const evalHanziPerfect = DictationEngine.evaluateAnswer('你好！很高兴认识你。', '你好！很高兴认识你。', 'hanzi');
+      const evalHanziTypo = DictationEngine.evaluateAnswer('你好', '你好！很高兴认识你。', 'hanzi');
+      assert('36. Dictation Engine: Thuật toán so khớp Chữ Hán và tính phần trăm chính xác (LCS)',
+        evalHanziPerfect.isPerfect && evalHanziPerfect.accuracy === 100 &&
+        !evalHanziTypo.isPerfect && evalHanziTypo.accuracy < 100 && evalHanziTypo.diffHtml.includes('missing')
+      );
+
+      // 37. Dictation Engine: So khớp Pinyin và hỗ trợ Live Tone Converter
+      const evalPinyinPerfect = DictationEngine.evaluateAnswer('nǐ hǎo', 'nǐ hǎo', 'pinyin');
+      const evalPinyinNumbered = DictationEngine.evaluateAnswer('ni3 hao3', 'nǐ hǎo', 'pinyin');
+      assert('37. Dictation Engine: So khớp Pinyin chuẩn xác, nhận diện tự động số thanh (ni3 hao3 -> nǐ hǎo)',
+        evalPinyinPerfect.accuracy === 100 && evalPinyinNumbered.accuracy === 100
       );
 
       // Reset về trạng thái sạch sau kiểm thử

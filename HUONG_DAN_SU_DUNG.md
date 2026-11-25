@@ -160,6 +160,29 @@ Học sinh chỉ cần nhấp chuột vào ký tự mong muốn để chèn ngay
 
 ---
 
+### Chế độ 5: Luyện Nghe Chép Lại (听写 Dictation ⭐ MỚI)
+Chế độ rèn luyện kỹ năng nghe hiểu và chép chính tả toàn diện từ vựng và câu văn tiếng Trung:
+1. **Chọn bài nghe**: Lọc nhanh theo **Trình độ HSK (HSK 1 - 4)** và **Chủ đề** (Chào hỏi, Ẩm thực, Học tập, Du lịch, Gia đình, Công việc).
+2. **Chọn chế độ chép**:
+   - **Chép Chữ Hán (汉字)**: Rèn luyện kỹ năng nhận diện âm thanh và gõ chữ Hán.
+   - **Chép Pinyin (拼音)**: Rèn luyện kỹ năng bắt chuẩn thanh điệu và ngữ âm (có bàn phím ảo Pinyin hỗ trợ gõ nhanh).
+3. **Tùy chọn 4 tốc độ nghe linh hoạt**:
+   - **`0.5x`**: Cực chậm, nghe tách bạch từng âm tiết.
+   - **`0.75x`**: Chậm rãi, bắt chuẩn thanh điệu.
+   - **`1.0x`**: Tốc độ người bản xứ tự nhiên.
+   - **`1.25x`**: Tốc độ nhanh thử thách phản xạ.
+4. **Phím tắt nhanh**:
+   - Bấm **`Ctrl + Space`**: Phát lại âm thanh câu mẫu ngay lập tức.
+   - Bấm **`Enter`**: Kiểm tra kết quả hoặc chuyển câu tiếp theo.
+5. **Chấm điểm & Phân tích lỗi sai chi tiết (LCS Diff Highlighter)**:
+   - Hệ thống tự động tính tỷ lệ chính xác (0 - 100%).
+   - Bôi màu **Xanh lá**: Từ/ký tự bạn đã nghe và gõ chuẩn xác.
+   - Bôi màu **Đỏ gạch ngang**: Ký tự/từ bạn gõ sai hoặc thừa.
+   - Bôi màu **Tím gạch chân**: Ký tự/từ bị thiếu cần bổ sung.
+   - Hiển thị Chữ Hán chuẩn, Pinyin có dấu và bản dịch nghĩa tiếng Việt kèm nút nghe lại.
+
+---
+
 ### Xem kết quả và luyện lại từ sai
 Sau khi hoàn thành bài kiểm tra, màn hình tổng kết hiển thị:
 - Tỷ lệ chính xác (%).
