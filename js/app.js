@@ -1199,45 +1199,98 @@ const App = (function () {
   // SỔ TAY TỪ CẦN ÔN TẬP (REVIEW NOTEBOOK)
   // ==========================================
 
+  const TABLE_PAGE_SIZE = 50;
+  let reviewTablePage = 1;
+  let teacherTablePage = 1;
+
+  function renderPaginationBar(containerId, totalItems, currentPage, onPageChange) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    const totalPages = Math.max(1, Math.ceil(totalItems / TABLE_PAGE_SIZE));
+    if (totalItems <= TABLE_PAGE_SIZE) {
+      container.innerHTML = `<span class="text-slate-400 font-medium">Hiển thị toàn bộ ${totalItems} từ</span>`;
+      return;
+    }
+    const safePage = Math.min(Math.max(1, currentPage), totalPages);
+    const startIdx = (safePage - 1) * TABLE_PAGE_SIZE + 1;
+    const endIdx = Math.min(totalItems, safePage * TABLE_PAGE_SIZE);
+
+    container.innerHTML = `
+      <span class="text-slate-500 font-medium">Hiển thị <b>${startIdx}-${endIdx}</b> / <b>${totalItems}</b> từ</span>
+      <div class="flex items-center gap-1.5">
+        <button type="button" data-page="${safePage - 1}" class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 font-semibold hover:bg-slate-100 disabled:opacity-40" ${safePage <= 1 ? 'disabled' : ''}>« Trước</button>
+        <span class="px-2 font-bold text-indigo-700">Trang ${safePage} / ${totalPages}</span>
+        <button type="button" data-page="${safePage + 1}" class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-700 font-semibold hover:bg-slate-100 disabled:opacity-40" ${safePage >= totalPages ? 'disabled' : ''}>Sau »</button>
+      </div>
+    `;
+    container.querySelectorAll('button[data-page]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nextP = parseInt(btn.getAttribute('data-page'), 10);
+        if (nextP >= 1 && nextP <= totalPages) onPageChange(nextP);
+      });
+    });
+  }
+
   function renderReviewNotebook() {
     const tbody = document.getElementById('weakWordsTableBody');
     if (!tbody || !activeVocabSet || !activeStudent) return;
 
     const words = activeVocabSet.words || [];
     const statsMap = activeStudent.wordStats || {};
+    const searchEl = document.getElementById('weakWordsSearchInput');
+    const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
 
-    // Lọc danh sách từ
-    const list = words.map(w => {
-      const stat = statsMap[w.id] || SRSEngine.createInitialWordStat(w.id);
-      return { ...w, stat };
-    });
+    if (searchEl && !searchEl._bound) {
+      searchEl._bound = true;
+      searchEl.addEventListener('input', () => {
+        reviewTablePage = 1;
+        renderReviewNotebook();
+      });
+    }
 
-    if (list.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="6" class="text-center py-6 text-slate-400">Chưa có từ vựng nào.</td></tr>';
+    // Lọc và ánh xạ trạng thái
+    const filtered = q
+      ? words.filter(w => w.hanzi.includes(q) || (w.pinyin || '').toLowerCase().includes(q) || (w.meaning || '').toLowerCase().includes(q))
+      : words;
+
+    if (filtered.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="6" class="text-center py-6 text-slate-400">Không tìm thấy từ vựng phù hợp.</td></tr>';
+      renderPaginationBar('weakWordsPagination', 0, 1, () => {});
       return;
     }
 
-    tbody.innerHTML = list.map(item => {
-      const meta = SRSEngine.STATUS_LABELS[item.stat.status];
+    const totalPages = Math.max(1, Math.ceil(filtered.length / TABLE_PAGE_SIZE));
+    if (reviewTablePage > totalPages) reviewTablePage = 1;
+    const start = (reviewTablePage - 1) * TABLE_PAGE_SIZE;
+    const pageItems = filtered.slice(start, start + TABLE_PAGE_SIZE);
+
+    tbody.innerHTML = pageItems.map(w => {
+      const stat = statsMap[w.id] || SRSEngine.createInitialWordStat(w.id);
+      const meta = SRSEngine.STATUS_LABELS[stat.status];
       return `
         <tr class="hover:bg-slate-50 transition">
-          <td class="p-3.5 font-bold text-base chinese-text text-slate-900">${item.hanzi}</td>
-          <td class="p-3.5 font-bold text-indigo-700">${item.pinyin}</td>
-          <td class="p-3.5 font-medium text-slate-800">${item.meaning}</td>
+          <td class="p-3.5 font-bold text-base chinese-text text-slate-900">${w.hanzi}</td>
+          <td class="p-3.5 font-bold text-indigo-700">${w.pinyin}</td>
+          <td class="p-3.5 font-medium text-slate-800">${w.meaning}</td>
           <td class="p-3.5 text-center">
             <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${meta.bg}">
               ${meta.text}
             </span>
           </td>
-          <td class="p-3.5 text-center font-bold text-rose-600">${item.stat.wrongCount}</td>
+          <td class="p-3.5 text-center font-bold text-rose-600">${stat.wrongCount}</td>
           <td class="p-3.5 text-right">
-            <button onclick="AudioService.speakChinese('${item.hanzi}')" class="p-1.5 text-indigo-600 hover:bg-indigo-50 rounded-lg" title="Phát âm">
+            <button onclick="AudioService.speakChinese('${w.hanzi}')" class="p-1.5 text-indigo-600 hover:bg-indigo-50 rounded-lg" title="Phát âm">
               <i data-lucide="volume-2" class="w-4 h-4"></i>
             </button>
           </td>
         </tr>
       `;
     }).join('');
+
+    renderPaginationBar('weakWordsPagination', filtered.length, reviewTablePage, (nextP) => {
+      reviewTablePage = nextP;
+      renderReviewNotebook();
+    });
 
     refreshIcons();
   }
@@ -1993,6 +2046,7 @@ const App = (function () {
   }
 
   function handleTeacherSetChange(setId) {
+    teacherTablePage = 1;
     handleSelectVocabSet(setId);
     renderTeacherVocabTable();
   }
@@ -2003,16 +2057,37 @@ const App = (function () {
     if (!tbody || !activeVocabSet) return;
 
     const words = activeVocabSet.words || [];
-    if (countEl) countEl.textContent = `${words.length} từ vựng`;
+    if (countEl) countEl.textContent = `${words.length.toLocaleString('vi-VN')} từ vựng`;
 
-    if (words.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="6" class="text-center py-6 text-slate-400">Bộ từ vựng này chưa có từ nào. Hãy bấm "Thêm từ đơn lẻ" hoặc "Tải file Excel" để thêm!</td></tr>';
+    const searchEl = document.getElementById('teacherWordsSearchInput');
+    const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+
+    if (searchEl && !searchEl._bound) {
+      searchEl._bound = true;
+      searchEl.addEventListener('input', () => {
+        teacherTablePage = 1;
+        renderTeacherVocabTable();
+      });
+    }
+
+    const filtered = q
+      ? words.filter(w => w.hanzi.includes(q) || (w.pinyin || '').toLowerCase().includes(q) || (w.meaning || '').toLowerCase().includes(q))
+      : words;
+
+    if (filtered.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="6" class="text-center py-6 text-slate-400">Không tìm thấy từ vựng phù hợp trong bộ này.</td></tr>';
+      renderPaginationBar('teacherWordsPagination', 0, 1, () => {});
       return;
     }
 
-    tbody.innerHTML = words.map((w, idx) => `
+    const totalPages = Math.max(1, Math.ceil(filtered.length / TABLE_PAGE_SIZE));
+    if (teacherTablePage > totalPages) teacherTablePage = 1;
+    const start = (teacherTablePage - 1) * TABLE_PAGE_SIZE;
+    const pageItems = filtered.slice(start, start + TABLE_PAGE_SIZE);
+
+    tbody.innerHTML = pageItems.map((w, idx) => `
       <tr class="hover:bg-slate-50 transition">
-        <td class="p-3.5 text-center text-slate-400 font-semibold">${idx + 1}</td>
+        <td class="p-3.5 text-center text-slate-400 font-semibold">${start + idx + 1}</td>
         <td class="p-3.5 font-extrabold text-base chinese-text text-slate-900">${w.hanzi}</td>
         <td class="p-3.5 font-bold text-indigo-700">${w.pinyin}</td>
         <td class="p-3.5 font-medium text-slate-800">${w.meaning}</td>
@@ -2030,6 +2105,11 @@ const App = (function () {
         </td>
       </tr>
     `).join('');
+
+    renderPaginationBar('teacherWordsPagination', filtered.length, teacherTablePage, (nextP) => {
+      teacherTablePage = nextP;
+      renderTeacherVocabTable();
+    });
 
     refreshIcons();
   }

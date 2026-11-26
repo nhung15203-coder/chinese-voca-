@@ -1,324 +1,1194 @@
-﻿Chữ Hán,Pinyin,Nghĩa tiếng Việt,Ví dụ minh họa
-"你","nǐ","Bạn, anh, chị (ngôi thứ 2 số ít)","你好，很高兴认识你。(Chào bạn, rất vui được quen biết bạn.)"
-"好","hǎo","Tốt, đẹp, khỏe, hay","今天天气很好。(Thời tiết hôm nay rất đẹp.)"
-"您","nín","Ngài, ông, bà (kính ngữ của 你)","老师，您好！(Em chào thầy/cô ạ!)"
-"谢谢","xièxie","Cảm ơn","谢谢你的帮助。(Cảm ơn sự giúp đỡ của bạn.)"
-"不客气","bú kèqi","Không có gì, đừng khách sáo","不用谢，不客气。(Không cần cảm ơn, đừng khách khí.)"
-"再见","zàijiàn","Tạm biệt","明天见，再见！(Mai gặp lại, tạm biệt!)"
-"请","qǐng","Mời, xin vui lòng","请坐，请喝茶。(Xin mời ngồi, mời uống trà.)"
-"对不起","duìbuqǐ","Xin lỗi","对不起，我迟到了。(Xin lỗi, tôi đến muộn rồi.)"
-"没关系","méi guānxi","Không có gì, không sao đâu","没关系，别担心。(Không sao đâu, đừng lo lắng.)"
-"是","shì","Là, vâng, phải","我是越南人。(Tôi là người Việt Nam.)"
-"不","bù","Không, chẳng","我不是老师，我是学生。(Tôi không phải giáo viên, tôi là học sinh.)"
-"我","wǒ","Tôi, ta, mình (ngôi thứ nhất)","我喜欢学习汉语。(Tôi thích học tiếng Trung.)"
-"我们","wǒmen","Chúng tôi, chúng ta","Chúng tôi đều là bạn tốt。(我们都是好朋友。)"
-"他","tā","Anh ấy, ông ấy, cậu ấy","他是我的汉语老师。(Thầy ấy là giáo viên tiếng Trung của tôi.)"
-"她","tā","Cô ấy, bà ấy, chị ấy","她非常漂亮。(Cô ấy rất xinh đẹp.)"
-"它","tā","Nó (chỉ đồ vật, con vật)","这是小猫，它很可爱。(Đây là con mèo con, nó rất đáng yêu.)"
-"这","zhè","Đây, này","这是我的汉语书。(Đây là sách tiếng Trung của tôi.)"
-"那","nà","Đó, kia","那是谁的电脑？(Kia là máy tính của ai?)"
-"哪","nǎ","Nào, đâu","你想去哪个地方？(Bạn muốn đi nơi nào?)"
-"谁","shéi","Ai","谁是你的班长？(Ai là lớp trưởng của bạn?)"
-"什么","shénme","Cái gì","你叫什么名字？(Bạn tên là gì?)"
-"多少","duōshao","Bao nhiêu","这本书多少钱？(Quyển sách này bao nhiêu tiền?)"
-"几","jǐ","Mấy, vài","你家有几口人？(Nhà bạn có mấy người?)"
-"怎么","zěnme","Như thế nào, sao, làm sao","这个字怎么读？(Chữ này đọc như thế nào?)"
-"怎么样","zěnmeyàng","Thế nào, ra sao","你觉得这本书怎么样？(Bạn thấy cuốn sách này thế nào?)"
-"一","yī","Một (1)","我有一个好朋友。(Tôi có một người bạn tốt.)"
-"二","èr","Hai (2)","桌子上有两个苹果。(Trên bàn có hai quả táo.)"
-"三","sān","Ba (3)","三天后我们去北京。(Ba ngày nữa chúng tôi đi Bắc Kinh.)"
-"四","sì","Bốn (4)","一年有四个季节。(Một năm có bốn mùa.)"
-"五","wǔ","Năm (5)","今天星期五。(Hôm nay là thứ Sáu.)"
-"六","liù","Sáu (6)","房间里有六个人。(Trong phòng có sáu người.)"
-"七","qī","Bảy (7)","一个星期有七天。(Một tuần có bảy ngày.)"
-"八","bā","Tám (8)","他早上八点去上课。(Anh ấy đi học lúc 8 giờ sáng.)"
-"九","jiǔ","Chín (9)","现在是九点半。(Bây giờ là 9 giờ rưỡi.)"
-"十","shí","Mười (10)","这个苹果十块钱。(Quả táo này mười tệ.)"
-"零","líng","Số không (0)","我的房间号是三零五。(Số phòng của tôi là 305.)"
-"个","gè","Cái, chiếc (lượng từ phổ biến)","我买了一个西瓜。(Tôi đã mua một quả dưa hấu.)"
-"岁","suì","Tuổi","我弟弟今年十岁。(Em trai tôi năm nay 10 tuổi.)"
-"块","kuài","Đồng, tệ (đơn vị tiền tệ)","这件衣服五十块。(Bộ quần áo này 50 tệ.)"
-"本","běn","Quyển, cuốn (sách, vở)","我买了两本书。(Tôi đã mua hai cuốn sách.)"
-"些","xiē","Một số, một vài","桌子上有一些水果。(Trên bàn có một vài loại hoa quả.)"
-"点","diǎn","Giờ, chút, điểm","现在几点了？(Bây giờ là mấy giờ rồi?)"
-"年","nián","Năm","我学汉语学了一年。(Tôi học tiếng Trung được một năm rồi.)"
-"月","yuè","Tháng","我的生日是八月五日。(Sinh nhật của tôi là ngày 5 tháng 8.)"
-"日","rì","Ngày, mặt trời","今天是十月一日。(Hôm nay là ngày 1 tháng 10.)"
-"星期","xīngqī","Tuần, thứ","星期天你去做什么？(Chủ nhật bạn đi làm gì?)"
-"今天","jīntiān","Hôm nay","今天天气真好。(Hôm nay thời tiết thật đẹp.)"
-"明天","míngtiān","Ngày mai","明天我们一起去商店。(Ngày mai chúng ta cùng đi cửa hàng nhé.)"
-"昨天","zuótiān","Hôm qua","昨天你去哪里了？(Hôm qua bạn đã đi đâu thế?)"
-"上午","shàngwǔ","Buổi sáng (trước 12h)","上午九点我有课。(9 giờ sáng tôi có tiết học.)"
-"中午","zhōngwǔ","Buổi trưa","中午我们一起吃米饭。(Buổi trưa chúng mình cùng ăn cơm nhé.)"
-"下午","xiàwǔ","Buổi chiều","下午我去图书馆。(Buổi chiều tôi đi thư viện.)"
-"爸爸","bàba","Bố, ba, cha","我爸爸是医生。(Bố tôi là bác sĩ.)"
-"妈妈","māma","Mẹ, má","我妈妈做的菜很好吃。(Món mẹ tôi nấu rất ngon.)"
-"儿子","érzi","Con trai","他的儿子正在做作业。(Con trai của anh ấy đang làm bài tập.)"
-"女儿","nǚ'ér","Con gái","我有一个可爱的女儿。(Tôi có một cô con gái đáng yêu.)"
-"老师","lǎoshī","Giáo viên, thầy cô giáo","李老师对学生很好。(Thầy Lý đối xử với học sinh rất tốt.)"
-"学生","xuésheng","Học sinh, sinh viên","学校里有很多学生。(Trong trường có rất nhiều học sinh.)"
-"同学","tóngxué","Bạn cùng lớp, bạn học","我们是大学同学。(Chúng tôi là bạn cùng học đại học.)"
-"朋友","péngyou","Bạn bè, người bạn","他是我的好朋友。(Cậu ấy là người bạn tốt của tôi.)"
-"医生","yīshēng","Bác sĩ","生病了要去医院看医生。(Bị ốm thì phải đến bệnh viện khám bác sĩ.)"
-"先生","xiānsheng","Ông, ngài, quý ông","王先生在办公室吗？(Ông Vương có ở văn phòng không?)"
-"小姐","xiǎojiě","Cô gái, tiểu thư, chị","那位小姐真漂亮。(Cô gái kia thật xinh đẹp.)"
-"人","rén","Người","商场里有很多人。(Trong trung tâm thương mại có rất nhiều người.)"
-"名字","míngzi","Tên, họ tên","请写下你的名字。(Xin vui lòng viết tên của bạn xuống.)"
-"书","shū","Sách, cuốn sách","我每天都看书。(Mỗi ngày tôi đều đọc sách.)"
-"水","shuǐ","Nước","多喝热水对身体好。(Uống nhiều nước ấm rất tốt cho cơ thể.)"
-"茶","chá","Trà, chè","中国人很喜欢喝茶。(Người Trung Quốc rất thích uống trà.)"
-"米饭","mǐfàn","Cơm","今天中午我们吃米饭。(Trưa nay chúng tôi ăn cơm.)"
-"苹果","píngguǒ","Quả táo","你想吃苹果吗？(Bạn có muốn ăn táo không?)"
-"飞机","fēijī","Máy bay","我们坐飞机去中国。(Chúng tôi đi máy bay đến Trung Quốc.)"
-"出租车","chūzūchē","Xe taxi","我坐出租车去火车站。(Tôi đi taxi đến nhà ga xe lửa.)"
-"电视","diànshì","Ti vi, truyền hình","晚上我和家人一起看电视。(Buổi tối tôi xem tivi cùng gia đình.)"
-"电脑","diànnǎo","Máy tính","我用电脑学习和工作。(Tôi dùng máy tính để học tập và làm việc.)"
-"电影","diànyǐng","Phim, điện ảnh","周末我们去看电影吧。(Cuối tuần chúng mình đi xem phim đi.)"
-"天气","tiānqì","Thời tiết","今天天气怎么样？(Thời tiết hôm nay thế nào?)"
-"猫","māo","Con mèo","我家有一只小花猫。(Nhà tôi có một chú mèo hoa.)"
-"狗","gǒu","Con chó","那只小狗非常聪明。(Chú chó con kia rất thông minh.)"
-"东西","dōngxi","Đồ đạc, vật phẩm, thứ","你去商店买了什么东西？(Bạn đi cửa hàng mua những thứ gì thế?)"
-"家","jiā","Nhà, gia đình","我家就在学校旁边。(Nhà tôi ở ngay cạnh trường học.)"
-"学校","xuéxiào","Trường học","我们的学校很漂亮。(Trường học của chúng tôi rất đẹp.)"
-"饭馆","fànguǎn","Nhà hàng, quán ăn","这家饭馆的菜很好吃。(Món ăn của quán này rất ngon.)"
-"商店","shāngdiàn","Cửa hàng, tiệm","我想去商店买水。(Tôi muốn đi cửa hàng mua nước.)"
-"医院","yīyuàn","Bệnh viện","我妈妈在医院工作。(Mẹ tôi làm việc ở bệnh viện.)"
-"火车站","huǒchēzhàn","Ga xe lửa, bến tàu hỏa","火车站离这里不远。(Ga xe lửa cách đây không xa.)"
-"中国","Zhōngguó","Trung Quốc","我想去中国旅游。(Tôi muốn đi Trung Quốc du lịch.)"
-"北京","Běijīng","Bắc Kinh","北京是中国的首都。(Bắc Kinh là thủ đô của Trung Quốc.)"
-"看","kàn","Xem, nhìn, ngắm, đọc","请看黑板上的字。(Xin mời nhìn chữ trên bảng.)"
-"听","tīng","Nghe","你在听什么音乐？(Bạn đang nghe nhạc gì thế?)"
-"说话","shuōhuà","Nói chuyện, nói","上课请不要说话。(Trong giờ học xin đừng nói chuyện.)"
-"读","dú","Đọc","跟我一起读这个生词。(Cùng đọc từ mới này theo tôi.)"
-"写","xiě","Viết","他在写汉字。(Cậu ấy đang viết chữ Hán.)"
-"看见","kànjiàn","Nhìn thấy, trông thấy","你看见我的手机了吗？(Bạn có nhìn thấy điện thoại của tôi đâu không?)"
-"叫","jiào","Kêu, gọi, tên là","我叫王明。(Tôi tên là Vương Minh.)"
-"买","mǎi","Mua","我想买一台新电脑。(Tôi muốn mua một chiếc máy tính mới.)"
-"开","kāi","Mở, lái xe, bật","爸爸每天开车去上班。(Bố lái xe đi làm mỗi ngày.)"
-"坐","zuò","Ngồi, đi (tàu, xe)","请坐在这里等一下。(Xin mời ngồi đây chờ một lát.)"
-"住","zhù","Ở, cư trú, sinh sống","你住在哪里？(Bạn sống ở đâu?)"
-"学习","xuéxí","Học tập, học","我们要好好学习。(Chúng ta phải học tập thật tốt.)"
-"工作","gōngzuò","Công việc, làm việc","你喜欢你的工作吗？(Bạn có thích công việc của mình không?)"
-"爱","ài","Yêu, thích","我爱我的爸爸妈妈。(Tôi yêu bố mẹ của tôi.)"
-"喜欢","xǐhuan","Thích, ưa thích","我喜欢听中国音乐。(Tôi thích nghe nhạc Trung Quốc.)"
-"想","xiǎng","Muốn, nhớ, suy nghĩ","我想喝一杯热茶。(Tôi muốn uống một cốc trà nóng.)"
-"认识","rènshi","Quen biết, nhận biết","很高兴认识你！(Rất vui được làm quen với bạn!)"
-"会","huì","Biết (qua học hỏi), sẽ","我会说一点儿汉语。(Tôi biết nói một chút tiếng Trung.)"
-"能","néng","Có thể (năng lực, điều kiện)","我今天能去你家吗？(Hôm nay tôi có thể đến nhà bạn được không?)"
-"大","dà","To, lớn","这个西瓜真大！(Quả dưa hấu này to thật!)"
-"小","xiǎo","Nhỏ, bé","那只小猫真可爱。(Chú mèo nhỏ kia thật đáng yêu.)"
-"多","duō","Nhiều","今天来了很多朋友。(Hôm nay có rất nhiều bạn bè đến.)"
-"少","shǎo","Ít","杯子里的水很少。(Nước trong cốc rất ít.)"
-"冷","lěng","Lạnh","今天天气很冷，多穿点衣服。(Hôm nay trời rất lạnh, mặc thêm quần áo nhé.)"
-"热","rè","Nóng","夏天北京的天气很热。(Mùa hè thời tiết ở Bắc Kinh rất nóng.)"
-"高兴","gāoxìng","Vui vẻ, phấn khởi","今天大家都很高兴。(Hôm nay mọi người đều rất vui vẻ.)"
-"漂亮","piàoliang","Xinh đẹp, đẹp đẽ","这朵花很漂亮。(Bông hoa này rất đẹp.)"
-"很","hěn","Rất","这本书很有意思。(Cuốn sách này rất thú vị.)"
-"太","tài","Quá, lắm","太好了，我们一起去吧！(Tốt quá rồi, chúng ta cùng đi thôi!)"
-"都","dōu","Đều, tất cả","他们都是中国留学生。(Họ đều là du học sinh Trung Quốc.)"
-"和","hé","Và, cùng với","我和姐姐一起去超市。(Tôi cùng chị gái đi siêu thị.)"
-"在","zài","Ở, tại, đang","老师在教室里。(Thầy giáo đang ở trong lớp học.)"
-"帮助","bāngzhù","Giúp đỡ, sự trợ giúp","谢谢你经常帮助我。(Cảm ơn bạn đã thường xuyên giúp đỡ tôi.)"
-"唱歌","chànggē","Hát, ca hát","她唱歌唱得非常好听。(Cô ấy hát rất hay.)"
-"跳舞","tiàowǔ","Múa, khiêu vũ, nhảy đầm","妹妹很喜欢跳舞。(Em gái rất thích múa.)"
-"旅游","lǚyóu","Du lịch","每年夏天我们都去旅游。(Mỗi mùa hè chúng tôi đều đi du lịch.)"
-"上班","shàngbān","Đi làm, vào ca","爸爸早上八点去上班。(Bố đi làm lúc 8 giờ sáng.)"
-"生病","shēngbìng","Bị ốm, mắc bệnh","他生病了，今天没来上课。(Anh ấy bị ốm rồi, hôm nay không đến lớp.)"
-"跑步","pǎobù","Chạy bộ","早上跑步对身体很有好处。(Chạy bộ buổi sáng rất có lợi cho sức khỏe.)"
-"游泳","yóuyǒng","Bơi lội","夏天我喜欢去游泳。(Mùa hè tôi thích đi bơi.)"
-"打篮球","dǎ lánqiú","Chơi bóng rổ","下午我们去操场打篮球吧。(Chiều nay chúng mình ra sân chơi bóng rổ nhé.)"
-"踢足球","tī zúqiú","Đá bóng","男孩子们都喜欢踢足球。(Các bạn nam đều thích đá bóng.)"
-"休息","xiūxi","Nghỉ ngơi","工作累了就休息一下。(Làm việc mệt rồi thì nghỉ ngơi một chút đi.)"
-"考试","kǎoshì","Thi cử, bài kiểm tra","下周我们要参加汉语考试。(Tuần tới chúng tôi phải tham gia kỳ thi tiếng Trung.)"
-"找","zhǎo","Tìm, kiếm, trả lại tiền thừa","你在找什么呢？(Bạn đang tìm cái gì thế?)"
-"问","wèn","Hỏi","不懂的地方请问老师。(Chỗ nào không hiểu xin hãy hỏi thầy cô.)"
-"走","zǒu","Đi, bước đi, rời đi","时间不早了，我们走吧。(Thời gian không còn sớm nữa, chúng ta đi thôi.)"
-"进","jìn","Vào, tiến vào","请进，欢迎来我家！(Xin mời vào, hoan nghênh đến nhà tôi!)"
-"出","chū","Ra, xuất hiện","他刚走出教室。(Cậu ấy vừa bước ra khỏi lớp học.)"
-"穿","chuān","Mặc (quần áo), đi (giày tất)","今天天气冷，多穿件衣服。(Hôm nay trời lạnh, mặc thêm áo vào nhé.)"
-"懂","dǒng","Hiểu, hiểu biết","老师讲的我懂了。(Những gì thầy giảng em hiểu rồi ạ.)"
-"笑","xiào","Cười","看到大家高兴，他也笑了。(Thấy mọi người vui vẻ, anh ấy cũng cười.)"
-"哭","kū","Khóc","小妹妹为什么哭了？(Em gái nhỏ tại sao lại khóc thế?)"
-"给","gěi","Cho, tặng, đưa cho","妈妈给我买了一件新衣服。(Mẹ mua cho tôi một chiếc áo mới.)"
-"玩","wán","Chơi, vui chơi","周末你想去哪里玩？(Cuối tuần bạn muốn đi đâu chơi?)"
-"送","sòng","Tặng, tiễn đưa","朋友送我一本好书。(Bạn bè tặng tôi một cuốn sách hay.)"
-"准备","zhǔnbèi","Chuẩn bị","我们正在准备考试。(Chúng tôi đang chuẩn bị thi.)"
-"开始","kāishǐ","Bắt đầu","电影八点钟开始。(Bộ phim bắt đầu lúc 8 giờ.)"
-"介绍","jièshào","Giới thiệu","我来给大家介绍一下。(Để tôi giới thiệu với mọi người một chút.)"
-"欢迎","huānyíng","Hoan nghênh, chào đón","热烈欢迎新同学！(Nhiệt liệt chào đón các bạn học sinh mới!)"
-"回答","huídá","Trả lời","请回答老师的问题。(Xin hãy trả lời câu hỏi của thầy giáo.)"
-"希望","xīwàng","Hy vọng, mong muốn","我希望你能来参加聚会。(Tôi hy vọng bạn có thể đến dự buổi tiệc.)"
-"知道","zhīdào","Biết, hiểu rõ","你知道他在哪里吗？(Bạn có biết anh ấy đang ở đâu không?)"
-"觉得","juéde","Cảm thấy, thấy rằng","我觉得今天有点儿冷。(Tôi cảm thấy hôm nay hơi lạnh.)"
-"让","ràng","Để, bảo, nhường","老师让我回答问题。(Thầy giáo gọi em trả lời câu hỏi.)"
-"告诉","gàosu","Nói cho biết, bảo","请告诉我你的电话号码。(Xin hãy nói cho tôi biết số điện thoại của bạn.)"
-"等","děng","Đợi, chờ","请在这里等我五分钟。(Xin vui lòng đợi tôi ở đây 5 phút.)"
-"要","yào","Muốn, cần, phải, sắp","我要一杯冰咖啡。(Tôi muốn một ly cà phê đá.)"
-"身体","shēntǐ","Thân thể, sức khỏe","祝你身体健康！(Chúc bạn dồi dào sức khỏe!)"
-"眼睛","yǎnjing","Mắt, đôi mắt","她的眼睛又大又亮。(Đôi mắt của cô ấy vừa to vừa sáng.)"
-"事情","shìqing","Sự việc, việc, chuyện","今天我有很多事情要做。(Hôm nay tôi có rất nhiều việc phải làm.)"
-"铅笔","qiānbǐ","Bút chì","这支铅笔真好写。(Cây bút chì này viết rất êm.)"
-"报纸","bàozhǐ","Báo, tờ báo","爷爷每天早上看报纸。(Ông nội đọc báo mỗi sáng.)"
-"手机","shǒujī","Điện thoại di động","我的手机没电了。(Điện thoại của tôi hết pin rồi.)"
-"咖啡","kāfēi","Cà phê","喝咖啡能让人精神。(Uống cà phê giúp con người tỉnh táo.)"
-"牛奶","niúnǎi","Sữa bò, sữa tươi","睡前喝一杯热牛奶很好。(Trước khi ngủ uống một cốc sữa ấm rất tốt.)"
-"鸡蛋","jīdàn","Trứng gà","早饭我吃了一个鸡蛋。(Bữa sáng tôi đã ăn một quả trứng gà.)"
-"西瓜","xīguā","Dưa hấu","夏天吃西瓜很解渴。(Mùa hè ăn dưa hấu rất giải khát.)"
-"羊肉","yángròu","Thịt cừu","冬天吃羊肉很暖和。(Mùa đông ăn thịt cừu rất ấm người.)"
-"衣服","yīfu","Quần áo","这件衣服很适合你。(Bộ quần áo này rất hợp với bạn.)"
-"手表","shǒubiǎo","Đồng hồ đeo tay","这块手表是我生日礼物。(Chiếc đồng hồ này là quà sinh nhật của tôi.)"
-"颜色","yánsè","Màu sắc","你最喜欢什么颜色？(Bạn thích màu sắc nào nhất?)"
-"门","mén","Cửa, cổng","出门时请记得关门。(Khi ra ngoài xin nhớ đóng cửa.)"
-"房间","fángjiān","Căn phòng","我的房间又干净又安静。(Căn phòng của tôi vừa sạch sẽ vừa yên tĩnh.)"
-"教室","jiàoshì","Lớp học, phòng học","请同学们进教室坐好。(Mời các em học sinh vào lớp ngồi ngay ngắn.)"
-"机场","jīchǎng","Sân bay","我们开车去机场接朋友。(Chúng tôi lái xe đến sân bay đón bạn.)"
-"路","lù","Con đường, tuyến đường","去图书馆走这条路最近。(Đi đến thư viện thì đi con đường này là gần nhất.)"
-"车站","chēzhàn","Trạm xe, bến xe","公共汽车站在前面。(Trạm xe buýt ở ngay phía trước.)"
-"左边","zuǒbian","Bên trái","银行在学校的左边。(Ngân hàng ở bên trái trường học.)"
-"右边","yòubian","Bên phải","医院在右边，很容易找。(Bệnh viện ở bên phải, rất dễ tìm.)"
-"旁边","pángbiān","Bên cạnh","我就坐在你旁边。(Tôi ngồi ngay bên cạnh bạn.)"
-"外","wài","Bên ngoài","外面下雨了，带把伞吧。(Bên ngoài trời mưa rồi, mang ô theo nhé.)"
-"第一","dì-yī","Thứ nhất, đầu tiên, hạng nhất","他在考试中得了第一名。(Anh ấy đã đạt hạng nhất trong kỳ thi.)"
-"便宜","piányi","Rẻ","这件衣服真便宜。(Bộ quần áo này rẻ thật đấy.)"
-"贵","guì","Đắt, quý","这台电脑太贵了。(Chiếc máy tính này đắt quá.)"
-"忙","máng","Bận rộn","最近工作特别忙。(Dạo này công việc đặc biệt bận rộn.)"
-"累","lèi","Mệt mỏi","走了一整天，真累啊。(Đi bộ cả ngày trời, mệt thật đấy.)"
-"远","yuǎn","Xa","我家离公司很远。(Nhà tôi cách công ty rất xa.)"
-"近","jìn","Gần","学校离火车站很近。(Trường học cách nhà ga rất gần.)"
-"快","kuài","Nhanh, sắp","快点儿，我们要迟到了！(Nhanh lên nào, chúng ta sắp muộn rồi!)"
-"慢","màn","Chậm, từ từ","请你慢一点儿说。(Xin bạn hãy nói chậm một chút.)"
-"新","xīn","Mới","这是我新买的书包。(Đây là chiếc cặp sách mới mua của tôi.)"
-"旧","jiù","Cũ","这辆自行车很旧了。(Chiếc xe đạp này cũ lắm rồi.)"
-"晴","qíng","Trời nắng, tạnh ráo","今天是个大晴天。(Hôm nay là một ngày trời nắng đẹp.)"
-"阴","yīn","Trời âm u, râm mát","今天天气阴，可能会下雨。(Hôm nay trời âm u, có thể sẽ mưa.)"
-"错","cuò","Sai, nhầm","这道题你做错了。(Câu hỏi này bạn làm sai rồi.)"
-"长","cháng","Dài","这条路非常长。(Con đường này rất dài.)"
-"白","bái","Trắng, màu trắng","她穿了一件白色的衬衫。(Cô ấy mặc một chiếc áo sơ mi màu trắng.)"
-"黑","hēi","Đen, màu đen","黑色的汽车很大气。(Chiếc xe hơi màu đen trông rất sang trọng.)"
-"红","hóng","Đỏ, màu đỏ","红色的苹果很甜。(Quả táo màu đỏ rất ngọt.)"
-"已经","yǐjīng","Đã, rồi","我已经吃过早饭了。(Tôi đã ăn sáng rồi.)"
-"就","jiù","Thì, liền, ngay","我马上就到你家。(Tôi đến nhà bạn ngay đây.)"
-"还","hái","Còn, vẫn còn","我还有很多问题要问。(Tôi vẫn còn rất nhiều câu hỏi muốn hỏi.)"
-"也","yě","Cũng","我也是一名大学生。(Tôi cũng là một sinh viên đại học.)"
-"最","zuì","Nhất","我最喜欢吃中国菜。(Tôi thích ăn món ăn Trung Quốc nhất.)"
-"真","zhēn","Thật, thực sự","这里的风景真美丽！(Phong cảnh ở đây thật là đẹp!)"
-"别","bié","Đừng, chớ","别说话，老师来了。(Đừng nói chuyện nữa, thầy giáo đến rồi kìa.)"
-"一起","yìqǐ","Cùng nhau, cùng","我们一起去食堂吃饭吧。(Chúng mình cùng nhau đi nhà ăn dùng bữa nhé.)"
-"再","zài","Lại, thêm lần nữa","请你再说一遍。(Xin bạn hãy nói lại một lần nữa.)"
-"为什么","wèishénme","Tại sao, vì sao","你为什么喜欢学中文？(Tại sao bạn lại thích học tiếng Trung?)"
-"因为","yīnwèi","Bởi vì, do","因为天气冷，所以我没出门。(Bởi vì trời lạnh nên tôi không ra ngoài.)"
-"所以","suǒyǐ","Cho nên, vì thế","他很努力，所以成绩很好。(Anh ấy rất chăm chỉ, cho nên thành tích rất tốt.)"
-"但是","dànshì","Nhưng, tuy nhiên","汉语很难，但是很有趣。(Tiếng Trung rất khó, nhưng rất thú vị.)"
-"虽然","suīrán","Tuy rằng, mặc dù","虽然累，但我很高兴。(Mặc dù mệt, nhưng tôi rất vui.)"
-"比","bǐ","So với, hơn","今天比昨天冷得多。(Hôm nay lạnh hơn hôm qua nhiều.)"
-"努力","nǔlì","Nỗ lực, cố gắng, chăm chỉ","只要努力，就一定能成功。(Chỉ cần nỗ lực thì nhất định sẽ thành công.)"
-"聪明","cōngming","Thông minh, sáng dạ","这个小男孩非常聪明。(Cậu bé này vô cùng thông minh.)"
-"热情","rèqíng","Nhiệt tình, niềm nở","大家对新同学都很热情。(Mọi người đều rất nhiệt tình với học sinh mới.)"
-"认真","rènzhēn","Chăm chỉ, nghiêm túc","他学习态度很认真。(Thái độ học tập của anh ấy rất nghiêm túc.)"
-"客气","kèqi","Khách khí, lịch sự","大家都是朋友，别太客气。(Mọi người đều là bạn bè, đừng quá khách khí.)"
-"礼貌","lǐmào","Lễ phép, lịch sự","对长辈说话要有礼貌。(Nói chuyện với người lớn tuổi phải có lễ phép.)"
-"奇怪","qíguài","Kỳ lạ, quái lạ","这件事情真奇怪。(Sự việc này thật là kỳ lạ.)"
-"舒服","shūfu","Dễ chịu, thoải mái","喝了一杯热茶，感觉舒服多了。(Uống một ly trà nóng, cảm thấy dễ chịu hơn nhiều.)"
-"满意","mǎnyì","Hài lòng, vừa ý","老师对我的表现很满意。(Thầy giáo rất hài lòng với biểu hiện của tôi.)"
-"难过","nánguò","Buồn bã, đau lòng, khó chịu","听到这个消息，大家都很伤心难过。(Nghe tin này, mọi người đều rất đau lòng.)"
-"着急","zháojí","Lo lắng, sốt ruột, cuống quýt","别着急，事情总会有办法解决的。(Đừng sốt ruột, sự việc rồi sẽ có cách giải quyết thôi.)"
-"担心","dānxīn","Lo lắng, lo âu","妈妈总为我的健康担心。(Mẹ luôn lo lắng cho sức khỏe của tôi.)"
-"生气","shēngqì","Tức giận, giận dữ","他生气地离开了房间。(Anh ấy tức giận rời khỏi căn phòng.)"
-"害怕","hàipà","Sợ hãi, e ngại","小孩子常常害怕天黑。(Trẻ nhỏ thường sợ trời tối.)"
-"照顾","zhàogù","Chăm sóc, trông nom","生病时护士细心地照顾他。(Khi bị ốm, y tá đã chăm sóc anh ấy rất chu đáo.)"
-"参加","cānjiā","Tham gia, dự","明天我想参加学校的运动会。(Ngày mai tôi muốn tham gia đại hội thể thao của trường.)"
-"解决","jiějué","Giải quyết","这个问题必须尽快解决。(Vấn đề này phải giải quyết càng sớm càng tốt.)"
-"遇到","yùdào","Gặp phải, bắt gặp","在学习中遇到困难要多问。(Trong học tập gặp khó khăn thì phải hỏi nhiều.)"
-"记得","jìde","Nhớ, ghi nhớ","你还记得他的名字吗？(Bạn còn nhớ tên của anh ấy không?)"
-"忘记","wàngjì","Quên, không nhớ","别忘记明天带雨伞。(Đừng quên mang ô vào ngày mai nhé.)"
-"影响","yǐngxiǎng","Ảnh hưởng, tác động","熬夜会严重影响身体健康。(Thức khuya sẽ ảnh hưởng nghiêm trọng đến sức khỏe.)"
-"发现","fāxiàn","Phát hiện, nhận ra","我发现这本字典很有用。(Tôi phát hiện cuốn từ điển này rất hữu ích.)"
-"决定","juédìng","Quyết định","经过考虑，我决定去北京留学。(Sau khi suy nghĩ, tôi quyết định đi Bắc Kinh du học.)"
-"相信","xiāngxìn","Tin tưởng, tin cậy","我相信你一定能做得更好。(Tôi tin bạn nhất định có thể làm tốt hơn.)"
-"了解","liǎojiě","Hiểu rõ, tìm hiểu","我想深入了解中国文化。(Tôi muốn tìm hiểu sâu về văn hóa Trung Quốc.)"
-"选择","xuǎnzé","Lựa chọn, chọn lựa","面对困难，我们要做出正确的选择。(Đối mặt với khó khăn, chúng ta phải đưa ra lựa chọn đúng đắn.)"
-"要求","yāoqiú","Yêu cầu, đòi hỏi","老师对我们的要求很严格。(Thầy giáo có yêu cầu rất nghiêm khắc đối với chúng tôi.)"
-"提高","tígāo","Nâng cao, cải thiện","练习听力能提高汉语水平。(Luyện nghe có thể nâng cao trình độ tiếng Trung.)"
-"练习","liànxí","Luyện tập, bài tập","熟能生巧，多做练习很重要。(Trăm hay không bằng tay quen, làm nhiều bài tập rất quan trọng.)"
-"复习","fùxí","Ôn tập, xem lại","考试前我们要认真复习功课。(Trước kỳ thi chúng ta phải nghiêm túc ôn tập bài vở.)"
-"习惯","xíguàn","Thói quen, quen với","早睡早起是一个好习惯。(Ngủ sớm dậy sớm là một thói quen tốt.)"
-"打算","dǎsuàn","Dự định, tính toán","放假后你打算做什么？(Sau khi nghỉ lễ bạn dự định làm gì?)"
-"愿意","yuànyì","Sẵn lòng, bằng lòng","你愿意跟我一起去北京吗？(Bạn có bằng lòng cùng tôi đi Bắc Kinh không?)"
-"认为","rènwéi","Cho rằng, nghĩ rằng","我认为这个办法最有效。(Tôi cho rằng cách này là hiệu quả nhất.)"
-"必须","bìxū","Phải, bắt buộc phải","学生必须遵守学校纪律。(Học sinh bắt buộc phải tuân thủ kỷ luật nhà trường.)"
-"应该","yīnggāi","Nên, cần phải","身体不舒服应该去看医生。(Cơ thể không khỏe thì nên đi khám bác sĩ.)"
-"成绩","chéngjì","Thành tích, điểm số","这次考试他的成绩非常好。(Kỳ thi lần này thành tích của anh ấy rất tốt.)"
-"机会","jīhuì","Cơ hội, thời cơ","我们要珍惜每一个学习的机会。(Chúng ta phải trân trọng từng cơ hội học tập.)"
-"经理","jīnglǐ","Giám đốc, quản lý","李经理正在会议室开会。(Giám đốc Lý đang họp trong phòng họp.)"
-"同事","tóngshì","Đồng nghiệp","我和同事们相处得很融洽。(Tôi và các đồng nghiệp chung sống rất hòa thuận.)"
-"邻居","línjū","Hàng xóm, láng giềng","远亲不如近邻，邻居间要互相帮助。(Bán anh em xa mua láng giềng gần, hàng xóm nên giúp đỡ nhau.)"
-"司机","sījī","Tài xế, người lái xe","司机师傅开车很平稳。(Bác tài xế lái xe rất êm ái.)"
-"护士","hùshi","Y tá, điều dưỡng","医院里的护士工作很辛苦。(Các y tá trong bệnh viện làm việc rất vất vả.)"
-"师傅","shīfu","Thầy, bác thợ, sư phụ","师傅，请问去故宫怎么走？(Bác tài ơi, cho cháu hỏi đi đến Cố Cung đi đường nào ạ?)"
-"信用卡","xìnyòngkǎ","Thẻ tín dụng","在大型商场可以用信用卡付款。(Ở trung tâm thương mại lớn có thể thanh toán bằng thẻ tín dụng.)"
-"护照","hùzhào","Hộ chiếu","出国旅游必须带好护照。(Đi du lịch nước ngoài bắt buộc phải mang theo hộ chiếu.)"
-"行李箱","xínglixiāng","Va li hành lý","我的行李箱装满了衣服。(Chiếc va li hành lý của tôi chứa đầy quần áo.)"
-"地铁","dìtiě","Tàu điện ngầm","坐地铁出行既快又方便。(Đi tàu điện ngầm vừa nhanh lại vừa thuận tiện.)"
-"公共汽车","gōnggòng qìchē","Xe buýt công cộng","每天早晚我都坐公共汽车上下学。(Mỗi sáng và tối tôi đều đi xe buýt đi học.)"
-"空调","kōngtiáo","Điều hòa, máy lạnh","夏天开空调房间很凉快。(Mùa hè bật điều hòa căn phòng rất mát mẻ.)"
-"冰箱","bīngxiāng","Tủ lạnh","冰箱里放着很多新鲜水果。(Trong tủ lạnh có rất nhiều hoa quả tươi.)"
-"菜单","càidān","Thực đơn, menu","服务员，请给我们一份菜单。(Phục vụ ơi, xin mang cho chúng tôi một cuốn thực đơn.)"
-"筷子","kuàizi","Đũa, đôi đũa","中国人习惯用筷子吃饭。(Người Trung Quốc có thói quen dùng đũa ăn cơm.)"
-"面包","miànbāo","Bánh mì","早餐我喜欢吃面包喝牛奶。(Bữa sáng tôi thích ăn bánh mì uống sữa.)"
-"蛋糕","dàngāo","Bánh gato, bánh kem","祝你生日快乐，快来吃蛋糕吧！(Chúc bạn sinh nhật vui vẻ, mau lại ăn bánh kem nào!)"
-"饮料","yǐnliào","Đồ uống, nước giải khát","夏天喝冰饮料特别舒服。(Mùa hè uống đồ uống đá lạnh đặc biệt sảng khoái.)"
-"啤酒","píjiǔ","Bia","啤酒虽好，但不能喝太多。(Bia tuy ngon nhưng không nên uống quá nhiều.)"
-"葡萄","pútao","Nho, quả nho","这串葡萄又大又甜。(Chùm nho này vừa to lại vừa ngọt.)"
-"香蕉","xiāngjiāo","Chuối, quả chuối","吃香蕉对消化有好处。(Ăn chuối rất có lợi cho tiêu hóa.)"
-"季节","jìjié","Mùa, mùa vụ","一年四个季节，我最喜欢秋天。(Một năm bốn mùa, tôi thích mùa thu nhất.)"
-"春天","chūntiān","Mùa xuân","春天来了，花儿都开了。(Mùa xuân đến rồi, hoa đều đua nhau nở.)"
-"夏天","xiàtiān","Mùa hè","夏天的天气十分炎热。(Thời tiết mùa hè vô cùng oi bức.)"
-"秋天","qiūtiān","Mùa thu","秋天北京的红叶非常美丽。(Mùa thu lá đỏ ở Bắc Kinh vô cùng xinh đẹp.)"
-"冬天","dōngtiān","Mùa đông","冬天北方会下很大的雪。(Mùa đông miền Bắc tuyết rơi rất dày.)"
-"太阳","tàiyáng","Mặt trời","早上太阳从东方升起。(Buổi sáng mặt trời mọc ở hướng đông.)"
-"月亮","yuèliang","Mặt trăng","中秋节的月亮特别圆。(Mặt trăng đêm Trung thu đặc biệt tròn trịa.)"
-"世界","shìjiè","Thế giới","我想去看看外面的大世界。(Tôi muốn đi ngắm nhìn thế giới bao la bên ngoài.)"
-"历史","lìshǐ","Lịch sử","中国有着悠久的历史和文化。(Trung Quốc có lịch sử và văn hóa lâu đời.)"
-"文化","wénhuà","Văn hóa","学习一种语言就是了解一种文化。(Học một ngôn ngữ chính là tìm hiểu một nền văn hóa.)"
-"环境","huánjìng","Môi trường, hoàn cảnh","保护环境是每个人的责任。(Bảo vệ môi trường là trách nhiệm của mỗi người.)"
-"音乐","yīnyuè","Âm nhạc","优美的音乐让人心情放松。(Âm nhạc êm dịu khiến tâm trạng con người thư thái.)"
-"体育","tǐyù","Thể dục, thể thao","经常参加体育活动能强身健体。(Thường xuyên tham gia hoạt động thể thao giúp rèn luyện cơ thể.)"
-"比赛","bǐsài","Cuộc thi, trận đấu","昨天的足球比赛太精彩了！(Trận đấu bóng đá hôm qua quá tuyệt vời!)"
-"办法","bànfǎ","Biện pháp, cách làm","遇到困难要积极想办法。(Gặp khó khăn thì phải tích cực tìm biện pháp.)"
-"关系","guānxi","Quan hệ, mối quan hệ","我们两家关系一直很好。(Mối quan hệ giữa hai nhà chúng tôi luôn rất tốt.)"
-"作用","zuòyòng","Tác dụng, vai trò","这种药对感冒有很好的作用。(Loại thuốc này có tác dụng rất tốt đối với bệnh cảm.)"
-"简单","jiǎndān","Đơn giản","这个问题其实很简单。(Vấn đề này thực ra rất đơn giản.)"
-"容易","róngyì","Dễ dàng","学好一门外语不容易。(Học giỏi một ngoại ngữ không hề dễ dàng.)"
-"困难","kùnnan","Khó khăn","再大的困难也能克服。(Khó khăn lớn đến mấy cũng có thể vượt qua.)"
-"清楚","qīngchu","Rõ ràng, hiểu rõ","请你说得清楚一点儿。(Xin bạn hãy nói rõ ràng hơn một chút.)"
-"干净","gānjìng","Sạch sẽ","教室被打扫得干干净净。(Lớp học được quét dọn sạch sẽ tinh tươm.)"
-"渴","kě","Khát nước","跑完步我觉得很渴。(Chạy bộ xong tôi cảm thấy rất khát.)"
-"饿","è","Đói","忙了一上午，肚子饿了。(Bận rộn cả buổi sáng, bụng đói meo rồi.)"
-"饱","bǎo","No","今天吃得很饱，谢谢招待。(Hôm nay tôi ăn rất no, cảm ơn sự tiếp đón.)"
-"疼","téng","Đau","他头疼得厉害，需要休息。(Anh ấy bị đau đầu dữ dội, cần được nghỉ ngơi.)"
-"瘦","shòu","Gầy, ốm","最近工作太累，他瘦了不少。(Dạo này công việc quá mệt, anh ấy gầy đi trông thấy.)"
-"胖","pàng","Béo, mập","坚持锻炼才能避免发胖。(Kiên trì tập luyện mới tránh bị tăng cân.)"
-"矮","ǎi","Thấp, lùn","弟弟比哥哥矮一点儿。(Em trai thấp hơn anh trai một chút.)"
-"迟到","chídào","Đến muộn, đi trễ","上学不要迟到。(Đi học không được đi muộn nhé.)"
-"借","jiè","Mượn, vay, cho mượn","我想去图书馆借几本中文书。(Tôi muốn đến thư viện mượn vài cuốn sách tiếng Trung.)"
-"还","huán","Trả lại, hoàn trả","借的书记得按时归还。(Sách đã mượn nhớ trả đúng hạn nhé.)"
-"搬","bān","Dọn, khiêng, chuyển (nhà)","下个星期我们要搬新家了。(Tuần tới chúng tôi sắp chuyển sang nhà mới rồi.)"
-"接","jiē","Đón, tiếp nhận, nghe (điện thoại)","我去机场接从北京来的朋友。(Tôi đi sân bay đón người bạn đến từ Bắc Kinh.)"
-"拿","ná","Cầm, lấy","请帮我拿一下桌上的书包。(Làm ơn cầm giúp tôi chiếc cặp sách trên bàn.)"
-"放","fàng","Đặt, để, thả","请把书放在桌子上。(Xin hãy đặt sách lên trên bàn.)"
-"挂","guà","Treo, mắc, dập máy","墙上挂着一张世界地图。(Trên tường có treo một tấm bản đồ thế giới.)"
-"洗","xǐ","Rửa, giặt","饭前一定要认真洗手。(Trước bữa ăn nhất định phải rửa tay cẩn thận.)"
-"刷牙","shuāyá","Đánh răng","早晚刷牙能保护牙齿健康。(Đánh răng sáng tối giúp bảo vệ hàm răng khỏe mạnh.)"
-"变化","biànhuà","Biến đổi, sự thay đổi","几年不见，家乡的变化太大了！(Mấy năm không gặp, quê hương thay đổi lớn quá!)"
-"结束","jiéshù","Kết thúc, chấm dứt","会议大概在十一点结束。(Cuộc họp dự kiến kết thúc vào khoảng 11 giờ.)"
-"刚才","gāngcái","Vừa nãy, ban nãy","刚才你在跟谁通电话？(Vừa nãy bạn đang gọi điện thoại với ai thế?)"
-"马上","mǎshàng","Ngay lập tức, tức thì","我马上就到，请稍等。(Tôi đến ngay đây, xin vui lòng đợi một chút.)"
-"一直","yìzhí","Luôn luôn, thẳng một mạch","沿着这条路一直往前走就到了。(Cứ đi thẳng men theo con đường này là tới.)"
-"总是","zǒngshì","Luôn luôn, lúc nào cũng","他总是第一个来到教室。(Cậu ấy luôn là người đầu tiên đến lớp.)"
-"经常","jīngcháng","Thường xuyên, hay","我们经常去图书馆自习。(Chúng tôi thường xuyên đến thư viện tự học.)"
-"突然","tūrán","Đột nhiên, bất ngờ","天突然下起了大雨。(Trời đột nhiên đổ cơn mưa to.)"
-"一边","yìbiān","Vừa... vừa...","他喜欢一边听音乐一边做作业。(Cậu ấy thích vừa nghe nhạc vừa làm bài tập.)"
-"如果","rúguǒ","Nếu, nếu như","如果有不懂的地方，请随时问我。(Nếu có chỗ nào không hiểu, xin cứ hỏi tôi bất cứ lúc nào.)"
-"不但","búdàn","Không những, không chỉ","这双鞋不但漂亮，而且很舒服。(Đôi giày này không những đẹp mà còn rất êm ái.)"
-"而且","érqiě","Mà còn, hơn nữa","他汉语说得好，而且会写书法。(Anh ấy nói tiếng Trung giỏi mà còn biết viết thư pháp.)"
-"关于","guānyú","Về, đối với","关于这个问题，我们下次再讨论。(Về vấn đề này, lần tới chúng ta sẽ thảo luận tiếp.)"
+﻿Chữ Hán,Pinyin,Nghĩa tiếng Việt,Ví dụ minh họa,Cấp độ
+爱,ài,"Yêu, thích",我爱我的爸爸妈妈。(Tôi yêu bố mẹ của tôi.),HSK1
+八,bā,Tám (8),他早上八点去上课。(Anh ấy đi học lúc 8 giờ sáng.),HSK1
+爸爸,bàba,"Bố, ba, cha",我爸爸是医生。(Bố tôi là bác sĩ.),HSK1
+杯子,bēi zi,Tách; thủy tinh; 支,,HSK1
+北京,Běijīng,Bắc Kinh,北京是中国的首都。(Bắc Kinh là thủ đô của Trung Quốc.),HSK1
+本,běn,"Quyển, cuốn (sách, vở)",我买了两本书。(Tôi đã mua hai cuốn sách.),HSK1
+不客气,bú kèqi,"Không có gì, đừng khách sáo","不用谢，不客气。(Không cần cảm ơn, đừng khách khí.)",HSK1
+不,bù,"Không, chẳng","我不是老师，我是学生。(Tôi không phải giáo viên, tôi là học sinh.)",HSK1
+菜,cài,Món ăn (loại thức ăn); rau; rau,,HSK1
+茶,chá,"Trà, chè",中国人很喜欢喝茶。(Người Trung Quốc rất thích uống trà.),HSK1
+吃,chī,Ăn; tiêu thụ; ăn ở (một quán cà phê vv),,HSK1
+出租车,chūzūchē,Xe taxi,我坐出租车去火车站。(Tôi đi taxi đến nhà ga xe lửa.),HSK1
+打电话,dǎ diàn huà,Để gọi điện thoại,,HSK1
+大,dà,"To, lớn",这个西瓜真大！(Quả dưa hấu này to thật!),HSK1
+的,de,Của; ~'s (hạt sở hữu); (dùng sau thuộc tính),,HSK1
+点,diǎn,"Giờ, chút, điểm",现在几点了？(Bây giờ là mấy giờ rồi?),HSK1
+电脑,diànnǎo,Máy tính,我用电脑学习和工作。(Tôi dùng máy tính để học tập và làm việc.),HSK1
+电视,diànshì,"Ti vi, truyền hình",晚上我和家人一起看电视。(Buổi tối tôi xem tivi cùng gia đình.),HSK1
+电影,diànyǐng,"Phim, điện ảnh",周末我们去看电影吧。(Cuối tuần chúng mình đi xem phim đi.),HSK1
+东西,dōngxi,"Đồ đạc, vật phẩm, thứ",你去商店买了什么东西？(Bạn đi cửa hàng mua những thứ gì thế?),HSK1
+都,dōu,"Đều, tất cả",他们都是中国留学生。(Họ đều là du học sinh Trung Quốc.),HSK1
+读,dú,Đọc,跟我一起读这个生词。(Cùng đọc từ mới này theo tôi.),HSK1
+对不起,duìbuqǐ,Xin lỗi,"对不起，我迟到了。(Xin lỗi, tôi đến muộn rồi.)",HSK1
+多,duō,Nhiều,今天来了很多朋友。(Hôm nay có rất nhiều bạn bè đến.),HSK1
+多少,duōshao,Bao nhiêu,这本书多少钱？(Quyển sách này bao nhiêu tiền?),HSK1
+儿子,érzi,Con trai,他的儿子正在做作业。(Con trai của anh ấy đang làm bài tập.),HSK1
+二,èr,Hai (2),桌子上有两个苹果。(Trên bàn có hai quả táo.),HSK1
+饭馆,fànguǎn,"Nhà hàng, quán ăn",这家饭馆的菜很好吃。(Món ăn của quán này rất ngon.),HSK1
+飞机,fēijī,Máy bay,我们坐飞机去中国。(Chúng tôi đi máy bay đến Trung Quốc.),HSK1
+分钟,fēn zhōng,Phút,,HSK1
+高兴,gāoxìng,"Vui vẻ, phấn khởi",今天大家都很高兴。(Hôm nay mọi người đều rất vui vẻ.),HSK1
+个,gè,"Cái, chiếc (lượng từ phổ biến)",我买了一个西瓜。(Tôi đã mua một quả dưa hấu.),HSK1
+工作,gōngzuò,"Công việc, làm việc",你喜欢你的工作吗？(Bạn có thích công việc của mình không?),HSK1
+狗,gǒu,Con chó,那只小狗非常聪明。(Chú chó con kia rất thông minh.),HSK1
+汉语,Hàn yǔ,Tiếng Trung,,HSK1
+好,hǎo,"Tốt, đẹp, khỏe, hay",今天天气很好。(Thời tiết hôm nay rất đẹp.),HSK1
+喝,hē,Uống; Chúa ơi!,,HSK1
+和,hé,"Và, cùng với",我和姐姐一起去超市。(Tôi cùng chị gái đi siêu thị.),HSK1
+很,hěn,Rất,这本书很有意思。(Cuốn sách này rất thú vị.),HSK1
+后面,hòu mian,Ở phía sau; mặt sau; đằng sau,,HSK1
+回,huí,Để uốn cong; quay trở lại ; xoay vòng,,HSK1
+会,huì,"Biết (qua học hỏi), sẽ",我会说一点儿汉语。(Tôi biết nói một chút tiếng Trung.),HSK1
+火车站,huǒchēzhàn,"Ga xe lửa, bến tàu hỏa",火车站离这里不远。(Ga xe lửa cách đây không xa.),HSK1
+几,jǐ,"Mấy, vài",你家有几口人？(Nhà bạn có mấy người?),HSK1
+家,jiā,"Nhà, gia đình",我家就在学校旁边。(Nhà tôi ở ngay cạnh trường học.),HSK1
+叫,jiào,"Kêu, gọi, tên là",我叫王明。(Tôi tên là Vương Minh.),HSK1
+今天,jīntiān,Hôm nay,今天天气真好。(Hôm nay thời tiết thật đẹp.),HSK1
+九,jiǔ,Chín (9),现在是九点半。(Bây giờ là 9 giờ rưỡi.),HSK1
+开,kāi,"Mở, lái xe, bật",爸爸每天开车去上班。(Bố lái xe đi làm mỗi ngày.),HSK1
+看,kàn,"Xem, nhìn, ngắm, đọc",请看黑板上的字。(Xin mời nhìn chữ trên bảng.),HSK1
+看见,kànjiàn,"Nhìn thấy, trông thấy",你看见我的手机了吗？(Bạn có nhìn thấy điện thoại của tôi đâu không?),HSK1
+块,kuài,"Đồng, tệ (đơn vị tiền tệ)",这件衣服五十块。(Bộ quần áo này 50 tệ.),HSK1
+来,lái,Đến ; đến ; đi vòng quanh,,HSK1
+老师,lǎoshī,"Giáo viên, thầy cô giáo",李老师对学生很好。(Thầy Lý đối xử với học sinh rất tốt.),HSK1
+了,le,( trợ từ tình thái tăng cường mệnh đề trước); (đánh dấu hành động đã hoàn thành),,HSK1
+冷,lěng,Lạnh,"今天天气很冷，多穿点衣服。(Hôm nay trời rất lạnh, mặc thêm quần áo nhé.)",HSK1
+里,lǐ,Li (dặm Trung Quốc); 500 mét (hiện đại); nhà,,HSK1
+零,líng,Số không (0),我的房间号是三零五。(Số phòng của tôi là 305.),HSK1
+六,liù,Sáu (6),房间里有六个人。(Trong phòng có sáu người.),HSK1
+妈妈,māma,"Mẹ, má",我妈妈做的菜很好吃。(Món mẹ tôi nấu rất ngon.),HSK1
+吗,ma,(thẻ câu hỏi),,HSK1
+买,mǎi,Mua,我想买一台新电脑。(Tôi muốn mua một chiếc máy tính mới.),HSK1
+猫,māo,Con mèo,我家有一只小花猫。(Nhà tôi có một chú mèo hoa.),HSK1
+没,méi,(tiền tố phủ định cho động từ); chưa có; không,,HSK1
+没关系,méi guānxi,"Không có gì, không sao đâu","没关系，别担心。(Không sao đâu, đừng lo lắng.)",HSK1
+米饭,mǐfàn,Cơm,今天中午我们吃米饭。(Trưa nay chúng tôi ăn cơm.),HSK1
+明天,míngtiān,Ngày mai,明天我们一起去商店。(Ngày mai chúng ta cùng đi cửa hàng nhé.),HSK1
+名字,míngzi,"Tên, họ tên",请写下你的名字。(Xin vui lòng viết tên của bạn xuống.),HSK1
+哪,nǎ,"Nào, đâu",你想去哪个地方？(Bạn muốn đi nơi nào?),HSK1
+那,nà,"Đó, kia",那是谁的电脑？(Kia là máy tính của ai?),HSK1
+呢,ne,"Trợ từ chỉ ra rằng câu hỏi được hỏi trước đó sẽ được áp dụng cho từ trước (""What about ...?""; ""And ...?""); hạt để hỏi về vị trí (""Ở đâu ...?"")",,HSK1
+能,néng,"Có thể (năng lực, điều kiện)",我今天能去你家吗？(Hôm nay tôi có thể đến nhà bạn được không?),HSK1
+你,nǐ,"Bạn, anh, chị (ngôi thứ 2 số ít)","你好，很高兴认识你。(Chào bạn, rất vui được quen biết bạn.)",HSK1
+年,nián,Năm,我学汉语学了一年。(Tôi học tiếng Trung được một năm rồi.),HSK1
+女儿,nǚ'ér,Con gái,我有一个可爱的女儿。(Tôi có một cô con gái đáng yêu.),HSK1
+朋友,péngyou,"Bạn bè, người bạn",他是我的好朋友。(Cậu ấy là người bạn tốt của tôi.),HSK1
+漂亮,piàoliang,"Xinh đẹp, đẹp đẽ",这朵花很漂亮。(Bông hoa này rất đẹp.),HSK1
+苹果,píngguǒ,Quả táo,你想吃苹果吗？(Bạn có muốn ăn táo không?),HSK1
+七,qī,Bảy (7),一个星期有七天。(Một tuần có bảy ngày.),HSK1
+钱,qián,Đồng xu; tiền bạc; đơn vị trọng lượng,,HSK1
+前面,qián miàn,Phía trước; ở phía trước; trước,,HSK1
+请,qǐng,"Mời, xin vui lòng","请坐，请喝茶。(Xin mời ngồi, mời uống trà.)",HSK1
+去,qù,Đi ; đi đến (một nơi); khiến phải đi hoặc gửi (sb),,HSK1
+热,rè,Nóng,夏天北京的天气很热。(Mùa hè thời tiết ở Bắc Kinh rất nóng.),HSK1
+人,rén,Người,商场里有很多人。(Trong trung tâm thương mại có rất nhiều người.),HSK1
+认识,rènshi,"Quen biết, nhận biết",很高兴认识你！(Rất vui được làm quen với bạn!),HSK1
+日,rì,"Ngày, mặt trời",今天是十月一日。(Hôm nay là ngày 1 tháng 10.),HSK1
+三,sān,Ba (3),三天后我们去北京。(Ba ngày nữa chúng tôi đi Bắc Kinh.),HSK1
+商店,shāngdiàn,"Cửa hàng, tiệm",我想去商店买水。(Tôi muốn đi cửa hàng mua nước.),HSK1
+上,shàng,Trên cùng; trên; ở trên,,HSK1
+上午,shàngwǔ,Buổi sáng (trước 12h),上午九点我有课。(9 giờ sáng tôi có tiết học.),HSK1
+少,shǎo,Ít,杯子里的水很少。(Nước trong cốc rất ít.),HSK1
+谁,shéi,Ai,谁是你的班长？(Ai là lớp trưởng của bạn?),HSK1
+什么,shénme,Cái gì,你叫什么名字？(Bạn tên là gì?),HSK1
+十,shí,Mười (10),这个苹果十块钱。(Quả táo này mười tệ.),HSK1
+时候,shí hou,Thời gian; khoảng thời gian; khoảnh khắc,,HSK1
+是,shì,"Là, vâng, phải",我是越南人。(Tôi là người Việt Nam.),HSK1
+书,shū,"Sách, cuốn sách",我每天都看书。(Mỗi ngày tôi đều đọc sách.),HSK1
+水,shuǐ,Nước,多喝热水对身体好。(Uống nhiều nước ấm rất tốt cho cơ thể.),HSK1
+水果,shuǐ guǒ,Trái cây,,HSK1
+睡觉,shuì jiào,Đi ngủ; đi ngủ,,HSK1
+说话,shuōhuà,"Nói chuyện, nói",上课请不要说话。(Trong giờ học xin đừng nói chuyện.),HSK1
+四,sì,Bốn (4),一年有四个季节。(Một năm có bốn mùa.),HSK1
+岁,suì,Tuổi,我弟弟今年十岁。(Em trai tôi năm nay 10 tuổi.),HSK1
+他,tā,"Anh ấy, ông ấy, cậu ấy",他是我的汉语老师。(Thầy ấy là giáo viên tiếng Trung của tôi.),HSK1
+她,tā,"Cô ấy, bà ấy, chị ấy",她非常漂亮。(Cô ấy rất xinh đẹp.),HSK1
+太,tài,"Quá, lắm","太好了，我们一起去吧！(Tốt quá rồi, chúng ta cùng đi thôi!)",HSK1
+天气,tiānqì,Thời tiết,今天天气怎么样？(Thời tiết hôm nay thế nào?),HSK1
+听,tīng,Nghe,你在听什么音乐？(Bạn đang nghe nhạc gì thế?),HSK1
+同学,tóngxué,"Bạn cùng lớp, bạn học",我们是大学同学。(Chúng tôi là bạn cùng học đại học.),HSK1
+喂,wèi,Cho ăn,,HSK1
+我,wǒ,"Tôi, ta, mình (ngôi thứ nhất)",我喜欢学习汉语。(Tôi thích học tiếng Trung.),HSK1
+我们,wǒmen,"Chúng tôi, chúng ta",Chúng tôi đều là bạn tốt。(我们都是好朋友。),HSK1
+五,wǔ,Năm (5),今天星期五。(Hôm nay là thứ Sáu.),HSK1
+喜欢,xǐhuan,"Thích, ưa thích",我喜欢听中国音乐。(Tôi thích nghe nhạc Trung Quốc.),HSK1
+下,xià,Xuống; đi xuống; dưới,,HSK1
+下午,xiàwǔ,Buổi chiều,下午我去图书馆。(Buổi chiều tôi đi thư viện.),HSK1
+下雨,xià yǔ,Mưa; nhiều mưa,,HSK1
+先生,xiānsheng,"Ông, ngài, quý ông",王先生在办公室吗？(Ông Vương có ở văn phòng không?),HSK1
+现在,xiàn zài,Hiện nay; hiện tại; vào lúc này,,HSK1
+想,xiǎng,"Muốn, nhớ, suy nghĩ",我想喝一杯热茶。(Tôi muốn uống một cốc trà nóng.),HSK1
+小,xiǎo,"Nhỏ, bé",那只小猫真可爱。(Chú mèo nhỏ kia thật đáng yêu.),HSK1
+小姐,xiǎojiě,"Cô gái, tiểu thư, chị",那位小姐真漂亮。(Cô gái kia thật xinh đẹp.),HSK1
+些,xiē,"Một số, một vài",桌子上有一些水果。(Trên bàn có một vài loại hoa quả.),HSK1
+写,xiě,Viết,他在写汉字。(Cậu ấy đang viết chữ Hán.),HSK1
+谢谢,xièxie,Cảm ơn,谢谢你的帮助。(Cảm ơn sự giúp đỡ của bạn.),HSK1
+星期,xīngqī,"Tuần, thứ",星期天你去做什么？(Chủ nhật bạn đi làm gì?),HSK1
+学生,xuésheng,"Học sinh, sinh viên",学校里有很多学生。(Trong trường có rất nhiều học sinh.),HSK1
+学习,xuéxí,"Học tập, học",我们要好好学习。(Chúng ta phải học tập thật tốt.),HSK1
+学校,xuéxiào,Trường học,我们的学校很漂亮。(Trường học của chúng tôi rất đẹp.),HSK1
+一,yī,Một (1),我有一个好朋友。(Tôi có một người bạn tốt.),HSK1
+衣服,yīfu,Quần áo,这件衣服很适合你。(Bộ quần áo này rất hợp với bạn.),HSK1
+医生,yīshēng,Bác sĩ,生病了要去医院看医生。(Bị ốm thì phải đến bệnh viện khám bác sĩ.),HSK1
+医院,yīyuàn,Bệnh viện,我妈妈在医院工作。(Mẹ tôi làm việc ở bệnh viện.),HSK1
+椅子,yǐ zi,Ghế; 套,,HSK1
+有,yǒu,Có ; có; có,,HSK1
+月,yuè,Tháng,我的生日是八月五日。(Sinh nhật của tôi là ngày 5 tháng 8.),HSK1
+在,zài,"Ở, tại, đang",老师在教室里。(Thầy giáo đang ở trong lớp học.),HSK1
+再见,zàijiàn,Tạm biệt,"明天见，再见！(Mai gặp lại, tạm biệt!)",HSK1
+怎么,zěnme,"Như thế nào, sao, làm sao",这个字怎么读？(Chữ này đọc như thế nào?),HSK1
+怎么样,zěnmeyàng,"Thế nào, ra sao",你觉得这本书怎么样？(Bạn thấy cuốn sách này thế nào?),HSK1
+这,zhè,"Đây, này",这是我的汉语书。(Đây là sách tiếng Trung của tôi.),HSK1
+中国,Zhōngguó,Trung Quốc,我想去中国旅游。(Tôi muốn đi Trung Quốc du lịch.),HSK1
+中午,zhōngwǔ,Buổi trưa,中午我们一起吃米饭。(Buổi trưa chúng mình cùng ăn cơm nhé.),HSK1
+住,zhù,"Ở, cư trú, sinh sống",你住在哪里？(Bạn sống ở đâu?),HSK1
+桌子,zhuō zi,Bàn; bàn làm việc; 套,,HSK1
+字,zì,Thư; biểu tượng; nhân vật,,HSK1
+昨天,zuótiān,Hôm qua,昨天你去哪里了？(Hôm qua bạn đã đi đâu thế?),HSK1
+坐,zuò,"Ngồi, đi (tàu, xe)",请坐在这里等一下。(Xin mời ngồi đây chờ một lát.),HSK1
+做,zuò,Làm ; làm ; để sản xuất,,HSK1
+吧,ba,(tiểu từ tình thái biểu thị sự gợi ý hoặc phỏng đoán); ...Phải?; ...ĐƯỢC RỒI?,,HSK2
+白,bái,"Trắng, màu trắng",她穿了一件白色的衬衫。(Cô ấy mặc một chiếc áo sơ mi màu trắng.),HSK2
+百,bǎi,Trăm; nhiều; tất cả các loại,,HSK2
+帮助,bāngzhù,"Giúp đỡ, sự trợ giúp",谢谢你经常帮助我。(Cảm ơn bạn đã thường xuyên giúp đỡ tôi.),HSK2
+报纸,bàozhǐ,"Báo, tờ báo",爷爷每天早上看报纸。(Ông nội đọc báo mỗi sáng.),HSK2
+比,bǐ,"So với, hơn",今天比昨天冷得多。(Hôm nay lạnh hơn hôm qua nhiều.),HSK2
+别,bié,"Đừng, chớ","别说话，老师来了。(Đừng nói chuyện nữa, thầy giáo đến rồi kìa.)",HSK2
+长,cháng,Dài,这条路非常长。(Con đường này rất dài.),HSK2
+唱歌,chànggē,"Hát, ca hát",她唱歌唱得非常好听。(Cô ấy hát rất hay.),HSK2
+出,chū,"Ra, xuất hiện",他刚走出教室。(Cậu ấy vừa bước ra khỏi lớp học.),HSK2
+穿,chuān,"Mặc (quần áo), đi (giày tất)","今天天气冷，多穿件衣服。(Hôm nay trời lạnh, mặc thêm áo vào nhé.)",HSK2
+船,chuán,Một chiếc thuyền; tàu; tàu,,HSK2
+次,cì,Tiếp theo theo trình tự; thứ hai; thứ hai (ngày,,HSK2
+从,cóng,Từ ; qua; đi qua,,HSK2
+错,cuò,"Sai, nhầm",这道题你做错了。(Câu hỏi này bạn làm sai rồi.),HSK2
+打篮球,dǎ lánqiú,Chơi bóng rổ,下午我们去操场打篮球吧。(Chiều nay chúng mình ra sân chơi bóng rổ nhé.),HSK2
+大家,dà jiā,Mọi người; gia đình có ảnh hưởng; chuyên gia tuyệt vời,,HSK2
+但是,dànshì,"Nhưng, tuy nhiên","汉语很难，但是很有趣。(Tiếng Trung rất khó, nhưng rất thú vị.)",HSK2
+到,dào,Đến (một nơi); cho đến (một thời điểm); lên đến,,HSK2
+得,de,Trợ từ cấu trúc: dùng sau động từ (hoặc tính từ làm động từ chính); liên kết nó với cụm từ chỉ tác dụng sau đây; bằng cấp,,HSK2
+弟弟,dì di,Em trai; 位,,HSK2
+第一,dì-yī,"Thứ nhất, đầu tiên, hạng nhất",他在考试中得了第一名。(Anh ấy đã đạt hạng nhất trong kỳ thi.),HSK2
+懂,dǒng,"Hiểu, hiểu biết",老师讲的我懂了。(Những gì thầy giảng em hiểu rồi ạ.),HSK2
+房间,fángjiān,Căn phòng,我的房间又干净又安静。(Căn phòng của tôi vừa sạch sẽ vừa yên tĩnh.),HSK2
+非常,fēi cháng,Bất thường; phi thường; cực đoan,,HSK2
+服务员,fú wù yuán,Bồi bàn; cô hầu bàn; tiếp viên,,HSK2
+高,gāo,Cao; cao; trên mức trung bình,,HSK2
+告诉,gàosu,"Nói cho biết, bảo",请告诉我你的电话号码。(Xin hãy nói cho tôi biết số điện thoại của bạn.),HSK2
+哥哥,gē ge,Anh trai; 位,,HSK2
+给,gěi,"Cho, tặng, đưa cho",妈妈给我买了一件新衣服。(Mẹ mua cho tôi một chiếc áo mới.),HSK2
+公共汽车,gōnggòng qìchē,Xe buýt công cộng,每天早晚我都坐公共汽车上下学。(Mỗi sáng và tối tôi đều đi xe buýt đi học.),HSK2
+公斤,gōng jīn,Kilôgam (kg),,HSK2
+公司,gōng sī,(kinh doanh) công ty; công ty; chắc chắn,,HSK2
+贵,guì,"Đắt, quý",这台电脑太贵了。(Chiếc máy tính này đắt quá.),HSK2
+还,huán,"Trả lại, hoàn trả",借的书记得按时归还。(Sách đã mượn nhớ trả đúng hạn nhé.),HSK2
+孩子,hái zi,Đứa trẻ,,HSK2
+好吃,hǎo chī,Ngon; thơm ngon,,HSK2
+号,hào,Số thứ tự; ngày trong tháng; đánh dấu,,HSK2
+黑,hēi,"Đen, màu đen",黑色的汽车很大气。(Chiếc xe hơi màu đen trông rất sang trọng.),HSK2
+红,hóng,"Đỏ, màu đỏ",红色的苹果很甜。(Quả táo màu đỏ rất ngọt.),HSK2
+欢迎,huānyíng,"Hoan nghênh, chào đón",热烈欢迎新同学！(Nhiệt liệt chào đón các bạn học sinh mới!),HSK2
+回答,huídá,Trả lời,请回答老师的问题。(Xin hãy trả lời câu hỏi của thầy giáo.),HSK2
+机场,jīchǎng,Sân bay,我们开车去机场接朋友。(Chúng tôi lái xe đến sân bay đón bạn.),HSK2
+鸡蛋,jīdàn,Trứng gà,早饭我吃了一个鸡蛋。(Bữa sáng tôi đã ăn một quả trứng gà.),HSK2
+件,jiàn,Mục; thành phần; phân loại sự kiện,,HSK2
+教室,jiàoshì,"Lớp học, phòng học",请同学们进教室坐好。(Mời các em học sinh vào lớp ngồi ngay ngắn.),HSK2
+姐姐,jiě jie,Chị gái,,HSK2
+介绍,jièshào,Giới thiệu,我来给大家介绍一下。(Để tôi giới thiệu với mọi người một chút.),HSK2
+进,jìn,"Vào, tiến vào","请进，欢迎来我家！(Xin mời vào, hoan nghênh đến nhà tôi!)",HSK2
+近,jìn,Gần,学校离火车站很近。(Trường học cách nhà ga rất gần.),HSK2
+就,jiù,"Thì, liền, ngay",我马上就到你家。(Tôi đến nhà bạn ngay đây.),HSK2
+觉得,juéde,"Cảm thấy, thấy rằng",我觉得今天有点儿冷。(Tôi cảm thấy hôm nay hơi lạnh.),HSK2
+咖啡,kāfēi,Cà phê,喝咖啡能让人精神。(Uống cà phê giúp con người tỉnh táo.),HSK2
+开始,kāishǐ,Bắt đầu,电影八点钟开始。(Bộ phim bắt đầu lúc 8 giờ.),HSK2
+考试,kǎoshì,"Thi cử, bài kiểm tra",下周我们要参加汉语考试。(Tuần tới chúng tôi phải tham gia kỳ thi tiếng Trung.),HSK2
+可能,kě néng,Có thể (xảy ra); có thể; có thể xảy ra,,HSK2
+可以,kě yǐ,Có thể; có thể; có thể,,HSK2
+课,kè,Chủ đề; khóa học; lớp học,,HSK2
+快,kuài,"Nhanh, sắp","快点儿，我们要迟到了！(Nhanh lên nào, chúng ta sắp muộn rồi!)",HSK2
+快乐,kuài lè,Hạnh phúc; vui vẻ,,HSK2
+累,lèi,Mệt mỏi,"走了一整天，真累啊。(Đi bộ cả ngày trời, mệt thật đấy.)",HSK2
+离,lí,Rời đi; chia tay; phải xa,,HSK2
+两,liǎng,Cả hai; hai; ounce,,HSK2
+路,lù,"Con đường, tuyến đường",去图书馆走这条路最近。(Đi đến thư viện thì đi con đường này là gần nhất.),HSK2
+旅游,lǚyóu,Du lịch,每年夏天我们都去旅游。(Mỗi mùa hè chúng tôi đều đi du lịch.),HSK2
+卖,mài,Để bán; phản bội; không tiếc công sức,,HSK2
+慢,màn,"Chậm, từ từ",请你慢一点儿说。(Xin bạn hãy nói chậm một chút.),HSK2
+忙,máng,Bận rộn,最近工作特别忙。(Dạo này công việc đặc biệt bận rộn.),HSK2
+每,měi,Mỗi; mỗi,,HSK2
+妹妹,mèi mei,Em gái; quả sung. người phụ nữ trẻ hơn (đặc biệt là bạn gái hoặc tình địch),,HSK2
+门,mén,"Cửa, cổng",出门时请记得关门。(Khi ra ngoài xin nhớ đóng cửa.),HSK2
+男人,nán rén,Một người đàn ông; một người đàn ông; đàn ông,,HSK2
+您,nín,"Ngài, ông, bà (kính ngữ của 你)",老师，您好！(Em chào thầy/cô ạ!),HSK2
+牛奶,niúnǎi,"Sữa bò, sữa tươi",睡前喝一杯热牛奶很好。(Trước khi ngủ uống một cốc sữa ấm rất tốt.),HSK2
+女人,nǚ rén,Người phụ nữ,,HSK2
+旁边,pángbiān,Bên cạnh,我就坐在你旁边。(Tôi ngồi ngay bên cạnh bạn.),HSK2
+跑步,pǎobù,Chạy bộ,早上跑步对身体很有好处。(Chạy bộ buổi sáng rất có lợi cho sức khỏe.),HSK2
+便宜,piányi,Rẻ,这件衣服真便宜。(Bộ quần áo này rẻ thật đấy.),HSK2
+票,piào,Vé; lá phiếu; giấy bạc ngân hàng,,HSK2
+妻子,qī zi,Vợ,,HSK2
+起床,qǐ chuáng,Ra khỏi giường; đứng dậy,,HSK2
+千,qiān,Một chiếc xích đu,,HSK2
+晴,qíng,"Trời nắng, tạnh ráo",今天是个大晴天。(Hôm nay là một ngày trời nắng đẹp.),HSK2
+去年,qù nián,Năm ngoái,,HSK2
+让,ràng,"Để, bảo, nhường",老师让我回答问题。(Thầy giáo gọi em trả lời câu hỏi.),HSK2
+上班,shàngbān,"Đi làm, vào ca",爸爸早上八点去上班。(Bố đi làm lúc 8 giờ sáng.),HSK2
+身体,shēntǐ,"Thân thể, sức khỏe",祝你身体健康！(Chúc bạn dồi dào sức khỏe!),HSK2
+生病,shēngbìng,"Bị ốm, mắc bệnh","他生病了，今天没来上课。(Anh ấy bị ốm rồi, hôm nay không đến lớp.)",HSK2
+生日,shēng rì,Sinh nhật,,HSK2
+时间,shí jiān,Thời gian; thời kỳ,,HSK2
+事情,shìqing,"Sự việc, việc, chuyện",今天我有很多事情要做。(Hôm nay tôi có rất nhiều việc phải làm.),HSK2
+手表,shǒubiǎo,Đồng hồ đeo tay,这块手表是我生日礼物。(Chiếc đồng hồ này là quà sinh nhật của tôi.),HSK2
+手机,shǒujī,Điện thoại di động,我的手机没电了。(Điện thoại của tôi hết pin rồi.),HSK2
+送,sòng,"Tặng, tiễn đưa",朋友送我一本好书。(Bạn bè tặng tôi một cuốn sách hay.),HSK2
+所以,suǒyǐ,"Cho nên, vì thế","他很努力，所以成绩很好。(Anh ấy rất chăm chỉ, cho nên thành tích rất tốt.)",HSK2
+它,tā,"Nó (chỉ đồ vật, con vật)","这是小猫，它很可爱。(Đây là con mèo con, nó rất đáng yêu.)",HSK2
+踢,tī,Đá; để chơi (ví dụ như bóng đá),,HSK2
+题,tí,Đề tài; vấn đề cần thảo luận; câu hỏi thi,,HSK2
+跳舞,tiàowǔ,"Múa, khiêu vũ, nhảy đầm",妹妹很喜欢跳舞。(Em gái rất thích múa.),HSK2
+外,wài,Bên ngoài,"外面下雨了，带把伞吧。(Bên ngoài trời mưa rồi, mang ô theo nhé.)",HSK2
+完,wán,Để kết thúc; kết thúc ; toàn bộ,,HSK2
+玩,wán,"Chơi, vui chơi",周末你想去哪里玩？(Cuối tuần bạn muốn đi đâu chơi?),HSK2
+晚上,wǎn shang,Buổi tối; đêm; vào buổi tối,,HSK2
+为,wèi,Vì ; vì; để,,HSK2
+问,wèn,Hỏi,不懂的地方请问老师。(Chỗ nào không hiểu xin hãy hỏi thầy cô.),HSK2
+问题,wèn tí,Câu hỏi; vấn đề; vấn đề,,HSK2
+西瓜,xīguā,Dưa hấu,夏天吃西瓜很解渴。(Mùa hè ăn dưa hấu rất giải khát.),HSK2
+希望,xīwàng,"Hy vọng, mong muốn",我希望你能来参加聚会。(Tôi hy vọng bạn có thể đến dự buổi tiệc.),HSK2
+洗,xǐ,"Rửa, giặt",饭前一定要认真洗手。(Trước bữa ăn nhất định phải rửa tay cẩn thận.),HSK2
+向,xiàng,Đối với; đối mặt; quay về phía,,HSK2
+小时,xiǎo shí,Giờ,,HSK2
+笑,xiào,Cười,"看到大家高兴，他也笑了。(Thấy mọi người vui vẻ, anh ấy cũng cười.)",HSK2
+新,xīn,Mới,这是我新买的书包。(Đây là chiếc cặp sách mới mua của tôi.),HSK2
+姓,xìng,Họ; họ; tên,,HSK2
+休息,xiūxi,Nghỉ ngơi,工作累了就休息一下。(Làm việc mệt rồi thì nghỉ ngơi một chút đi.),HSK2
+雪,xuě,Tuyết; tuyết rơi; có sự xuất hiện của tuyết,,HSK2
+颜色,yánsè,Màu sắc,你最喜欢什么颜色？(Bạn thích màu sắc nào nhất?),HSK2
+眼睛,yǎnjing,"Mắt, đôi mắt",她的眼睛又大又亮。(Đôi mắt của cô ấy vừa to vừa sáng.),HSK2
+羊肉,yángròu,Thịt cừu,冬天吃羊肉很暖和。(Mùa đông ăn thịt cừu rất ấm người.),HSK2
+药,yào,Thuốc; thuốc; chữa bệnh,,HSK2
+要,yào,"Muốn, cần, phải, sắp",我要一杯冰咖啡。(Tôi muốn một ly cà phê đá.),HSK2
+也,yě,Cũng,我也是一名大学生。(Tôi cũng là một sinh viên đại học.),HSK2
+已经,yǐjīng,"Đã, rồi",我已经吃过早饭了。(Tôi đã ăn sáng rồi.),HSK2
+一起,yìqǐ,"Cùng nhau, cùng",我们一起去食堂吃饭吧。(Chúng mình cùng nhau đi nhà ăn dùng bữa nhé.),HSK2
+意思,yì si,Ý tưởng; ý kiến; nghĩa,,HSK2
+阴,yīn,"Trời âm u, râm mát","今天天气阴，可能会下雨。(Hôm nay trời âm u, có thể sẽ mưa.)",HSK2
+因为,yīnwèi,"Bởi vì, do",因为天气冷，所以我没出门。(Bởi vì trời lạnh nên tôi không ra ngoài.),HSK2
+游泳,yóuyǒng,Bơi lội,夏天我喜欢去游泳。(Mùa hè tôi thích đi bơi.),HSK2
+右边,yòubian,Bên phải,"医院在右边，很容易找。(Bệnh viện ở bên phải, rất dễ tìm.)",HSK2
+鱼,yú,Cá; 尾,,HSK2
+元,yuán,Đơn vị tiền tệ của Trung Quốc; đô la; chính,,HSK2
+远,yuǎn,Xa,我家离公司很远。(Nhà tôi cách công ty rất xa.),HSK2
+运动,yùn dòng,Di chuyển; tập thể dục; các môn thể thao,,HSK2
+再,zài,"Lại, thêm lần nữa",请你再说一遍。(Xin bạn hãy nói lại một lần nữa.),HSK2
+早上,zǎo shang,Sáng sớm,,HSK2
+张,zhāng,Mở ra; lây lan; tờ giấy,,HSK2
+丈夫,zhàng fu,Chồng,,HSK2
+找,zhǎo,"Tìm, kiếm, trả lại tiền thừa",你在找什么呢？(Bạn đang tìm cái gì thế?),HSK2
+着,zhe,Hạt khía cạnh biểu thị hành động đang diễn ra,,HSK2
+真,zhēn,"Thật, thực sự",这里的风景真美丽！(Phong cảnh ở đây thật là đẹp!),HSK2
+正在,zhèng zài,Trong quá trình (làm điều gì đó hoặc xảy ra); trong khi (làm),,HSK2
+知道,zhīdào,"Biết, hiểu rõ",你知道他在哪里吗？(Bạn có biết anh ấy đang ở đâu không?),HSK2
+准备,zhǔnbèi,Chuẩn bị,我们正在准备考试。(Chúng tôi đang chuẩn bị thi.),HSK2
+自行车,zì xíng chē,Xe đạp; xe đạp,,HSK2
+走,zǒu,"Đi, bước đi, rời đi","时间不早了，我们走吧。(Thời gian không còn sớm nữa, chúng ta đi thôi.)",HSK2
+最,zuì,Nhất,我最喜欢吃中国菜。(Tôi thích ăn món ăn Trung Quốc nhất.),HSK2
+左边,zuǒbian,Bên trái,银行在学校的左边。(Ngân hàng ở bên trái trường học.),HSK2
+阿姨,ā yí,Dì ngoại; mẹ kế; nhân viên chăm sóc trẻ em,,HSK3
+啊,a,Câu kết thúc hạt phương thức; thể hiện sự khẳng định; phê duyệt,,HSK3
+矮,ǎi,"Thấp, lùn",弟弟比哥哥矮一点儿。(Em trai thấp hơn anh trai một chút.),HSK3
+爱好,ài hào,Thích ; để tận hưởng niềm vui; quan tâm đến,,HSK3
+安静,ān jìng,Im lặng; hoà bình; bình tĩnh,,HSK3
+把,bǎ,Giữ ; chứa đựng ; để nắm bắt,,HSK3
+搬,bān,"Dọn, khiêng, chuyển (nhà)",下个星期我们要搬新家了。(Tuần tới chúng tôi sắp chuyển sang nhà mới rồi.),HSK3
+班,bān,Đội; lớp học; đội hình,,HSK3
+半,bàn,Một nửa; bán-; không đầy đủ,,HSK3
+办法,bànfǎ,"Biện pháp, cách làm",遇到困难要积极想办法。(Gặp khó khăn thì phải tích cực tìm biện pháp.),HSK3
+办公室,bàn gōng shì,Văn phòng; cơ sở kinh doanh; văn phòng,,HSK3
+帮忙,bāng máng,Để giúp đỡ; giúp một tay; làm một việc giúp đỡ,,HSK3
+包,bāo,Để che đậy; để bọc; giữ,,HSK3
+饱,bǎo,No,"今天吃得很饱，谢谢招待。(Hôm nay tôi ăn rất no, cảm ơn sự tiếp đón.)",HSK3
+北方,běi fāng,Phía bắc; phần phía bắc một đất nước; Trung Quốc phía bắc sông Hoàng Hà,,HSK3
+被,bèi,Chăn bông; qua; (biểu thị mệnh đề thể bị động),,HSK3
+鼻子,bí zi,Mũi; 隻|只,,HSK3
+比较,bǐ jiào,Để so sánh; tương phản; tương đối,,HSK3
+比赛,bǐsài,"Cuộc thi, trận đấu",昨天的足球比赛太精彩了！(Trận đấu bóng đá hôm qua quá tuyệt vời!),HSK3
+必须,bìxū,"Phải, bắt buộc phải",学生必须遵守学校纪律。(Học sinh bắt buộc phải tuân thủ kỷ luật nhà trường.),HSK3
+变化,biànhuà,"Biến đổi, sự thay đổi","几年不见，家乡的变化太大了！(Mấy năm không gặp, quê hương thay đổi lớn quá!)",HSK3
+表示,biǎo shì,Để thể hiện; để hiển thị; để nói,,HSK3
+表演,biǎo yǎn,Chơi; trình diễn; hiệu suất,,HSK3
+别人,bié ren,Những người khác; người khác; người khác,,HSK3
+宾馆,bīn guǎn,Nhà nghỉ; nhà nghỉ; khách sạn,,HSK3
+冰箱,bīngxiāng,Tủ lạnh,冰箱里放着很多新鲜水果。(Trong tủ lạnh có rất nhiều hoa quả tươi.),HSK3
+才,cái,Một lúc trước; ngay bây giờ; (đứng trước một mệnh đề điều kiện hoặc lý do) không cho đến khi,,HSK3
+菜单,càidān,"Thực đơn, menu","服务员，请给我们一份菜单。(Phục vụ ơi, xin mang cho chúng tôi một cuốn thực đơn.)",HSK3
+参加,cānjiā,"Tham gia, dự",明天我想参加学校的运动会。(Ngày mai tôi muốn tham gia đại hội thể thao của trường.),HSK3
+草,cǎo,Cỏ; rơm; bản thảo,,HSK3
+层,céng,Lớp; tầng lớp; nhiều lớp,,HSK3
+差,chà,Khác biệt với; thiếu sót; thiếu,,HSK3
+超市,chāo shì,Siêu thị (viết tắt),,HSK3
+衬衫,chèn shān,Áo sơ mi; áo cánh,,HSK3
+成绩,chéngjì,"Thành tích, điểm số",这次考试他的成绩非常好。(Kỳ thi lần này thành tích của anh ấy rất tốt.),HSK3
+城市,chéng shì,Thành phố; thị trấn,,HSK3
+迟到,chídào,"Đến muộn, đi trễ",上学不要迟到。(Đi học không được đi muộn nhé.),HSK3
+出现,chū xiàn,Xuất hiện; phát sinh; nổi lên,,HSK3
+除了,chú le,Bên cạnh đó; ngoài (... cũng...); ngoài ra còn có,,HSK3
+厨房,chú fáng,Phòng bếp,,HSK3
+春,chūn,Mùa xuân (thời gian); đồng tính nam; vui vẻ,,HSK3
+词语,cí yǔ,Từ (thuật ngữ chung bao gồm từ đơn âm tiết đến cụm từ ngắn); thuật ngữ (ví dụ: thuật ngữ kỹ thuật); biểu hiện,,HSK3
+聪明,cōngming,"Thông minh, sáng dạ",这个小男孩非常聪明。(Cậu bé này vô cùng thông minh.),HSK3
+打扫,dǎ sǎo,Để làm sạch; quét,,HSK3
+打算,dǎsuàn,"Dự định, tính toán",放假后你打算做什么？(Sau khi nghỉ lễ bạn dự định làm gì?),HSK3
+带,dài,Ban nhạc; thắt lưng; thắt lưng,,HSK3
+担心,dānxīn,"Lo lắng, lo âu",妈妈总为我的健康担心。(Mẹ luôn lo lắng cho sức khỏe của tôi.),HSK3
+蛋糕,dàngāo,"Bánh gato, bánh kem","祝你生日快乐，快来吃蛋糕吧！(Chúc bạn sinh nhật vui vẻ, mau lại ăn bánh kem nào!)",HSK3
+当然,dāng rán,Chỉ tự nhiên; như nó phải vậy; chắc chắn,,HSK3
+地,de,-ly; tiểu từ cấu trúc: dùng trước động từ hoặc tính từ; liên kết nó với trạng từ bổ nghĩa trước đó,,HSK3
+灯,dēng,Đèn; ánh sáng; đèn lồng,,HSK3
+低,dī,Thấp; bên dưới; hạ thấp (đầu của một người),,HSK3
+地方,dì fang,Khu vực; địa điểm; không gian,,HSK3
+地铁,dìtiě,Tàu điện ngầm,坐地铁出行既快又方便。(Đi tàu điện ngầm vừa nhanh lại vừa thuận tiện.),HSK3
+地图,dì tú,Bản đồ; 本,,HSK3
+电梯,diàn tī,Thang máy; thang cuốn; 部,,HSK3
+电子,diàn zǐ,Điện tử; điện tử (vật lý hạt),,HSK3
+冬,dōng,"Tiếng đánh trống; từ tượng thanh cho rat-a-tat, v.v.",,HSK3
+东,dōng,Phía đông; chủ nhà (tức là ngồi ở phía đông của khách); chủ nhà,,HSK3
+动物,dòng wù,Động vật; 群; 個|个,,HSK3
+短,duǎn,Ngắn gọn hoặc ngắn gọn; thiếu ; điểm yếu,,HSK3
+段,duàn,Đoạn văn; phần; đoạn,,HSK3
+锻炼,duàn liàn,Tham gia tập thể dục; để làm việc; làm cứng lại,,HSK3
+多么,duō me,"Như thế nào (tuyệt vời, v.v.); cái gì (một ý tưởng tuyệt vời, v.v.); tuy nhiên (có thể khó khăn, v.v.)",,HSK3
+饿,è,Đói,"忙了一上午，肚子饿了。(Bận rộn cả buổi sáng, bụng đói meo rồi.)",HSK3
+而且,érqiě,"Mà còn, hơn nữa",他汉语说得好，而且会写书法。(Anh ấy nói tiếng Trung giỏi mà còn biết viết thư pháp.),HSK3
+耳朵,ěr duo,Tai; 個|个; 對|对,,HSK3
+发烧,fā shāo,Có nhiệt độ cao (do bệnh tật); bị sốt,,HSK3
+发现,fāxiàn,"Phát hiện, nhận ra",我发现这本字典很有用。(Tôi phát hiện cuốn từ điển này rất hữu ích.),HSK3
+方便,fāng biàn,Thuận lợi; để giúp đỡ; để làm cho mọi việc trở nên dễ dàng với mọi người,,HSK3
+放,fàng,"Đặt, để, thả",请把书放在桌子上。(Xin hãy đặt sách lên trên bàn.),HSK3
+放心,fàng xīn,Cảm thấy nhẹ nhõm; để cảm thấy yên tâm; được thoải mái,,HSK3
+分,fēn,Chia ; tách ra; phân bổ,,HSK3
+附近,fù jìn,(ở) vùng lân cận; gần đó; láng giềng,,HSK3
+复习,fùxí,"Ôn tập, xem lại",考试前我们要认真复习功课。(Trước kỳ thi chúng ta phải nghiêm túc ôn tập bài vở.),HSK3
+干净,gānjìng,Sạch sẽ,教室被打扫得干干净净。(Lớp học được quét dọn sạch sẽ tinh tươm.),HSK3
+敢,gǎn,Dám ; táo bạo; (lịch sự) tôi có thể mạo hiểm được không,,HSK3
+感冒,gǎn mào,Bị cảm lạnh; (cảm lạnh thông thường; 次,,HSK3
+刚才,gāngcái,"Vừa nãy, ban nãy",刚才你在跟谁通电话？(Vừa nãy bạn đang gọi điện thoại với ai thế?),HSK3
+根据,gēn jù,Theo ; dựa vào; cơ sở,,HSK3
+跟,gēn,Gót chân; theo dõi chặt chẽ; đi cùng,,HSK3
+更,gèng,Hơn; thậm chí còn hơn thế nữa; hơn nữa,,HSK3
+公园,gōng yuán,Công viên công cộng,,HSK3
+故事,gù shi,Chuyện kể; câu chuyện; câu chuyện,,HSK3
+刮,guā,Thổi (gió),,HSK3
+关,guān,Đèo núi; đóng cửa; đóng lại,,HSK3
+关系,guānxi,"Quan hệ, mối quan hệ",我们两家关系一直很好。(Mối quan hệ giữa hai nhà chúng tôi luôn rất tốt.),HSK3
+关心,guān xīn,Chăm sóc cho cái gì đó; quan tâm; liên quan,,HSK3
+关于,guānyú,"Về, đối với","关于这个问题，我们下次再讨论。(Về vấn đề này, lần tới chúng ta sẽ thảo luận tiếp.)",HSK3
+国家,guó jiā,Quốc gia; Quốc gia; tiểu bang,,HSK3
+果汁,guǒ zhī,Nước ép trái cây,,HSK3
+过去,guò qu,(trong) quá khứ; trước; trước đó,,HSK3
+还是,hái shi,Hoặc; vẫn; tuy nhiên,,HSK3
+害怕,hàipà,"Sợ hãi, e ngại",小孩子常常害怕天黑。(Trẻ nhỏ thường sợ trời tối.),HSK3
+河,hé,Dòng sông; 道,,HSK3
+黑板,hēi bǎn,Bảng đen; 個|个,,HSK3
+护照,hùzhào,Hộ chiếu,出国旅游必须带好护照。(Đi du lịch nước ngoài bắt buộc phải mang theo hộ chiếu.),HSK3
+花,huā,Hoa; hoa; 支,,HSK3
+花园,huā yuán,Vườn; 個|个,,HSK3
+画,huà,Vẽ; hình ảnh; bức tranh,,HSK3
+坏,huài,Xấu; hư hỏng; bị hỏng,,HSK3
+环境,huánjìng,"Môi trường, hoàn cảnh",保护环境是每个人的责任。(Bảo vệ môi trường là trách nhiệm của mỗi người.),HSK3
+换,huàn,Thay đổi; trao đổi,,HSK3
+黄,huáng,Màu vàng; khiêu dâm; rơi qua,,HSK3
+会议,huì yì,Cuộc họp; hội nghị; 屆|届,,HSK3
+或者,huò zhě,Hoặc; có thể; có lẽ,,HSK3
+机会,jīhuì,"Cơ hội, thời cơ",我们要珍惜每一个学习的机会。(Chúng ta phải trân trọng từng cơ hội học tập.),HSK3
+几乎,jī hū,Hầu hết; gần như; thực tế,,HSK3
+极,jí,"Vô cùng; cực (địa lý, vật lý)",,HSK3
+记得,jìde,"Nhớ, ghi nhớ",你还记得他的名字吗？(Bạn còn nhớ tên của anh ấy không?),HSK3
+季节,jìjié,"Mùa, mùa vụ","一年四个季节，我最喜欢秋天。(Một năm bốn mùa, tôi thích mùa thu nhất.)",HSK3
+检查,jiǎn chá,Điều tra; để kiểm tra; để kiểm tra,,HSK3
+简单,jiǎndān,Đơn giản,这个问题其实很简单。(Vấn đề này thực ra rất đơn giản.),HSK3
+见面,jiàn miàn,Gặp gỡ ; để xem ai đó,,HSK3
+健康,jiàn kāng,Sức khỏe; khỏe mạnh,,HSK3
+讲,jiǎng,Nói chuyện; để giải thích; đàm phán,,HSK3
+教,jiāo,Dạy,,HSK3
+脚,jiǎo,Chân; chân; căn cứ,,HSK3
+角,jiǎo,Góc; góc; sừng,,HSK3
+接,jiē,"Đón, tiếp nhận, nghe (điện thoại)",我去机场接从北京来的朋友。(Tôi đi sân bay đón người bạn đến từ Bắc Kinh.),HSK3
+街道,jiē dào,Đường phố; phó huyện; khu dân cư,,HSK3
+节目,jié mù,Chương trình; mục (trong một chương trình); 個|个,,HSK3
+节日,jié rì,Ngày lễ; lễ hội,,HSK3
+结婚,jié hūn,Kết hôn; kết hôn,,HSK3
+结束,jiéshù,"Kết thúc, chấm dứt",会议大概在十一点结束。(Cuộc họp dự kiến kết thúc vào khoảng 11 giờ.),HSK3
+解决,jiějué,Giải quyết,这个问题必须尽快解决。(Vấn đề này phải giải quyết càng sớm càng tốt.),HSK3
+借,jiè,"Mượn, vay, cho mượn",我想去图书馆借几本中文书。(Tôi muốn đến thư viện mượn vài cuốn sách tiếng Trung.),HSK3
+经常,jīngcháng,"Thường xuyên, hay",我们经常去图书馆自习。(Chúng tôi thường xuyên đến thư viện tự học.),HSK3
+经过,jīng guò,Vượt qua; đi qua; quá trình,,HSK3
+经理,jīnglǐ,"Giám đốc, quản lý",李经理正在会议室开会。(Giám đốc Lý đang họp trong phòng họp.),HSK3
+久,jiǔ,(dài) thời gian; (dài) khoảng thời gian,,HSK3
+旧,jiù,Cũ,这辆自行车很旧了。(Chiếc xe đạp này cũ lắm rồi.),HSK3
+举行,jǔ xíng,"Tổ chức (một cuộc họp, buổi lễ...)",,HSK3
+句子,jù zi,Câu,,HSK3
+决定,juédìng,Quyết định,"经过考虑，我决定去北京留学。(Sau khi suy nghĩ, tôi quyết định đi Bắc Kinh du học.)",HSK3
+渴,kě,Khát nước,跑完步我觉得很渴。(Chạy bộ xong tôi cảm thấy rất khát.),HSK3
+可爱,kě ài,Đáng yêu; dễ thương; đáng yêu,,HSK3
+刻,kè,Quý (giờ); chốc lát; khắc,,HSK3
+客人,kè rén,Du khách; khách mời; khách hàng,,HSK3
+空调,kōngtiáo,"Điều hòa, máy lạnh",夏天开空调房间很凉快。(Mùa hè bật điều hòa căn phòng rất mát mẻ.),HSK3
+口,kǒu,"Miệng; phân loại các vật có miệng (con người, vật nuôi trong nhà)",,HSK3
+哭,kū,Khóc,小妹妹为什么哭了？(Em gái nhỏ tại sao lại khóc thế?),HSK3
+裤子,kù zi,Quần dài; quần,,HSK3
+筷子,kuàizi,"Đũa, đôi đũa",中国人习惯用筷子吃饭。(Người Trung Quốc có thói quen dùng đũa ăn cơm.),HSK3
+蓝,lán,Màu xanh; cây chàm,,HSK3
+老,lǎo,"Tiền tố dùng trước họ của người hoặc chữ số chỉ thứ tự ngày sinh của các con trong gia đình hoặc để biểu thị tình cảm yêu mến, quen biết; già (của người); đáng kính (người)",,HSK3
+离开,lí kāi,Khởi hành; rời đi,,HSK3
+礼物,lǐ wù,Quà; hiện tại; 個|个,,HSK3
+历史,lìshǐ,Lịch sử,中国有着悠久的历史和文化。(Trung Quốc có lịch sử và văn hóa lâu đời.),HSK3
+脸,liǎn,Khuôn mặt; 個|个,,HSK3
+练习,liànxí,"Luyện tập, bài tập","熟能生巧，多做练习很重要。(Trăm hay không bằng tay quen, làm nhiều bài tập rất quan trọng.)",HSK3
+辆,liàng,Phân loại xe cộ,,HSK3
+了解,liǎojiě,"Hiểu rõ, tìm hiểu",我想深入了解中国文化。(Tôi muốn tìm hiểu sâu về văn hóa Trung Quốc.),HSK3
+邻居,línjū,"Hàng xóm, láng giềng","远亲不如近邻，邻居间要互相帮助。(Bán anh em xa mua láng giềng gần, hàng xóm nên giúp đỡ nhau.)",HSK3
+楼,lóu,Nhà trên 1 tầng; tòa nhà nhiều tầng; sàn nhà,,HSK3
+绿,lǜ,Màu xanh lá cây,,HSK3
+马,mǎ,Ngựa; quân ngựa hoặc kỵ binh trong cờ tướng; hiệp sĩ trong cờ vua phương Tây,,HSK3
+马上,mǎshàng,"Ngay lập tức, tức thì","我马上就到，请稍等。(Tôi đến ngay đây, xin vui lòng đợi một chút.)",HSK3
+满意,mǎnyì,"Hài lòng, vừa ý",老师对我的表现很满意。(Thầy giáo rất hài lòng với biểu hiện của tôi.),HSK3
+帽子,mào zi,Mũ; nắp; (hình) nhãn,,HSK3
+米,mǐ,Cơm; mét (phân loại),,HSK3
+面包,miànbāo,Bánh mì,早餐我喜欢吃面包喝牛奶。(Bữa sáng tôi thích ăn bánh mì uống sữa.),HSK3
+面条,miàn tiáo,Mì sợi,,HSK3
+明白,míng bai,Thông thoáng; rõ ràng; rõ ràng,,HSK3
+拿,ná,"Cầm, lấy",请帮我拿一下桌上的书包。(Làm ơn cầm giúp tôi chiếc cặp sách trên bàn.),HSK3
+奶奶,nǎi nai,(thân mật) bà (bà nội); (kính trọng) bà chủ nhà,,HSK3
+南,nán,Miền nam,,HSK3
+难,nán,Khó (đến...); vấn đề; khó khăn,,HSK3
+难过,nánguò,"Buồn bã, đau lòng, khó chịu","听到这个消息，大家都很伤心难过。(Nghe tin này, mọi người đều rất đau lòng.)",HSK3
+年级,nián jí,Lớp,,HSK3
+年轻,nián qīng,Trẻ,,HSK3
+鸟,niǎo,Chim; 群,,HSK3
+努力,nǔlì,"Nỗ lực, cố gắng, chăm chỉ",只要努力，就一定能成功。(Chỉ cần nỗ lực thì nhất định sẽ thành công.),HSK3
+爬山,pá shān,Leo lên một ngọn núi; đến người leo núi; đi bộ đường dài,,HSK3
+盘子,pán zi,Khay; đĩa; món ăn,,HSK3
+胖,pàng,"Béo, mập",坚持锻炼才能避免发胖。(Kiên trì tập luyện mới tránh bị tăng cân.),HSK3
+啤酒,píjiǔ,Bia,啤酒虽好，但不能喝太多。(Bia tuy ngon nhưng không nên uống quá nhiều.),HSK3
+葡萄,pútao,"Nho, quả nho",这串葡萄又大又甜。(Chùm nho này vừa to lại vừa ngọt.),HSK3
+普通话,pǔ tōng huà,Tiếng phổ thông (ngôn ngữ phổ thông); Putonghua (tiếng phổ thông của tiếng Trung Quốc); lời nói thông thường,,HSK3
+骑,qí,Cưỡi (một con vật hoặc một chiếc xe đạp); ngồi cưỡi ngựa,,HSK3
+其实,qí shí,Thực ra; Trên thực tế; thực sự,,HSK3
+其他,qí tā,Khác; những người khác; khác,,HSK3
+奇怪,qíguài,"Kỳ lạ, quái lạ",这件事情真奇怪。(Sự việc này thật là kỳ lạ.),HSK3
+铅笔,qiānbǐ,Bút chì,这支铅笔真好写。(Cây bút chì này viết rất êm.),HSK3
+清楚,qīngchu,"Rõ ràng, hiểu rõ",请你说得清楚一点儿。(Xin bạn hãy nói rõ ràng hơn một chút.),HSK3
+秋,qiū,Một chiếc xích đu,,HSK3
+裙子,qún zi,Váy,,HSK3
+然后,rán hòu,Sau đó; sau đó (sau đó); sau đó,,HSK3
+热情,rèqíng,"Nhiệt tình, niềm nở",大家对新同学都很热情。(Mọi người đều rất nhiệt tình với học sinh mới.),HSK3
+认为,rènwéi,"Cho rằng, nghĩ rằng",我认为这个办法最有效。(Tôi cho rằng cách này là hiệu quả nhất.),HSK3
+认真,rènzhēn,"Chăm chỉ, nghiêm túc",他学习态度很认真。(Thái độ học tập của anh ấy rất nghiêm túc.),HSK3
+容易,róngyì,Dễ dàng,学好一门外语不容易。(Học giỏi một ngoại ngữ không hề dễ dàng.),HSK3
+如果,rúguǒ,"Nếu, nếu như","如果有不懂的地方，请随时问我。(Nếu có chỗ nào không hiểu, xin cứ hỏi tôi bất cứ lúc nào.)",HSK3
+伞,sǎn,Chiếc ô; dù che nắng,,HSK3
+上网,shàng wǎng,Được sử dụng internet; giăng lưới (trong trò chơi thể thao hoặc để che vật gì đó); được lưới (cá),,HSK3
+生气,shēngqì,"Tức giận, giận dữ",他生气地离开了房间。(Anh ấy tức giận rời khỏi căn phòng.),HSK3
+声音,shēng yīn,Tiếng nói; âm thanh,,HSK3
+使,shǐ,Làm ; gây ra ; để kích hoạt,,HSK3
+世界,shìjiè,Thế giới,我想去看看外面的大世界。(Tôi muốn đi ngắm nhìn thế giới bao la bên ngoài.),HSK3
+瘦,shòu,"Gầy, ốm","最近工作太累，他瘦了不少。(Dạo này công việc quá mệt, anh ấy gầy đi trông thấy.)",HSK3
+舒服,shūfu,"Dễ chịu, thoải mái","喝了一杯热茶，感觉舒服多了。(Uống một ly trà nóng, cảm thấy dễ chịu hơn nhiều.)",HSK3
+叔叔,shū shu,Em trai của bố; chú; Đài Loan PR.,,HSK3
+树,shù,Cây; trồng trọt; để thiết lập,,HSK3
+数学,shù xué,Toán học; toán học,,HSK3
+刷,shuā,Chải; vẽ; bôi bẩn,,HSK3
+双,shuāng,Hai; gấp đôi; cặp,,HSK3
+水平,shuǐ píng,"Mức độ (thành tích, v.v.); tiêu chuẩn; ngang",,HSK3
+司机,sījī,"Tài xế, người lái xe",司机师傅开车很平稳。(Bác tài xế lái xe rất êm ái.),HSK3
+虽然,suīrán,"Tuy rằng, mặc dù","虽然累，但我很高兴。(Mặc dù mệt, nhưng tôi rất vui.)",HSK3
+太阳,tàiyáng,Mặt trời,早上太阳从东方升起。(Buổi sáng mặt trời mọc ở hướng đông.),HSK3
+糖,táng,Đường; đồ ngọt; kẹo,,HSK3
+特别,tè bié,Đặc biệt; đặc biệt; đặc biệt,,HSK3
+疼,téng,Đau,"他头疼得厉害，需要休息。(Anh ấy bị đau đầu dữ dội, cần được nghỉ ngơi.)",HSK3
+提高,tígāo,"Nâng cao, cải thiện",练习听力能提高汉语水平。(Luyện nghe có thể nâng cao trình độ tiếng Trung.),HSK3
+体育,tǐyù,"Thể dục, thể thao",经常参加体育活动能强身健体。(Thường xuyên tham gia hoạt động thể thao giúp rèn luyện cơ thể.),HSK3
+甜,tián,Ngọt ngào,,HSK3
+条,tiáo,Dải; mục; bài viết,,HSK3
+同事,tóngshì,Đồng nghiệp,我和同事们相处得很融洽。(Tôi và các đồng nghiệp chung sống rất hòa thuận.),HSK3
+同意,tóng yì,Đồng ý; đồng ý; phê duyệt,,HSK3
+头发,tóu fa,Tóc (trên đầu),,HSK3
+突然,tūrán,"Đột nhiên, bất ngờ",天突然下起了大雨。(Trời đột nhiên đổ cơn mưa to.),HSK3
+图书馆,tú shū guǎn,Thư viện; 個|个,,HSK3
+腿,tuǐ,Chân,,HSK3
+完成,wán chéng,Để hoàn thành; để hoàn thành,,HSK3
+碗,wǎn,Cái bát; tách; 個|个,,HSK3
+万,wàn,Mười nghìn; một con số tuyệt vời,,HSK3
+忘记,wàngjì,"Quên, không nhớ",别忘记明天带雨伞。(Đừng quên mang ô vào ngày mai nhé.),HSK3
+为了,wèi le,Để; nhằm mục đích; để,,HSK3
+为什么,wèishénme,"Tại sao, vì sao",你为什么喜欢学中文？(Tại sao bạn lại thích học tiếng Trung?),HSK3
+位,wèi,Chức vụ; vị trí; địa điểm,,HSK3
+文化,wénhuà,Văn hóa,学习一种语言就是了解一种文化。(Học một ngôn ngữ chính là tìm hiểu một nền văn hóa.),HSK3
+西,xī,Hướng tây,,HSK3
+习惯,xíguàn,"Thói quen, quen với",早睡早起是一个好习惯。(Ngủ sớm dậy sớm là một thói quen tốt.),HSK3
+洗手间,xǐ shǒu jiān,Nhà vệ sinh; nhà vệ sinh; nhà vệ sinh,,HSK3
+洗澡,xǐ zǎo,Đi tắm; đi tắm,,HSK3
+夏,xià,Mùa hè,,HSK3
+先,xiān,Sớm; trước; trước đây,,HSK3
+香蕉,xiāngjiāo,"Chuối, quả chuối",吃香蕉对消化有好处。(Ăn chuối rất có lợi cho tiêu hóa.),HSK3
+相同,xiāng tóng,Giống hệt nhau; giống nhau,,HSK3
+相信,xiāngxìn,"Tin tưởng, tin cậy",我相信你一定能做得更好。(Tôi tin bạn nhất định có thể làm tốt hơn.),HSK3
+像,xiàng,Giống ; giống như ; trông như thể,,HSK3
+小心,xiǎo xīn,Phải cẩn thận; chăm sóc,,HSK3
+校长,xiào zhǎng,(cao đẳng; đại học) chủ tịch; hiệu trưởng,,HSK3
+鞋,xié,Giày; 隻|只,,HSK3
+新闻,xīn wén,Tin tức; 個|个,,HSK3
+新鲜,xīn xiān,"Tươi (kinh nghiệm; thực phẩm, v.v.); sự tươi mát",,HSK3
+信,xìn,Thư; thư; tin tưởng,,HSK3
+行李箱,xínglixiāng,Va li hành lý,我的行李箱装满了衣服。(Chiếc va li hành lý của tôi chứa đầy quần áo.),HSK3
+兴趣,xìng qù,Quan tâm (mong muốn biết về cái gì đó); sự quan tâm (điều mà một người quan tâm); sở thích,,HSK3
+熊猫,xióng māo,Gấu trúc,,HSK3
+需要,xū yào,Cần ; muốn ; yêu cầu,,HSK3
+选择,xuǎnzé,"Lựa chọn, chọn lựa","面对困难，我们要做出正确的选择。(Đối mặt với khó khăn, chúng ta phải đưa ra lựa chọn đúng đắn.)",HSK3
+眼镜,yǎn jìng,Kính đeo mắt; kính mắt,,HSK3
+要求,yāoqiú,"Yêu cầu, đòi hỏi",老师对我们的要求很严格。(Thầy giáo có yêu cầu rất nghiêm khắc đối với chúng tôi.),HSK3
+爷爷,yé ye,(thân mật) bố của bố; ông nội,,HSK3
+一定,yī dìng,Chắc chắn ; chắc chắn; nhất thiết,,HSK3
+一共,yī gòng,Hoàn toàn,,HSK3
+一会儿,yī huì r,Một lúc; cũng pr.,,HSK3
+一样,yī yàng,Như nhau; giống; bằng,,HSK3
+以后,yǐ hòu,Sau đó; sau đó; sau đó,,HSK3
+以前,yǐ qián,Trước; trước đây; trước đó,,HSK3
+以为,yǐ wéi,Tin tưởng; suy nghĩ ; để xem xét,,HSK3
+一般,yī bān,Như nhau; bình thường; tầm thường,,HSK3
+一边,yìbiān,Vừa... vừa...,他喜欢一边听音乐一边做作业。(Cậu ấy thích vừa nghe nhạc vừa làm bài tập.),HSK3
+一直,yìzhí,"Luôn luôn, thẳng một mạch",沿着这条路一直往前走就到了。(Cứ đi thẳng men theo con đường này là tới.),HSK3
+音乐,yīnyuè,Âm nhạc,优美的音乐让人心情放松。(Âm nhạc êm dịu khiến tâm trạng con người thư thái.),HSK3
+银行,yín háng,Ngân hàng; 個|个,,HSK3
+应该,yīnggāi,"Nên, cần phải",身体不舒服应该去看医生。(Cơ thể không khỏe thì nên đi khám bác sĩ.),HSK3
+影响,yǐngxiǎng,"Ảnh hưởng, tác động",熬夜会严重影响身体健康。(Thức khuya sẽ ảnh hưởng nghiêm trọng đến sức khỏe.),HSK3
+用,yòng,Để sử dụng; tuyển dụng; phải,,HSK3
+游戏,yóu xì,Trò chơi; chơi,,HSK3
+有名,yǒu míng,Nổi tiếng; nổi tiếng,,HSK3
+又,yòu,(một lần) lần nữa; Mà còn; cả...và...,,HSK3
+遇到,yùdào,"Gặp phải, bắt gặp",在学习中遇到困难要多问。(Trong học tập gặp khó khăn thì phải hỏi nhiều.),HSK3
+愿意,yuànyì,"Sẵn lòng, bằng lòng",你愿意跟我一起去北京吗？(Bạn có bằng lòng cùng tôi đi Bắc Kinh không?),HSK3
+越,yuè,Vượt quá ; trèo qua; vượt qua,,HSK3
+月亮,yuèliang,Mặt trăng,中秋节的月亮特别圆。(Mặt trăng đêm Trung thu đặc biệt tròn trịa.),HSK3
+云,yún,Đám mây,,HSK3
+站,zhàn,Ga tàu; đứng; dừng lại,,HSK3
+着急,zháojí,"Lo lắng, sốt ruột, cuống quýt","别着急，事情总会有办法解决的。(Đừng sốt ruột, sự việc rồi sẽ có cách giải quyết thôi.)",HSK3
+照顾,zhàogù,"Chăm sóc, trông nom","生病时护士细心地照顾他。(Khi bị ốm, y tá đã chăm sóc anh ấy rất chu đáo.)",HSK3
+照片,zhào piàn,Chụp ảnh; hình ảnh; 套,,HSK3
+照相机,zhào xiàng jī,Máy ảnh; 架; 部,,HSK3
+只,zhī,Phân loại cho các loài chim và động vật nhất định; một trong một cặp; một số đồ dùng,,HSK3
+终于,zhōng yú,Cuối cùng; cuối cùng; cuối cùng,,HSK3
+中间,zhōng jiān,Giữa; trung cấp; giữa,,HSK3
+种,zhǒng,Abbr. cho 物種|物种; chi; cuộc đua,,HSK3
+重要,zhòng yào,Quan trọng; có ý nghĩa; chính,,HSK3
+周末,zhōu mò,Cuối tuần,,HSK3
+主要,zhǔ yào,Chủ yếu; hiệu trưởng; chính,,HSK3
+祝,zhù,Mong muốn ; để bày tỏ những lời chúc tốt đẹp; cầu nguyện,,HSK3
+注意,zhù yì,Để ý tới; chú ý đến,,HSK3
+字典,zì diǎn,Từ điển; từ điển nhân vật,,HSK3
+自己,zì jǐ,Chính mình; của riêng mình,,HSK3
+总是,zǒngshì,"Luôn luôn, lúc nào cũng",他总是第一个来到教室。(Cậu ấy luôn là người đầu tiên đến lớp.),HSK3
+最近,zuì jìn,Gần đây; gần đây; những ngày này,,HSK3
+作业,zuò yè,Phân công trường học; bài tập về nhà; công việc,,HSK3
+作用,zuòyòng,"Tác dụng, vai trò",这种药对感冒有很好的作用。(Loại thuốc này có tác dụng rất tốt đối với bệnh cảm.),HSK3
+爱情,ài qíng,Lãng mạn; tình yêu (lãng mạn),,HSK4
+安排,ān pái,Sắp xếp; lập kế hoạch; để thiết lập,,HSK4
+安全,ān quán,An toàn; chắc chắn; an toàn,,HSK4
+暗,àn,Đóng (một cánh cửa); nhật thực; lộn xộn,,HSK4
+按时,àn shí,Đúng giờ; trước thời hạn; đúng tiến độ,,HSK4
+按照,àn zhào,Theo ; phù hợp với; trong ánh sáng của,,HSK4
+包括,bāo kuò,Bao gồm; bao gồm; liên quan đến,,HSK4
+保护,bǎo hù,Để bảo vệ; để bảo vệ; để bảo vệ,,HSK4
+保证,bǎo zhèng,Bảo đảm; để đảm bảo; để đảm bảo,,HSK4
+抱,bào,Giữ ; mang (trong vòng tay của một người); ôm hoặc ôm,,HSK4
+抱歉,bào qiàn,Xin lỗi; cảm thấy có lỗi; Xin lỗi!,,HSK4
+报道,bào dào,Báo cáo; bạn,,HSK4
+报名,bào míng,Để đăng ký; để nhập tên của một người; áp dụng,,HSK4
+倍,bèi,"(hai; ba, v.v.) -fold; lần (số nhân)",,HSK4
+本来,běn lái,Nguyên bản; ban đầu; lúc đầu,,HSK4
+笨,bèn,Ngốc nghếch; ngu si; ngớ ngẩn,,HSK4
+笔记本,bǐ jì běn,Sổ tay,,HSK4
+毕业,bì yè,Tốt nghiệp; tốt nghiệp; học xong,,HSK4
+遍,biàn,Ở khắp mọi nơi; khắp nơi ; phân loại cho hành động: một lần,,HSK4
+标准,biāo zhǔn,(chính thức) tiêu chuẩn; định mức; tiêu chí,,HSK4
+表达,biǎo dá,Lên tiếng (một ý kiến); để thể hiện; để truyền đạt,,HSK4
+表格,biǎo gé,Hình thức; bàn; bạn,,HSK4
+表扬,biǎo yáng,Khen ngợi; khen ngợi,,HSK4
+饼干,bǐng gān,Bánh quy; bánh quy giòn; bánh quy,,HSK4
+并且,bìng qiě,Và; bên cạnh đó; Hơn thế nữa,,HSK4
+博士,bó shì,Bác sĩ; viện sĩ triều đình (ở Trung Quốc thời phong kiến); Tiến sĩ,,HSK4
+不但,búdàn,"Không những, không chỉ",这双鞋不但漂亮，而且很舒服。(Đôi giày này không những đẹp mà còn rất êm ái.),HSK4
+不过,bù guò,Chỉ một; chỉ đơn thuần là ; không nhiều hơn,,HSK4
+不得不,bù dé bù,Không có lựa chọn hay lựa chọn nào khác ngoài việc; không thể nhưng; phải,,HSK4
+不管,bù guǎn,Không có vấn đề gì (cái gì; như thế nào); bất kể,,HSK4
+不仅,bù jǐn,Không chỉ (cái này); không chỉ (...) mà còn,,HSK4
+部分,bù fèn,Phần; chia sẻ; phần,,HSK4
+擦,cā,Lau; để xóa; cọ xát (nét cọ trong tranh),,HSK4
+猜,cāi,Đoán,,HSK4
+材料,cái liào,Vật liệu; dữ liệu; sự sáng tạo,,HSK4
+参观,cān guān,Để nhìn xung quanh; đi tham quan; đến thăm,,HSK4
+差不多,chà bu duō,Hầu hết; gần như; nhiều hay ít,,HSK4
+长城,Cháng chéng,Vạn Lý Trường Thành,,HSK4
+长江,Cháng Jiāng,Sông Dương Tử; hoặc Trường Giang,,HSK4
+尝,cháng,Nếm thử,,HSK4
+场,chǎng,Nơi rộng lớn được sử dụng cho một mục đích cụ thể; sân khấu; cảnh (của một vở kịch),,HSK4
+超过,chāo guò,Vượt qua; vượt quá ; vượt xa,,HSK4
+吵,chǎo,Cãi nhau; gây ồn ào; ồn ào,,HSK4
+乘坐,chéng zuò,Đi xe (trong một chiếc xe),,HSK4
+成功,chéng gōng,Thành công; để thành công; 個|个,,HSK4
+成熟,chéng shú,Trưởng thành; chín; trưởng thành,,HSK4
+成为,chéng wéi,Trở thành; biến thành,,HSK4
+诚实,chéng shí,Trung thực; trung thực; đáng kính,,HSK4
+吃惊,chī jīng,Bị giật mình; bị sốc; ngạc nhiên,,HSK4
+重新,chóng xīn,Lại; một lần nữa; lại,,HSK4
+抽烟,chōu yān,"Hút (thuốc lá, thuốc lá)",,HSK4
+出差,chū chāi,Đi công tác hoặc đi công tác,,HSK4
+出发,chū fā,Để bắt đầu; khởi hành,,HSK4
+出生,chū shēng,Được sinh ra,,HSK4
+传真,chuán zhēn,Fax; bản fax,,HSK4
+窗户,chuāng hu,Cửa sổ; 扇,,HSK4
+词典,cí diǎn,Từ điển (của từ ghép tiếng Hán); cũng được viết là 辭典|辞典; 本,,HSK4
+从来,cóng lái,Luôn luôn; mọi lúc; không bao giờ (nếu dùng trong câu phủ định),,HSK4
+粗心,cū xīn,Bất cẩn; thiếu suy nghĩ,,HSK4
+答案,dá àn,Trả lời; giải pháp,,HSK4
+打扮,dǎ ban,Để trang trí; ăn mặc; để bù đắp,,HSK4
+打扰,dǎ rǎo,Làm phiền; làm phiền ; gặp rắc rối,,HSK4
+打印,dǎ yìn,Để in; niêm phong; đóng dấu,,HSK4
+打折,dǎ zhé,Để giảm giá,,HSK4
+打针,dǎ zhēn,Tiêm hoặc tiêm,,HSK4
+大概,dà gài,Đại khái ; có lẽ; thô,,HSK4
+大使馆,dà shǐ guǎn,Đại sứ quán; 個|个,,HSK4
+大约,dà yuē,Khoảng; về,,HSK4
+戴,dài,"Đeo (kính, mũ, găng tay...)",,HSK4
+代表,dài biǎo,Tiêu biểu; đại biểu; 個|个,,HSK4
+代替,dài tì,Thay vì; để thay thế; để thay thế (X cho Y,,HSK4
+大夫,dài fu,Bác sĩ; bộ trưởng nhà nước (ở các nước tiền Hán); 位,,HSK4
+当,dāng,Được ; hành động như; quản lý,,HSK4
+当地,dāng dì,Địa phương,,HSK4
+当时,dāng shí,Thì ; vào thời điểm đó; trong khi,,HSK4
+刀,dāo,Con dao; lưỡi dao; thanh kiếm một lưỡi,,HSK4
+导游,dǎo yóu,Hướng dẫn viên du lịch; sách hướng dẫn; để thực hiện một chuyến tham quan,,HSK4
+到处,dào chù,Ở khắp mọi nơi,,HSK4
+到底,dào dǐ,Cuối cùng; cuối cùng; khi tất cả đã được nói và làm,,HSK4
+道歉,dào qiàn,Xin lỗi,,HSK4
+得意,dé yì,Tự hào về bản thân; hài lòng với chính mình; tự mãn,,HSK4
+等,děng,"Đợi, chờ",请在这里等我五分钟。(Xin vui lòng đợi tôi ở đây 5 phút.),HSK4
+底,dǐ,Lý lịch; đáy; căn cứ,,HSK4
+地球,dì qiú,Trái đất; hành tinh,,HSK4
+地址,dì zhǐ,Địa chỉ,,HSK4
+掉,diào,Ngã; thả ; tụt lại phía sau,,HSK4
+调查,diào chá,Cuộc điều tra; cuộc điều tra; để điều tra,,HSK4
+丢,diū,Thua ; gạt sang một bên; ném,,HSK4
+动作,dòng zuò,Sự chuyển động; cử động; hành động,,HSK4
+堵车,dǔ chē,Tắc đường; nghẹt thở,,HSK4
+肚子,dù zi,Bụng; bụng; dạ dày,,HSK4
+断,duàn,Phá vỡ; để chụp; cắt đứt,,HSK4
+对,duì,Cặp đôi; đôi; ngược lại,,HSK4
+对话,duì huà,Hộp thoại,,HSK4
+对面,duì miàn,(ngồi) đối diện; bên kia (đường phố); ngay phía trước,,HSK4
+顿,dùn,Dừng lại; tạm dừng; sắp xếp,,HSK4
+朵,duǒ,Hoa; dái tai; quả sung. mục ở cả hai bên,,HSK4
+而,ér,Và; cũng như; và như vậy,,HSK4
+儿童,ér tóng,Đứa trẻ,,HSK4
+发,fā,Gửi đi; để hiển thị (cảm giác của một người); phát hành,,HSK4
+发生,fā shēng,Xảy ra ; xảy ra; diễn ra,,HSK4
+发展,fā zhǎn,Phát triển; sự phát triển; để phát triển,,HSK4
+法律,fǎ lǜ,Pháp luật; 套; 個|个,,HSK4
+翻译,fān yì,Để dịch; để giải thích; người phiên dịch,,HSK4
+烦恼,fán nǎo,Lo lắng; bị đau khổ; lo lắng,,HSK4
+反对,fǎn duì,Để chống lại; phản đối ; phản đối,,HSK4
+反映,fǎn yìng,Để phản ánh; để phản ánh; hình ảnh phản chiếu,,HSK4
+范围,fàn wéi,Phạm vi; phạm vi; giới hạn,,HSK4
+方法,fāng fǎ,Phương pháp; đường; nghĩa là,,HSK4
+方面,fāng miàn,Sự tôn trọng; diện mạo; lĩnh vực,,HSK4
+方向,fāng xiàng,Phương hướng; định hướng; con đường để đi theo,,HSK4
+访问,fǎng wèn,Đến thăm; kêu gọi; phỏng vấn,,HSK4
+放弃,fàng qì,Từ bỏ; từ bỏ; từ bỏ,,HSK4
+放暑假,fàng shǔ jià,Những ngày nghỉ hè,,HSK4
+分之,fēn zhī,(biểu thị một phân số),,HSK4
+份,fèn,Phân loại quà tặng; báo; tạp chí,,HSK4
+风景,fēng jǐng,Phong cảnh; phong cảnh,,HSK4
+丰富,fēng fù,Làm giàu thêm; giàu có; dồi dào,,HSK4
+否则,fǒu zé,Nếu không; nếu không thì; khác,,HSK4
+符合,fú hé,Phù hợp với; phù hợp với; kiểm đếm với,,HSK4
+富,fù,Giàu có; dồi dào; giàu có,,HSK4
+负责,fù zé,Chịu trách nhiệm; chịu trách nhiệm; phải chịu trách nhiệm,,HSK4
+复印,fù yìn,Sao chụp; để sao chép một tài liệu,,HSK4
+复杂,fù zá,Phức tap; phức tạp,,HSK4
+父亲,fù qīn,Bố; cũng pr. với tông màu nhẹ nhàng,,HSK4
+改变,gǎi biàn,Thay đổi; thay đổi; biến đổi,,HSK4
+干杯,gān bēi,Nâng cốc chúc mừng; Chúc mừng! (đề nghị nâng cốc chúc mừng); Đây là cho bạn!,,HSK4
+干燥,gān zào,"Làm khô (thời tiết, sơn, xi măng, v.v.)",,HSK4
+感动,gǎn dòng,Di chuyển (sb); chạm vào (sb về mặt cảm xúc); di chuyển,,HSK4
+感觉,gǎn jué,Cảm nhận; để nhận thức được; cảm giác,,HSK4
+感情,gǎn qíng,Cảm giác; cảm xúc; cảm giác,,HSK4
+感谢,gǎn xiè,(bày tỏ) cảm ơn; lòng biết ơn; biết ơn,,HSK4
+干,gàn,Thân cây; phần chính của cái gì đó; để quản lý,,HSK4
+刚刚,gāng gang,Vừa mới đây; chỉ một lúc trước,,HSK4
+高级,gāo jí,Mức độ cao; cao cấp; nâng cao,,HSK4
+个子,gè zi,Chiều cao; tầm vóc; xây dựng,,HSK4
+各,gè,Mỗi; mỗi,,HSK4
+公里,gōng lǐ,Cây số,,HSK4
+工具,gōng jù,Dụng cụ; dụng cụ; đồ dùng,,HSK4
+工资,gōng zī,Tiền lương; chi trả; bạn,,HSK4
+共同,gòng tóng,Chung; chung; cùng nhau,,HSK4
+够,gòu,Đạt được ; là đủ,,HSK4
+购物,gòu wù,Mua sắm,,HSK4
+孤单,gū dān,Cô đơn; cô đơn; sự cô đơn,,HSK4
+估计,gū jì,Ước tính; tính toán,,HSK4
+鼓励,gǔ lì,Để khuyến khích,,HSK4
+鼓掌,gǔ zhǎng,Vỗ tay; vỗ tay,,HSK4
+顾客,gù kè,Khách hàng; khách hàng,,HSK4
+故意,gù yì,Cố ý; có mục đích,,HSK4
+挂,guà,"Treo, mắc, dập máy",墙上挂着一张世界地图。(Trên tường có treo một tấm bản đồ thế giới.),HSK4
+关键,guān jiàn,Điểm quan trọng; mấu chốt; chìa khóa,,HSK4
+观众,guān zhòng,"Khán giả; khán giả; du khách (đến một cuộc triển lãm, v.v.)",,HSK4
+管理,guǎn lǐ,Giám sát; để quản lý; quản lý,,HSK4
+光,guāng,Ánh sáng; tia; tươi sáng,,HSK4
+广播,guǎng bō,Phát tin; phát sóng; phát sóng,,HSK4
+广告,guǎng gào,Để quảng cáo; một quảng cáo; quảng cáo,,HSK4
+逛,guàng,Đi dạo; đến thăm,,HSK4
+规定,guī dìng,Sự cung cấp; sửa chữa; để thiết lập,,HSK4
+国际,guó jì,Quốc tế,,HSK4
+果然,guǒ rán,Thực ra; chắc chắn rồi; như mong đợi,,HSK4
+过,guò,(điểm đánh dấu hành động có kinh nghiệm); vượt qua; đi qua,,HSK4
+过程,guò chéng,Diễn biến sự kiện; quá trình,,HSK4
+海洋,hǎi yáng,Đại dương,,HSK4
+害羞,hài xiū,Xấu hổ; lúng túng; rụt rè,,HSK4
+寒假,hán jià,Kỳ nghỉ đông,,HSK4
+汗,hàn,Đổ mồ hôi; đổ mồ hôi; 頭|头,,HSK4
+航班,háng bān,Chuyến bay theo lịch trình; số chuyến bay; máy bay,,HSK4
+好处,hǎo chu,Lợi ích; lợi thế; đạt được,,HSK4
+好像,hǎo xiàng,Như thể ; có vẻ như,,HSK4
+号码,hào mǎ,Con số; 個|个,,HSK4
+合格,hé gé,Đạt tiêu chuẩn; đáp ứng một tiêu chuẩn; đủ điều kiện (cử tri),,HSK4
+合适,hé shì,Thích hợp; phù hợp; đàng hoàng,,HSK4
+盒子,hé zi,Trường hợp,,HSK4
+猴子,hóu zi,Khỉ,,HSK4
+厚,hòu,Dày; sâu sắc hoặc sâu sắc; loại,,HSK4
+后悔,hòu huǐ,Hối tiếc; ăn năn,,HSK4
+后来,hòu lái,Sau đó; sau này,,HSK4
+忽然,hū rán,Đột nhiên; đột nhiên,,HSK4
+互相,hù xiāng,Nhau; lẫn nhau; lẫn nhau,,HSK4
+护士,hùshi,"Y tá, điều dưỡng",医院里的护士工作很辛苦。(Các y tá trong bệnh viện làm việc rất vất vả.),HSK4
+怀疑,huái yí,Nghi ngờ; nghi ngờ; nghi ngờ,,HSK4
+回忆,huí yì,Nhớ lại ; sự hồi tưởng,,HSK4
+活动,huó dòng,Tập thể dục; di chuyển về; vận hành,,HSK4
+活泼,huó po,Sống động; hoạt bát; nhanh nhẹn,,HSK4
+火,huǒ,Ngọn lửa; cấp bách; đạn dược,,HSK4
+获得,huò dé,Để có được; nhận được; để có được,,HSK4
+基础,jī chǔ,Căn cứ; sự thành lập; cơ sở,,HSK4
+激动,jī dòng,Kích động; khuấy động; thú vị,,HSK4
+积极,jī jí,Tích cực; mãnh liệt; mạnh mẽ,,HSK4
+积累,jī lěi,Tích lũy; tích lũy; tích lũy,,HSK4
+极其,jí qí,Cực kỳ,,HSK4
+即使,jí shǐ,Ngay cả khi; mặc dù; cho rằng,,HSK4
+及时,jí shí,Đúng lúc; kịp thời; không chậm trễ,,HSK4
+集合,jí hé,Để tập hợp; để lắp ráp; tập hợp (toán học),,HSK4
+寄,jì,Sống (trong một ngôi nhà); nộp đơn; gửi thư,,HSK4
+继续,jì xù,Tiếp tục; để tiếp tục; tiếp tục với,,HSK4
+记者,jì zhě,Phóng viên; nhà báo,,HSK4
+计划,jì huà,Kế hoạch; dự án; chương trình,,HSK4
+技术,jì shù,Công nghệ; kỹ thuật; kỹ năng,,HSK4
+既然,jì rán,Từ; BẰNG; trường hợp này là như vậy,,HSK4
+家具,jiā jù,Nội thất; 套,,HSK4
+加班,jiā bān,Làm việc ngoài giờ,,HSK4
+加油站,jiā yóu zhàn,Trạm xăng,,HSK4
+假,jiǎ,Giả mạo; SAI; nhân tạo,,HSK4
+价格,jià gé,Giá cả,,HSK4
+坚持,jiān chí,Kiên trì với; kiên trì; nhấn mạnh vào,,HSK4
+减肥,jiǎn féi,Để giảm cân,,HSK4
+减少,jiǎn shǎo,Giảm bớt; giảm đi; để giảm,,HSK4
+将来,jiāng lái,Trong tương lai; tương lai; tương lai,,HSK4
+奖金,jiǎng jīn,Phần thưởng; tiền thưởng; một phần thưởng,,HSK4
+降低,jiàng dī,Giảm bớt; hạ xuống; hạ xuống,,HSK4
+交,jiāo,Bàn giao; để giao hàng; trả (tiền),,HSK4
+交流,jiāo liú,Trao đổi; trao đổi; giao tiếp,,HSK4
+交通,jiāo tōng,Được kết nối; giao thông; vận chuyển,,HSK4
+骄傲,jiāo ào,Kiêu hãnh; kiêu căng; tự phụ,,HSK4
+饺子,jiǎo zi,Bánh bao; miếng dán nồi; 隻|只,,HSK4
+教授,jiào shòu,Giáo sư; để hướng dẫn ; để giảng về,,HSK4
+教育,jiào yù,Để giáo dục; dạy dỗ; giáo dục,,HSK4
+接受,jiē shòu,Chấp nhận; để nhận,,HSK4
+节约,jié yuē,Để tiết kiệm; để bảo tồn (tài nguyên); kinh tế,,HSK4
+结果,jié guǒ,Kết quả; kết quả; kết luận,,HSK4
+解释,jiě shì,Giải thích; để giải thích; để giải thích,,HSK4
+紧张,jǐn zhāng,Lo lắng; đã khóa; mãnh liệt,,HSK4
+尽管,jǐn guǎn,Cho dù; mặc dù; mặc dù,,HSK4
+进行,jìn xíng,Thăng tiến ; tiến hành; đang được tiến hành,,HSK4
+禁止,jìn zhǐ,Cấm ; cấm ; cấm,,HSK4
+精彩,jīng cǎi,Xuất sắc; lộng lẫy,,HSK4
+精神,jīng shén,Tinh thần; tâm trí; ý thức,,HSK4
+经济,jīng jì,Kinh tế; thuộc kinh tế,,HSK4
+经历,jīng lì,Kinh nghiệm; 次; để trải nghiệm,,HSK4
+经验,jīng yàn,Để trải nghiệm; kinh nghiệm,,HSK4
+京剧,Jīng jù,Kinh kịch Bắc Kinh; 出,,HSK4
+警察,jǐng chá,Cảnh sát; cảnh sát; nữ cảnh sát,,HSK4
+竟然,jìng rán,Bất ngờ; trước sự ngạc nhiên của một người; bất chấp tất cả,,HSK4
+竞争,jìng zhēng,Để cạnh tranh; sự cạnh tranh,,HSK4
+镜子,jìng zi,Gương; 個|个,,HSK4
+究竟,jiū jìng,Sau cùng (khi tất cả đã được nói và làm xong); Thực ra; kết quả,,HSK4
+举办,jǔ bàn,Tiến hành; giữ,,HSK4
+拒绝,jù jué,Từ chối; từ chối; từ chối,,HSK4
+距离,jù lí,Khoảng cách; phải xa nhau,,HSK4
+开玩笑,kāi wán xiào,Để đùa giỡn; để trêu chọc; đùa,,HSK4
+看法,kàn fǎ,Cách nhìn sự vật; xem; ý kiến,,HSK4
+考虑,kǎo lǜ,Suy nghĩ lại; để xem xét ; xem xét,,HSK4
+棵,kē,Phân loại cây; bắp cải; thực vật vv,,HSK4
+科学,kē xué,Khoa học; kiến thức khoa học; khoa học,,HSK4
+咳嗽,ké sou,Ho,,HSK4
+可怜,kě lián,Thương tâm; đáng thương hại; đáng thương hại,,HSK4
+可是,kě shì,Nhưng; tuy nhiên,,HSK4
+可惜,kě xī,Thật đáng tiếc; thật đáng tiếc; thật không may,,HSK4
+肯定,kěn dìng,Chắc chắn ; chắc chắn; chắc chắn rồi,,HSK4
+空气,kōng qì,Không khí; bầu không khí,,HSK4
+恐怕,kǒng pà,Nỗi sợ; sợ hãi; Tôi sợ rằng...,,HSK4
+苦,kǔ,Vị đắng; khó khăn; đau đớn,,HSK4
+宽,kuān,Khoan dung; rộng; rộng rãi,,HSK4
+困,kùn,Buồn ngủ; mệt mỏi,,HSK4
+困难,kùnnan,Khó khăn,再大的困难也能克服。(Khó khăn lớn đến mấy cũng có thể vượt qua.),HSK4
+扩大,kuò dà,Mở rộng; phóng to; để mở rộng phạm vi của một người,,HSK4
+拉,lā,Kéo; chơi (một loại nhạc cụ có vĩ cầm); kéo,,HSK4
+垃圾桶,lā jī tǒng,Thùng rác; Đài Loan PR.,,HSK4
+辣,là,Nóng (cay); cay nồng,,HSK4
+来不及,lái bu jí,Không có đủ thời gian (để làm việc gì đó); đã quá muộn (để làm việc gì đó),,HSK4
+来得及,lái de jí,Vẫn còn thời gian; có thể làm việc gì đó đúng lúc,,HSK4
+懒,lǎn,Lười biếng,,HSK4
+浪费,làng fèi,Lãng phí; phung phí,,HSK4
+浪漫,làng màn,Lãng mạn,,HSK4
+老虎,lǎo hǔ,Hổ,,HSK4
+冷静,lěng jìng,Điềm tĩnh; lạnh lùng,,HSK4
+礼貌,lǐmào,"Lễ phép, lịch sự",对长辈说话要有礼貌。(Nói chuyện với người lớn tuổi phải có lễ phép.),HSK4
+理发,lǐ fà,Một thợ cắt tóc; làm tóc,,HSK4
+理解,lǐ jiě,Để hiểu; hiểu ; sự hiểu biết,,HSK4
+理想,lǐ xiǎng,Một giấc mơ; một lý tưởng; sự hoàn hảo,,HSK4
+厉害,lì hai,Khó giải quyết; khó chịu đựng; hung dữ,,HSK4
+力气,lì qi,Sức mạnh,,HSK4
+例如,lì rú,Ví dụ; chẳng hạn; chẳng hạn như,,HSK4
+俩,liǎ,Hai (thông tục tương đương với 兩個|两个); cả hai; một số,,HSK4
+连,lián,Để liên kết; tham gia; để kết nối,,HSK4
+联系,lián xì,Sự liên quan; liên hệ; quan hệ,,HSK4
+凉快,liáng kuai,Đẹp và lạnh; mát mẻ dễ chịu,,HSK4
+亮,liàng,Sáng; thông thoáng; cộng hưởng,,HSK4
+聊天,liáo tiān,Để trò chuyện; buôn chuyện,,HSK4
+另外,lìng wài,Thêm vào; Ngoài ra; bên cạnh đó,,HSK4
+留,liú,Để lại (một tin nhắn vv); giữ lại; ở lại,,HSK4
+留学,liú xué,Đi du học,,HSK4
+流泪,liú lèi,Rơi nước mắt,,HSK4
+流利,liú lì,Thông thạo,,HSK4
+流行,liú xíng,Lây lan; nổi cơn thịnh nộ (vì bệnh truyền nhiễm); phổ biến,,HSK4
+乱,luàn,Trong sự nhầm lẫn hoặc rối loạn; trong tâm trạng bối rối; rối loạn,,HSK4
+律师,lǜ shī,Luật sư,,HSK4
+麻烦,má fan,Bất tiện; rắc rối; khó chịu,,HSK4
+马虎,mǎ hu,Bất cẩn; cẩu thả; cẩu thả,,HSK4
+满,mǎn,Đầy; điền; đóng gói,,HSK4
+毛巾,máo jīn,Khăn tắm,,HSK4
+美丽,měi lì,Đẹp,,HSK4
+梦,mèng,Mơ; 個|个,,HSK4
+密码,mì mǎ,Mã số; mã bí mật; mật khẩu,,HSK4
+免费,miǎn fèi,Miễn phí (có tính phí),,HSK4
+民族,mín zú,Quốc tịch; nhóm dân tộc,,HSK4
+母亲,mǔ qīn,Mẹ; cũng pr. với tông màu nhẹ nhàng,,HSK4
+目的,mù dì,Mục đích; mục tiêu; mục tiêu,,HSK4
+耐心,nài xīn,Kiên nhẫn; kiên nhẫn,,HSK4
+难道,nán dào,Đừng nói với tôi ...; có thể là vậy...?,,HSK4
+难受,nán shòu,Cảm thấy không khỏe; chịu đau đớn; khó có thể chịu đựng được,,HSK4
+内,nèi,Bên trong; bên trong; nội bộ,,HSK4
+内容,nèi róng,Nội dung; chất; chi tiết,,HSK4
+能力,néng lì,Năng lực; có khả năng; có thể,,HSK4
+年龄,nián líng,(của một người) tuổi; 個|个,,HSK4
+农村,nóng cūn,Khu vực nông thôn; làng,,HSK4
+弄,nòng,Làm ; để quản lý; để xử lý,,HSK4
+暖和,nuǎn huo,Ấm; tốt đẹp và ấm áp,,HSK4
+偶尔,ǒu ěr,Thỉnh thoảng; thỉnh thoảng; đôi khi,,HSK4
+排列,pái liè,Mảng; sắp xếp; hoán vị (tức là lựa chọn theo thứ tự n phần tử trong số m),,HSK4
+判断,pàn duàn,Quyết định; để xác định,,HSK4
+陪,péi,Đi cùng; để ở bên ai đó; để hỗ trợ,,HSK4
+批评,pī píng,Chỉ trích; chỉ trích,,HSK4
+皮肤,pí fū,Da; 塊|块,,HSK4
+脾气,pí qi,Tính cách; tính khí; bố trí,,HSK4
+篇,piān,Tờ giấy; đoạn văn bản; bộ phiếu tre đóng bìa dùng để ghi chép (cũ),,HSK4
+骗,piàn,Gian lận; để lừa đảo; lừa dối,,HSK4
+乒乓球,pīng pāng qiú,Bóng bàn; bóng bàn; bóng bàn,,HSK4
+平时,píng shí,Thông thường; trong thời gian bình thường; trong thời bình,,HSK4
+瓶子,píng zi,Chai,,HSK4
+破,pò,Vỡ; Bị hư hại; kiệt sức,,HSK4
+普遍,pǔ biàn,Phổ quát; tổng quan; rộng rãi,,HSK4
+其次,qí cì,Kế tiếp; thứ hai,,HSK4
+其中,qí zhōng,Giữa; TRONG; bao gồm trong số này,,HSK4
+起飞,qǐ fēi,Cất cánh (trên máy bay),,HSK4
+起来,qi lai,(sau một động từ; biểu thị sự bắt đầu hoặc sự hoàn thành),,HSK4
+气候,qì hòu,Khí hậu; bầu không khí; tình huống,,HSK4
+千万,qiān wàn,Mười triệu; vô số; nhiều,,HSK4
+签证,qiān zhèng,Visa; giấy chứng nhận; để chứng nhận,,HSK4
+墙,qiáng,Tường; 堵,,HSK4
+敲,qiāo,Đánh ; tấn công; chạm vào,,HSK4
+桥,qiáo,Cầu,,HSK4
+巧克力,qiǎo kè lì,Sôcôla (từ mượn),,HSK4
+亲戚,qīn qi,Một người họ hàng (tức là quan hệ gia đình); 個|个; 位,,HSK4
+轻,qīng,Ánh sáng; dễ; nhẹ nhàng,,HSK4
+轻松,qīng sōng,Dịu dàng; thư giãn,,HSK4
+情况,qíng kuàng,Trường hợp; tình hình; tình huống,,HSK4
+请假,qǐng jià,Xin nghỉ phép,,HSK4
+请客,qǐng kè,Tổ chức một bữa tiệc tối; để giải trí cho khách; mời đi ăn tối,,HSK4
+穷,qióng,Kiệt sức; nghèo nàn,,HSK4
+区别,qū bié,Sự khác biệt; để phân biệt; phân biệt đối xử,,HSK4
+取,qǔ,Lấy ; để có được ; để lựa chọn,,HSK4
+全部,quán bù,Trọn; toàn bộ; hoàn thành,,HSK4
+缺点,quē diǎn,Điểm yếu; lỗi; thiếu sót,,HSK4
+缺少,quē shǎo,Thiếu; thiếu ; sự thiếu hụt,,HSK4
+却,què,Nhưng; chưa; tuy nhiên,,HSK4
+确实,què shí,Thực vậy; Thực ra; đáng tin cậy,,HSK4
+群,qún,Nhóm; đám đông; đàn,,HSK4
+然而,rán ér,Tuy nhiên; chưa; nhưng,,HSK4
+热闹,rè nao,Nhộn nhịp ồn ào náo nhiệt; sống động,,HSK4
+人民币,rén mín bì,Nhân dân tệ (RMB); Nhân dân tệ Trung Quốc (CNY),,HSK4
+任何,rèn hé,Bất kì; bất cứ điều gì; cái nào cũng được,,HSK4
+任务,rèn wu,Sứ mệnh; phân công; nhiệm vụ,,HSK4
+扔,rēng,Ném; vứt đi,,HSK4
+仍然,réng rán,Vẫn; chưa,,HSK4
+日记,rì jì,Nhật ký; 本; 篇,,HSK4
+入口,rù kǒu,Lối vào,,HSK4
+软,ruǎn,Mềm mại; linh hoạt,,HSK4
+散步,sàn bù,Đi dạo; đi dạo,,HSK4
+森林,sēn lín,Rừng,,HSK4
+沙发,shā fā,Ghế sofa; 張|张,,HSK4
+商量,shāng liang,Để tham khảo ý kiến; để nói chuyện; để thảo luận,,HSK4
+伤心,shāng xīn,Đau buồn; bị tan vỡ trái tim; cảm thấy bị tổn thương sâu sắc,,HSK4
+稍微,shāo wēi,Một chút,,HSK4
+社会,shè huì,Xã hội,,HSK4
+深,shēn,Đóng; sâu; muộn,,HSK4
+申请,shēn qǐng,"Nộp đơn xin việc gì đó; đơn đăng ký (mẫu đơn, v.v.)",,HSK4
+甚至,shèn zhì,Thậm chí; nhiều đến mức đó,,HSK4
+生活,shēng huó,Mạng sống; hoạt động; sống,,HSK4
+生命,shēng mìng,Mạng sống; cuộc sống; sinh học,,HSK4
+省,shěng,Để tiết kiệm; để tiết kiệm; làm mà không có,,HSK4
+剩,shèng,Ở lại; được để lại; có phần còn lại,,HSK4
+失败,shī bài,Bị đánh bại; thua ; thất bại (ví dụ: thí nghiệm),,HSK4
+失望,shī wàng,Thất vọng; mất hy vọng; tuyệt vọng,,HSK4
+师傅,shīfu,"Thầy, bác thợ, sư phụ","师傅，请问去故宫怎么走？(Bác tài ơi, cho cháu hỏi đi đến Cố Cung đi đường nào ạ?)",HSK4
+湿润,shī rùn,Ẩm ướt,,HSK4
+狮子,shī zi,Con sư tử; 頭|头; Sư Tử (cung sao),,HSK4
+十分,shí fēn,Chia thành mười phần bằng nhau; rất; trăm phần trăm,,HSK4
+实际,shí jì,Thật sự; thực tế; luyện tập,,HSK4
+实在,shí zài,Thực ra; Thực ra; thực sự,,HSK4
+食品,shí pǐn,Thực phẩm; đồ ăn; quy định,,HSK4
+使用,shǐ yòng,Để sử dụng; tuyển dụng; áp dụng,,HSK4
+试,shì,Để kiểm tra; thử ; thí nghiệm,,HSK4
+市场,shì chǎng,Thị trường; thị trường (cũng trừu tượng),,HSK4
+世纪,shì jì,Thế kỷ,,HSK4
+适合,shì hé,Để phù hợp; cho phù hợp,,HSK4
+适应,shì yìng,Để thích nghi; để phù hợp; cho phù hợp,,HSK4
+收,shōu,Nhận được; chấp nhận; để thu thập,,HSK4
+收入,shōu rù,Tham gia; thu nhập; doanh thu,,HSK4
+收拾,shōu shi,Sắp xếp trật tự; dọn dẹp; đóng gói,,HSK4
+首都,shǒu dū,Thủ đô (thành phố),,HSK4
+首先,shǒu xiān,Đầu tiên); ngay từ đầu,,HSK4
+受不了,shòu bù liǎo,Không thể chịu nổi; không thể chịu đựng được; không thể chịu đựng được,,HSK4
+受到,shòu dào,Nhận được; đau khổ; thu được,,HSK4
+售货员,shòu huò yuán,Nhân viên bán hàng,,HSK4
+输,shū,Thua ; để vận chuyển; quyên góp,,HSK4
+熟悉,shú xī,Làm quen với; biết rõ,,HSK4
+数量,shù liàng,Số lượng; Số lượng; định lượng,,HSK4
+数字,shù zì,Chữ số; chữ số; con số,,HSK4
+帅,shuài,Đẹp trai; duyên dáng; thông minh,,HSK4
+顺便,shùn biàn,Thuận tiện; đang đi qua; không cần nỗ lực nhiều,,HSK4
+顺利,shùn lì,Suôn sẻ; không gặp trở ngại nào,,HSK4
+顺序,shùn xù,Sự liên tiếp; đặt hàng,,HSK4
+说明,shuō míng,Để giải thích; để minh họa; để chỉ ra,,HSK4
+硕士,shuò shì,Bằng thạc sĩ; người có học thức,,HSK4
+死,sǐ,Chết; không thể vượt qua được; không thể vượt qua được,,HSK4
+速度,sù dù,Tốc độ; tỷ lệ; vận tốc,,HSK4
+塑料袋,sù liào dài,Túi nhựa,,HSK4
+酸,suān,Chua; đau; đau nhức,,HSK4
+算,suàn,Coi như; để hình dung; để tính toán,,HSK4
+随便,suí biàn,Như một người mong muốn; như một người hài lòng; ngẫu nhiên,,HSK4
+随着,suí zhe,Cùng với ; sau đó; theo dõi,,HSK4
+孙子,sūn zi,Cháu trai; con trai của con trai,,HSK4
+所有,suǒ yǒu,Tất cả; có ; sở hữu,,HSK4
+抬,tái,Nâng lên; nâng cao; (của hai người trở lên) mang theo,,HSK4
+台,tái,Cơn bão,,HSK4
+态度,tài du,Thái độ; mang; thái độ,,HSK4
+谈,tán,Nói chuyện; nói chuyện; trò chuyện,,HSK4
+弹,tán,Gảy (một sợi dây); chơi (nhạc cụ dây); nhảy lên hoặc nhảy vọt,,HSK4
+汤,tāng,Canh; nước nóng hoặc sôi; thuốc sắc dược liệu,,HSK4
+躺,tǎng,Ngả lưng; nằm xuống,,HSK4
+趟,tàng,Phân loại theo thời gian; chuyến đi khứ hồi hoặc hàng; một thời gian,,HSK4
+讨论,tǎo lùn,Để thảo luận; để nói chuyện,,HSK4
+讨厌,tǎo yàn,Không thích; ghê tởm; khó chịu,,HSK4
+特点,tè diǎn,Đặc điểm (đặc điểm); đặc điểm; tính năng,,HSK4
+提供,tí gōng,Cung cấp; cung cấp; để cung cấp,,HSK4
+提前,tí qián,Chuyển sang một ngày sớm hơn; làm việc gì đó trước thời hạn; trước,,HSK4
+提醒,tí xǐng,Để nhắc nhở; để kêu gọi sự chú ý tới; để cảnh báo,,HSK4
+填空,tián kòng,Để lấp chỗ trống việc làm; để điền vào chỗ trống (ví dụ: trên bảng câu hỏi hoặc bài thi),,HSK4
+条件,tiáo jiàn,Tình trạng; trường hợp; kỳ hạn,,HSK4
+停止,tíng zhǐ,Dừng lại; dừng lại; chấm dứt,,HSK4
+挺,tǐng,Để dính ra; để (về thể chất) đứng thẳng lên; chịu đựng hoặc cầm cự,,HSK4
+通过,tōng guò,Bằng cách; bởi vì; qua,,HSK4
+通知,tōng zhī,Thông báo; để thông báo; thông báo,,HSK4
+同情,tóng qíng,Để thông cảm với; sự cảm thông,,HSK4
+推,tuī,Đẩy; cắt; từ chối,,HSK4
+推迟,tuī chí,Hoãn lại; trì hoãn; trì hoãn,,HSK4
+脱,tuō,Đổ ; cất cánh; trốn thoát,,HSK4
+袜子,wà zi,Tất; vớ; 對|对,,HSK4
+完全,wán quán,Hoàn thành; trọn; hoàn toàn,,HSK4
+往,wǎng,Đi (theo một hướng); ĐẾN; hướng tới,,HSK4
+往往,wǎng wǎng,Thường; thường xuyên,,HSK4
+网球,wǎng qiú,Quần vợt,,HSK4
+网站,wǎng zhàn,Trang web; trạm mạng; nút,,HSK4
+危险,wēi xiǎn,Sự nguy hiểm; nguy hiểm,,HSK4
+味道,wèi dao,Hương vị; mùi; gợi ý về,,HSK4
+温度,wēn dù,Nhiệt độ,,HSK4
+文章,wén zhāng,Bài báo; tiểu luận; tác phẩm văn học,,HSK4
+握手,wò shǒu,Bắt tay,,HSK4
+污染,wū rǎn,Sự ô nhiễm; ô nhiễm,,HSK4
+无,wú,-ít hơn; không có; không,,HSK4
+无聊,wú liáo,Chán; nhạt nhẽo; vô nghĩa,,HSK4
+无论,wú lùn,Bất kể điều gì hoặc như thế nào; bất kể liệu...,,HSK4
+误会,wù huì,Hiểu lầm; phạm sai lầm; sự hiểu lầm,,HSK4
+西红柿,xī hóng shì,Cà chua,,HSK4
+吸引,xī yǐn,"Để thu hút (sự quan tâm, đầu tư, v.v.)",,HSK4
+洗衣机,xǐ yī jī,Máy giặt; máy giặt,,HSK4
+咸,xián,Muối; mặn; keo kiệt,,HSK4
+现代,xiàn dài,Thời hiện đại; thời hiện đại; kỷ nguyên hiện đại,,HSK4
+羡慕,xiàn mù,Ghen tị; ngưỡng mộ,,HSK4
+限制,xiàn zhì,Hạn chế; hạn chế; hạn chế,,HSK4
+香,xiāng,Thơm; mùi ngọt ngào; thơm,,HSK4
+相反,xiāng fǎn,Đối diện; trái ngược,,HSK4
+详细,xiáng xì,Chi tiết; một cách chi tiết; phút,,HSK4
+响,xiǎng,Tiếng vang; âm thanh; tiếng ồn,,HSK4
+消息,xiāo xi,Tin tức; thông tin,,HSK4
+小说,xiǎo shuō,Cuốn tiểu thuyết; viễn tưởng; 部,,HSK4
+笑话,xiào huà,Câu nói đùa; trò đùa; cười nhạo,,HSK4
+效果,xiào guǒ,Kết quả; tác dụng; chất lượng,,HSK4
+心情,xīn qíng,Tâm trạng; khung tâm trí,,HSK4
+辛苦,xīn kǔ,Cứng; mệt mỏi; với nhiều công việc vất vả,,HSK4
+信任,xìn rèn,Tin tưởng; để có niềm tin vào,,HSK4
+信心,xìn xīn,Sự tự tin; niềm tin (vào sb hoặc sth),,HSK4
+信用卡,xìnyòngkǎ,Thẻ tín dụng,在大型商场可以用信用卡付款。(Ở trung tâm thương mại lớn có thể thanh toán bằng thẻ tín dụng.),HSK4
+兴奋,xīng fèn,Hào hứng; sự phấn khích,,HSK4
+行,xíng,Đi bộ; đi ; đi du lịch,,HSK4
+醒,xǐng,Thức dậy; thức tỉnh; tỉnh táo,,HSK4
+性别,xìng bié,Giới tính; tình dục; phân biệt giới tính,,HSK4
+性格,xìng gé,Thiên nhiên; bố trí; tính khí,,HSK4
+幸福,xìng fú,Niềm hạnh phúc; vui mừng; may mắn,,HSK4
+修,xiū,Để trang trí; để tô điểm; sửa chữa,,HSK4
+许多,xǔ duō,Nhiều; rất nhiều; nhiều,,HSK4
+血,xuè,Máu; thông tục không chính thức và tiếng Đài Loan; cũng pr.,,HSK4
+压力,yā lì,Áp lực,,HSK4
+牙膏,yá gāo,Kem đánh răng,,HSK4
+亚洲,Yà zhōu,Châu Á; Châu Á,,HSK4
+呀,ya,(đại từ tương đương với 啊 sau nguyên âm; thể hiện sự ngạc nhiên hoặc nghi ngờ),,HSK4
+盐,yán,Muối,,HSK4
+严格,yán gé,Nghiêm ngặt; nghiêm ngặt; chặt chẽ,,HSK4
+严重,yán zhòng,Mộ; nghiêm trọng; nghiêm trọng,,HSK4
+研究生,yán jiū shēng,Sinh viên tốt nghiệp; nghiên cứu sinh sau đại học; sinh viên nghiên cứu,,HSK4
+演出,yǎn chū,Diễn (trong một vở kịch); để thực hiện; mặc vào (một buổi biểu diễn),,HSK4
+演员,yǎn yuán,Diễn viên hoặc nữ diễn viên; người biểu diễn; 位,,HSK4
+阳光,yáng guāng,Ánh nắng mặt trời,,HSK4
+养成,yǎng chéng,Trồng trọt; nâng cao; hình thành (một thói quen),,HSK4
+样子,yàng zi,Vẻ bề ngoài; thái độ; hoa văn,,HSK4
+邀请,yāo qǐng,Mời; lời mời,,HSK4
+钥匙,yào shi,Chìa khóa,,HSK4
+也许,yě xǔ,Có lẽ; có lẽ,,HSK4
+页,yè,Trang; lá,,HSK4
+叶子,yè zi,Tán lá; lá,,HSK4
+一切,yī qiè,Mọi thứ; mọi; tất cả,,HSK4
+以,yǐ,Để sử dụng; theo ; để,,HSK4
+亿,yì,100 triệu,,HSK4
+意见,yì jiàn,Ý tưởng; ý kiến; gợi ý,,HSK4
+艺术,yì shù,Nghệ thuật,,HSK4
+因此,yīn cǐ,Do đó; do đó; kết quả là,,HSK4
+引起,yǐn qǐ,Làm phát sinh; dẫn tới; gây ra,,HSK4
+饮料,yǐnliào,"Đồ uống, nước giải khát",夏天喝冰饮料特别舒服。(Mùa hè uống đồ uống đá lạnh đặc biệt sảng khoái.),HSK4
+印象,yìn xiàng,Ấn tượng,,HSK4
+赢,yíng,Đánh bại; để giành chiến thắng; để kiếm lợi nhuận,,HSK4
+硬,yìng,Cứng; cứng nhắc; mạnh mẽ,,HSK4
+勇敢,yǒng gǎn,Can đảm; dũng cảm,,HSK4
+永远,yǒng yuǎn,Mãi mãi; vĩnh cửu,,HSK4
+优点,yōu diǎn,Công lao; lợi ích; điểm mạnh,,HSK4
+优秀,yōu xiù,Nổi bật; xuất sắc,,HSK4
+幽默,yōu mò,(từ mượn) hài hước; hài hước,,HSK4
+由,yóu,Đi theo; từ; nó là để... để,,HSK4
+由于,yóu yú,Bởi vì; bởi vì; nhờ vào,,HSK4
+尤其,yóu qí,Đặc biệt; đặc biệt,,HSK4
+有趣,yǒu qù,Hấp dẫn; lôi cuốn; thú vị,,HSK4
+友好,yǒu hǎo,Thân thiện; thân thiện; bạn thân,,HSK4
+友谊,yǒu yì,Tình bạn; học bổng; tình bạn,,HSK4
+愉快,yú kuài,Vui vẻ; vui vẻ; thú vị,,HSK4
+于是,yú shì,Sau đó; kết quả là; do đó,,HSK4
+与,yǔ,Và; cho ; cùng với,,HSK4
+语法,yǔ fǎ,Ngữ pháp,,HSK4
+语言,yǔ yán,Ngôn ngữ; 種|种,,HSK4
+羽毛球,yǔ máo qiú,Quả cầu; cầu lông,,HSK4
+预习,yù xí,Để chuẩn bị một bài học,,HSK4
+圆,yuán,Vòng tròn; tròn; hình tròn,,HSK4
+原来,yuán lái,Nguyên bản; trước; ban đầu,,HSK4
+原谅,yuán liàng,Bào chữa; tha thứ; tha thứ,,HSK4
+原因,yuán yīn,Gây ra; nguồn gốc; nguyên nhân gốc rễ,,HSK4
+约会,yuē huì,Cuộc hẹn; hôn ước; ngày,,HSK4
+阅读,yuè dú,Để đọc; đọc sách,,HSK4
+允许,yǔn xǔ,Cho phép; cho phép,,HSK4
+杂志,zá zhì,Tạp chí; 份; 期,,HSK4
+咱们,zán men,Chúng tôi hoặc chúng tôi (bao gồm cả người nói và (những) người được nói chuyện cùng); Tôi hoặc tôi; bạn,,HSK4
+暂时,zàn shí,Tạm thời; tạm thời; hiện tại,,HSK4
+脏,zāng,Bẩn thỉu; bẩn thỉu,,HSK4
+责任,zé rèn,Trách nhiệm; đổ tội; nhiệm vụ,,HSK4
+增加,zēng jiā,Nâng cao; tăng lên,,HSK4
+增长,zēng zhǎng,Phát triển; tăng lên,,HSK4
+窄,zhǎi,Chật hẹp; hẹp hòi; tệ quá,,HSK4
+招聘,zhāo pìn,Tuyển dụng; để mời các ứng dụng cho một công việc,,HSK4
+真正,zhēn zhèng,Thành thật; thực tế; đúng,,HSK4
+整理,zhěng lǐ,Sắp xếp; dọn dẹp; để sắp xếp,,HSK4
+整齐,zhěng qí,Có trật tự; gọn gàng; thậm chí,,HSK4
+正常,zhèng cháng,Thường xuyên; Bình thường; bình thường,,HSK4
+正好,zhèng hǎo,Chỉ (trong thời gian); vừa phải; vừa đủ,,HSK4
+正确,zhèng què,Chính xác; thích hợp,,HSK4
+正式,zhèng shì,Chính thức; chính thức,,HSK4
+证明,zhèng míng,Bằng chứng; giấy chứng nhận; nhận dạng,,HSK4
+之,zhī,(hạt sở hữu; tương đương về mặt văn học với 的); anh ấy,,HSK4
+支持,zhī chí,Được ủng hộ; để hỗ trợ; quay lại,,HSK4
+知识,zhī shi,Trí tuệ; liên quan đến kiến ​​thức; kiến thức,,HSK4
+直接,zhí jiē,Trực tiếp; ngược lại: gián tiếp 間接|间接; ngay lập tức,,HSK4
+值得,zhí de,Có giá trị; xứng đáng,,HSK4
+职业,zhí yè,Nghề nghiệp; nghề nghiệp; ơn gọi,,HSK4
+植物,zhí wù,Thuộc thực vật; thực vật; thảm thực vật,,HSK4
+指,zhǐ,Ngón tay; chỉ vào hoặc tới; để chỉ ra hoặc đề cập đến,,HSK4
+只好,zhǐ hǎo,Không có lựa chọn nào tốt hơn; phải ; bị buộc phải,,HSK4
+只要,zhǐ yào,Giá như ; miễn là,,HSK4
+制造,zhì zào,Để sản xuất; làm,,HSK4
+至少,zhì shǎo,Ít nhất; (nói là) ít nhất,,HSK4
+质量,zhì liàng,Chất lượng; khối lượng (trong vật lý),,HSK4
+中文,Zhōng wén,Tiếng Trung Quốc; chữ viết tiếng Trung; văn bản Trung Quốc,,HSK4
+重点,zhòng diǎn,Điểm quan trọng; điểm chính; tiêu điểm,,HSK4
+重视,zhòng shì,Coi trọng sth; giá trị,,HSK4
+周围,zhōu wéi,Môi trường xung quanh; môi trường; bao gồm,,HSK4
+猪,zhū,Heo; con lợn; con lợn,,HSK4
+逐渐,zhú jiàn,Dần dần,,HSK4
+主动,zhǔ dòng,Chủ động; làm việc gì đó theo ý mình; tự phát,,HSK4
+主意,zhǔ yi,Kế hoạch; ý tưởng; quyết định,,HSK4
+祝贺,zhù hè,Chúc mừng; xin chúc mừng,,HSK4
+著名,zhù míng,Nổi tiếng; ghi nhận; nổi tiếng,,HSK4
+专门,zhuān mén,Chuyên gia; chuyên; tùy chỉnh,,HSK4
+专业,zhuān yè,Đặc sản; lĩnh vực chuyên ngành; ngành học chính (ở trường đại học),,HSK4
+赚,zhuàn,Để kiếm được; để kiếm lợi nhuận,,HSK4
+撞,zhuàng,Đánh ; tấn công; tình cờ gặp nhau,,HSK4
+准确,zhǔn què,Chính xác; chính xác; chính xác,,HSK4
+准时,zhǔn shí,Đúng giờ; đúng giờ; đúng tiến độ,,HSK4
+仔细,zǐ xì,Cẩn thận; chu đáo; thận trọng,,HSK4
+自然,zì rán,Thiên nhiên; tự nhiên; một cách tự nhiên,,HSK4
+总结,zǒng jié,Tóm lại; để kết luận; tóm tắt,,HSK4
+租,zū,Thuê; cho thuê; thuê tàu,,HSK4
+组成,zǔ chéng,Hình thành; trang điểm; cấu thành,,HSK4
+组织,zǔ zhī,Tổ chức; tổ chức; hệ thống có tổ chức,,HSK4
+嘴,zuǐ,Miệng; mỏ; vòi phun,,HSK4
+最好,zuì hǎo,Tốt nhất; (bạn) tốt hơn (hãy làm những gì chúng tôi đề nghị),,HSK4
+最后,zuì hòu,Cuối cùng; cuối cùng; cuối cùng,,HSK4
+尊重,zūn zhòng,Quý trọng; tôn trọng; để tôn vinh,,HSK4
+做生意,zuò shēng yì,Để kinh doanh,,HSK4
+座,zuò,Ghế; căn cứ; đứng,,HSK4
+座位,zuò wèi,Chỗ ngồi,,HSK4
+作者,zuò zhě,Tác giả; nhà văn,,HSK4
