@@ -370,8 +370,28 @@
       assert('39. Quyền Micro (Microphone Permission): Có hàm xin quyền & cấp quyền an toàn',
         typeof AudioService !== 'undefined' &&
         typeof AudioService.requestMicrophoneAccess === 'function' &&
+        typeof AudioService.isAudioRecordingSupported === 'function' &&
         typeof AudioService.startSpeechRecognition === 'function' &&
         typeof AudioService.startAudioRecording === 'function'
+      );
+
+      // 40. Lưu lịch sử Nghe Chép & Luyện Nói (Dictation History Persistence)
+      DictationEngine.saveDictationResult({
+        exerciseId: 'test_dict_40',
+        level: 'HSK 1',
+        topic: 'daily',
+        hanzi: '你好',
+        userAnswer: '你好',
+        accuracy: 100,
+        mode: 'hanzi',
+        speed: 1.0
+      });
+      const dictHist = DictationEngine.getDictationHistory();
+      assert('40. Lịch sử Nghe Chép & Luyện Nói: Lưu và truy xuất kết quả chính xác',
+        Array.isArray(dictHist) &&
+        dictHist.length > 0 &&
+        dictHist[0].exerciseId === 'test_dict_40' &&
+        dictHist[0].accuracy === 100
       );
 
     // Reset về trạng thái sạch sau kiểm thử

@@ -80,8 +80,11 @@
       return;
     }
 
-    // Dừng phát âm trước đó nếu có
+    // Dừng phát âm trước đó nếu có và khôi phục nếu hàng đợi đang tạm dừng
     window.speechSynthesis.cancel();
+    if (window.speechSynthesis.paused) {
+      window.speechSynthesis.resume();
+    }
 
     if (!text) return;
 
@@ -407,6 +410,19 @@
 
 
   /**
+   * Kiểm tra xem trình duyệt có hỗ trợ ghi âm MediaRecorder không
+   */
+  function isAudioRecordingSupported() {
+    return Boolean(
+      typeof navigator !== 'undefined' &&
+      navigator.mediaDevices &&
+      typeof navigator.mediaDevices.getUserMedia === 'function' &&
+      typeof window !== 'undefined' &&
+      typeof window.MediaRecorder !== 'undefined'
+    );
+  }
+
+  /**
    * Yêu cầu người dùng cấp quyền truy cập Micro trực tiếp
    */
   function requestMicrophoneAccess() {
@@ -429,6 +445,7 @@
     playCompletionFanfare,
     // Tính năng nhận diện và ghi âm giọng nói (Luyện Nói / Shadowing)
     isSpeechRecognitionSupported,
+    isAudioRecordingSupported,
     startSpeechRecognition,
     stopSpeechRecognition,
     startAudioRecording,
