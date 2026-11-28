@@ -125,6 +125,18 @@ class TestBackendApi(unittest.TestCase):
         self.assertEqual(stu["checkpoints"]["flashcard_set_hsk4"]["index"], 10)
         self._post_json("/api/state/reset", {})
 
+    def test_version_manifest_and_auto_updater_served(self) -> None:
+        v_status, v_ctype, v_body = self._get("/version.json")
+        self.assertEqual(v_status, 200)
+        self.assertIn("application/json", v_ctype)
+        v_data = json.loads(v_body.decode("utf-8"))
+        self.assertTrue(bool(v_data.get("version")))
+
+        js_status, js_ctype, js_body = self._get("/js/core/auto-updater.js")
+        self.assertEqual(js_status, 200)
+        self.assertIn("javascript", js_ctype)
+        self.assertIn("AutoUpdater", js_body.decode("utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()
