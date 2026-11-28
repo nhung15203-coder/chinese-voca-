@@ -54,9 +54,16 @@ echo.
 
 if %errorlevel% equ 0 (
     echo.
+    echo [+] Dang dong bo giao dien moi nhat len duong link web (gh-pages)...
+    for /f "delims=" %%i in ('"%GIT_EXE%" subtree split --prefix frontend main') do set "FRONTEND_COMMIT=%%i"
+    if defined FRONTEND_COMMIT (
+        "%GIT_EXE%" push origin %FRONTEND_COMMIT%:refs/heads/gh-pages --force
+    )
+    echo.
     echo =====================================================================
     echo   [XONG!] TOÀN BỘ PHẦN MỀM ĐÃ ĐƯỢC LƯU LÊN GITHUB THÀNH CÔNG!
     echo   Link kho: https://github.com/nhung15203-coder/chinese-voca-
+    echo   Link hoc sinh: https://nhung15203-coder.github.io/chinese-voca-/
     echo =====================================================================
 ) else (
     echo.
