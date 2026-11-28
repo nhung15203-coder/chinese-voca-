@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chinese Vocabulary Master - Học & Kiểm Tra Từ Vựng Tiếng Trung</title>
+
+  <!-- Tailwind CSS CDN (với fallback CSS offline trong style.css) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              300: '#a5b4fc',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/login-3d.css">
+</head>
+
+<body class="bg-stone-50 text-slate-800 antialiased min-h-screen">
+
+  <!-- Màn hình Đăng nhập Thống nhất (hiện toàn màn hình khi chưa đăng nhập) -->
+  <div id="mountRoleView"></div>
+
+  <!-- KHUNG LÀM VIỆC CHÍNH (APP SHELL: SIDEBAR + FLUID WORKSPACE) -->
+  <div id="appShell" class="min-h-screen w-full flex">
+
+    <div id="mountSidebar"></div>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Banner thông báo khi Giáo viên đang ở chế độ xem thử giao diện Học sinh -->
+      <div id="teacherPreviewBanner"
+        class="hidden bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-white text-xs py-2 px-4 shadow-sm border-b border-amber-600">
+        <div class="w-full flex flex-col sm:flex-row items-center justify-between gap-2">
+          <span class="flex items-center gap-2 font-bold tracking-wide">
+            <i data-lucide="eye" class="w-4 h-4"></i>
+            <span>CHẾ ĐỘ XEM THỬ: Thầy/Cô đang trải nghiệm phần mềm với tư cách Học sinh.</span>
+          </span>
+          <button onclick="App.exitTeacherPreview()"
+            class="px-3 py-1 bg-white hover:bg-amber-50 text-orange-700 font-extrabold text-xs rounded-lg shadow-sm transition flex items-center gap-1.5 whitespace-nowrap">
+            <i data-lucide="arrow-left-circle" class="w-3.5 h-3.5"></i>
+            <span>Quay lại Quản trị ➜</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- TOP BAR TỐI GIẢN -->
+      <header id="appTopbar"
+        class="hidden bg-white/90 backdrop-blur border-b border-slate-200 sticky top-0 z-30 h-14 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button onclick="App.toggleMobileSidebar()"
+            class="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100 transition" title="Mở menu">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <h2 id="topbarViewTitle" class="font-extrabold text-sm sm:text-base text-slate-900 truncate">Tổng quan học tập
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <span id="serverStatusDot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block shadow-xs"
+            title="Trạng thái kết nối máy chủ"></span>
+          <span id="studentCurrentName" class="hidden"></span>
+        </div>
+      </header>
+
+      <!-- ==================== NỘI DUNG CHÍNH (FLUID WORKSPACE) ==================== -->
+      <main id="appMainContainer" class="flex-1 w-full px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- 1. VIEW: DASHBOARD HỌC SINH -->
+        <div id="viewDashboard" class="space-y-6">
+
+          <!-- Banner chào đón & Chọn bộ từ vựng -->
+          <div
+            class="bg-gradient-to-r from-rose-800 via-red-700 to-amber-700 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+            <div
+              class="absolute -right-6 -bottom-10 opacity-10 text-[200px] font-extrabold select-none chinese-text pointer-events-none">
+              学
+            </div>
+            <div class="relative z-10 w-full space-y-5">
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="space-y-2 max-w-2xl">
+                  <div
+                    class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md px-3 py-1 rounded-full text-xs font-semibold text-amber-100 border border-white/20">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Hệ thống ôn tập thông minh Spaced Repetition
+                  </div>
+                  <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                    Chào mừng <span id="dashStudentName">Học sinh</span>!
+                  </h2>
+                  <p class="text-rose-100 text-sm sm:text-base leading-relaxed">
+                    Ghi nhớ từ vựng tiếng Trung qua 5 chế độ tương tác. Trọng tâm cốt lõi: <strong>tự tay gõ đúng chuẩn
+                      Pinyin có dấu thanh điệu!</strong>
+                  </p>
+                </div>
+
+                <!-- Thống kê nhanh bộ từ (không bị bóp hẹp) -->
+                <div
+                  class="grid grid-cols-3 gap-4 sm:gap-6 bg-white/10 backdrop-blur-md rounded-2xl px-5 py-4 border border-white/20 shrink-0">
+                  <div class="text-center sm:text-left">
+                    <div class="text-xs text-rose-100 whitespace-nowrap">Tổng số từ</div>
+                    <div id="statTotalWords" class="text-xl font-extrabold text-white whitespace-nowrap">36 từ</div>
+                  </div>
+                  <div class="text-center sm:text-left">
+                    <div class="text-xs text-rose-100 whitespace-nowrap">Đã thành thạo</div>
+                    <div id="statMasteredWords" class="text-xl font-extrabold text-emerald-300 whitespace-nowrap">0%
+                    </div>
+                  </div>
+                  <div class="text-center sm:text-left">
+                    <div class="text-xs text-rose-100 whitespace-nowrap">Cần ôn tập</div>
+                    <div id="statReviewWords" class="text-xl font-extrabold text-amber-300 whitespace-nowrap">0 từ</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bộ từ vựng đang chọn -->
+              <div
+                class="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0 flex-1">
+                  <div
+                    class="w-10 h-10 rounded-xl bg-white text-rose-700 flex items-center justify-center font-bold text-lg shadow-sm shrink-0">
+                    <i data-lucide="book-open" class="w-5 h-5"></i>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <p class="text-[11px] text-rose-100 uppercase font-semibold tracking-wider mb-1">Bộ từ vựng đang
+                      chọn</p>
+                    <select id="activeVocabSetSelect" onchange="App.handleSelectVocabSet(this.value)"
+                      class="w-full sm:w-auto max-w-full bg-white text-slate-800 font-bold text-sm rounded-xl px-3.5 py-2 border-0 focus:ring-2 focus:ring-amber-300">
+                      <!-- Options render từ JS -->
+                    </select>
+                  </div>
+                </div>
+
+                <button onclick="App.showShareCurrentSetModal()"
+                  class="px-4 py-2.5 bg-white/20 hover:bg-white/30 text-white font-bold text-xs rounded-xl transition flex items-center justify-center gap-1.5 border border-white/30 whitespace-nowrap shrink-0"
+                  title="Chia sẻ bài học này cho học sinh qua Link hoặc QR Code">
+                  <i data-lucide="share-2" class="w-4 h-4"></i>
+                  <span>Chia sẻ bài học</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Nút hành động nhanh: Luyện tập từ cần ôn -->
+          <div id="quickReviewAlert"
+            class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold">
+                <i data-lucide="alert-circle" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-amber-900 text-sm">Bạn có từ vựng cần ôn tập lại!</h4>
+                <p class="text-xs text-amber-700">Các từ từng trả lời chưa chính xác cần được củng cố ngay để không bị
+                  quên.</p>
+              </div>
+            </div>
+            <button onclick="App.startQuiz('pinyin', true)"
+              class="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs rounded-xl shadow-sm transition flex items-center gap-1.5 whitespace-nowrap">
+              <i data-lucide="play" class="w-4 h-4"></i>
+              Ôn tập ngay từ khó
+            </button>
+          </div>
+
+          <!-- 5 CHẾ ĐỘ HỌC & KIỂM TRA -->
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-lg font-extrabold text-slate-800 tracking-tight flex items-center gap-2">
+                <i data-lucide="layout-grid" class="w-5 h-5 text-indigo-600"></i>
+                Chọn chế độ học & kiểm tra
+              </h3>
+              <span class="text-xs text-slate-500 font-medium">5 chế độ rèn luyện kỹ năng toàn diện</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+
+              <!-- Chế độ 1: Flashcard -->
+              <div onclick="App.startFlashcard()"
+                class="bg-white rounded-2xl p-5 border-2 border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-indigo-400 transition-all duration-200 flex flex-col justify-between group cursor-pointer">
+                <div>
+                  <div
+                    class="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-3 group-hover:scale-110 transition">
+                    <i data-lucide="copy" class="w-5 h-5"></i>
+                  </div>
+                  <span class="text-[11px] font-bold text-indigo-600 tracking-wider uppercase">Chế độ 1</span>
+                  <h4
+                    class="text-base font-extrabold text-slate-900 mt-1 mb-1.5 group-hover:text-indigo-700 transition">
+                    Học Flashcard</h4>
+                  <p class="text-xs text-slate-500 leading-relaxed">
+                    Lật thẻ 3D xem chữ Hán, nghe phát âm chuẩn, ôn Pinyin và nghĩa tiếng Việt.
+                  </p>
+                </div>
+                <div
+                  class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-indigo-600">
+                  <span>Vào học ngay</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                </div>
+              </div>
+
+              <!-- Chế độ 2: Kiểm tra Pinyin (Trọng tâm) -->
+              <div onclick="App.startQuiz('pinyin')"
+                class="bg-gradient-to-br from-indigo-50/70 to-white rounded-2xl p-5 border-2 border-indigo-400 shadow-md hover:shadow-xl hover:-translate-y-1 hover:border-indigo-600 transition-all duration-200 flex flex-col justify-between relative overflow-hidden group cursor-pointer">
+                <div
+                  class="absolute top-3 right-3 bg-indigo-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow-sm">
+                  Trọng tâm ⭐
+                </div>
+                <div>
+                  <div
+                    class="w-11 h-11 rounded-2xl bg-indigo-600 text-white flex items-center justify-center mb-3 group-hover:scale-110 transition shadow-md shadow-indigo-200">
+                    <i data-lucide="keyboard" class="w-5 h-5"></i>
+                  </div>
+                  <span class="text-[11px] font-bold text-indigo-600 tracking-wider uppercase">Chế độ 2</span>
+                  <h4
+                    class="text-base font-extrabold text-slate-900 mt-1 mb-1.5 group-hover:text-indigo-700 transition">
+                    Kiểm tra Pinyin</h4>
+                  <p class="text-xs text-slate-600 leading-relaxed">
+                    Nhìn nghĩa và <strong>tự gõ Pinyin</strong> (có dấu hoặc số thanh 1–4) chuẩn xác.
+                  </p>
+                </div>
+                <div
+                  class="mt-4 pt-3 border-t border-indigo-100 flex items-center justify-between text-xs font-bold text-indigo-700">
+                  <span>Kiểm tra ngay</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                </div>
+              </div>
+
+              <!-- Chế độ 3: Kiểm tra Chữ Hán -->
+              <div onclick="App.startQuiz('hanzi')"
+                class="bg-white rounded-2xl p-5 border-2 border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-emerald-400 transition-all duration-200 flex flex-col justify-between group cursor-pointer">
+                <div>
+                  <div
+                    class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3 group-hover:scale-110 transition">
+                    <i data-lucide="type" class="w-5 h-5"></i>
+                  </div>
+                  <span class="text-[11px] font-bold text-emerald-600 tracking-wider uppercase">Chế độ 3</span>
+                  <h4
+                    class="text-base font-extrabold text-slate-900 mt-1 mb-1.5 group-hover:text-emerald-700 transition">
+                    Kiểm tra Chữ Hán</h4>
+                  <p class="text-xs text-slate-500 leading-relaxed">
+                    Nhìn nghĩa và gõ chữ Hán (汉字) để luyện phản xạ nhận diện mặt chữ.
+                  </p>
+                </div>
+                <div
+                  class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-emerald-600">
+                  <span>Kiểm tra ngay</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                </div>
+              </div>
+
+              <!-- Chế độ 4: Kiểm tra Tổng hợp -->
+              <div onclick="App.startQuiz('mixed')"
+                class="bg-white rounded-2xl p-5 border-2 border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-purple-400 transition-all duration-200 flex flex-col justify-between group cursor-pointer">
+                <div>
+                  <div
+                    class="w-11 h-11 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center mb-3 group-hover:scale-110 transition">
+                    <i data-lucide="shuffle" class="w-5 h-5"></i>
+                  </div>
+                  <span class="text-[11px] font-bold text-purple-600 tracking-wider uppercase">Chế độ 4</span>
+                  <h4
+                    class="text-base font-extrabold text-slate-900 mt-1 mb-1.5 group-hover:text-purple-700 transition">
+                    Kiểm tra Tổng hợp</h4>
+                  <p class="text-xs text-slate-500 leading-relaxed">
+                    Đan xen 4 dạng bài tập Hán tự, Pinyin và Nghĩa giúp nhớ toàn diện.
+                  </p>
+                </div>
+                <div
+                  class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-purple-600">
+                  <span>Làm bài tổng hợp</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                </div>
+              </div>
+
+              <!-- Chế độ 5: Nghe Chép & Luyện Nói -->
+              <div onclick="App.navigateTo('dictation')"
+                class="bg-gradient-to-br from-amber-50/80 to-white rounded-2xl p-5 border-2 border-amber-300 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-amber-500 transition-all duration-200 flex flex-col justify-between relative overflow-hidden group cursor-pointer">
+                <div
+                  class="absolute top-3 right-3 bg-amber-500 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow-sm flex items-center gap-1">
+                  <i data-lucide="sparkles" class="w-3 h-3"></i> Mới
+                </div>
+                <div>
+                  <div
+                    class="w-11 h-11 rounded-2xl bg-amber-500 text-white flex items-center justify-center mb-3 group-hover:scale-110 transition shadow-md shadow-amber-200">
+                    <i data-lucide="headphones" class="w-5 h-5"></i>
+                  </div>
+                  <span class="text-[11px] font-bold text-amber-700 tracking-wider uppercase">Chế độ 5</span>
+                  <h4 class="text-base font-extrabold text-slate-900 mt-1 mb-1.5 group-hover:text-amber-700 transition">
+                    Nghe Chép & Nói</h4>
+                  <p class="text-xs text-slate-600 leading-relaxed">
+                    Nghe 0.5x–1.25x, chép lại câu hoặc <strong>thu âm nói lại</strong> chấm phát âm.
+                  </p>
+                </div>
+                <div
+                  class="mt-4 pt-3 border-t border-amber-100 flex items-center justify-between text-xs font-bold text-amber-700">
+                  <span>Luyện tập ngay</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Lịch sử làm bài gần đây -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-bold text-slate-800 text-base flex items-center gap-2">
+                <i data-lucide="history" class="w-4 h-4 text-slate-500"></i>
+                Lịch sử học tập gần đây của bạn
+              </h3>
+              <div class="flex items-center gap-3">
+                <span id="historyCountBadge" class="text-xs text-slate-400">0 bài đã hoàn thành</span>
+                <button onclick="App.navigateTo('learned-content')"
+                  class="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs rounded-xl transition flex items-center gap-1 cursor-pointer">
+                  <span>Kho nội dung đã học</span>
+                  <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+            <div id="studentHistoryList" class="divide-y divide-slate-100">
+              <p class="text-xs text-slate-400 py-4 text-center">Chưa có lượt kiểm tra nào. Hãy chọn một chế độ để bắt
+                đầu nhé!</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 2. VIEW: CHẾ ĐỘ 1 - HỌC FLASHCARD -->
+        <div id="viewFlashcard" class="hidden max-w-4xl mx-auto space-y-5">
+
+          <!-- Thanh điều hướng trên cùng -->
+          <div class="flex items-center justify-between">
+            <button onclick="App.navigateTo('dashboard')"
+              class="px-4 py-2 bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-200 hover:border-rose-300 font-bold text-xs rounded-xl shadow-xs transition flex items-center gap-2 cursor-pointer">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              Quay lại trang chủ
+            </button>
+
+            <div class="flex items-center gap-3">
+              <button onclick="App.saveFlashcardProgress(true)"
+                class="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-bold text-xs rounded-xl transition flex items-center gap-1.5 cursor-pointer"
+                title="Lưu lại các thẻ đã học và vị trí hiện tại">
+                <i data-lucide="save" class="w-3.5 h-3.5"></i>
+                <span>Lưu & Thoát</span>
+              </button>
+              <span id="fcProgressText" class="text-xs font-bold text-slate-700">Thẻ 1 / 36</span>
+              <div class="w-24 bg-slate-200 h-2 rounded-full overflow-hidden">
+                <div id="fcProgressBar" class="bg-indigo-600 h-full w-0 transition-all duration-300"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Thẻ Flashcard 3D lớn -->
+          <div class="flashcard-container w-full h-[330px] sm:h-[360px]">
+            <div id="flashcardInner" class="flashcard-inner">
+
+              <!-- MẶT TRƯỚC: Chữ Hán to rõ -->
+              <div
+                class="flashcard-front bg-white border-2 border-indigo-100 p-8 text-center flex flex-col justify-between">
+                <div class="flex items-center justify-between text-xs text-slate-400">
+                  <span class="font-semibold uppercase tracking-wider">Mặt trước</span>
+                  <span id="fcStatusBadge"
+                    class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">Chưa
+                    học</span>
+                </div>
+
+                <!-- Chữ Hán to ở giữa màn hình -->
+                <div class="my-auto">
+                  <div id="fcFrontHanzi"
+                    class="text-6xl sm:text-7xl font-extrabold text-slate-900 chinese-text mb-4 tracking-wider">
+                    学习
+                  </div>
+                  <div class="flex items-center justify-center gap-3">
+                    <button onclick="App.speakCurrentFlashcard()"
+                      class="p-3 bg-indigo-50 hover:bg-indigo-100 text-indigo-600 rounded-full transition shadow-sm"
+                      title="Nghe phát âm chuẩn">
+                      <i data-lucide="volume-2" class="w-6 h-6"></i>
+                    </button>
+                    <button onclick="App.speakCurrentFlashcard(0.75)"
+                      class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-lg text-xs font-semibold transition"
+                      title="Nghe phát âm chậm">
+                      0.75x
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Nút gợi ý & lật thẻ -->
+                <div>
+                  <p class="text-xs text-slate-400 mb-3">Suy nghĩ và nhớ lại Pinyin, sau đó bấm lật thẻ để kiểm tra</p>
+                  <button onclick="App.flipFlashcard()"
+                    class="w-full py-2.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs rounded-xl transition flex items-center justify-center gap-2">
+                    <i data-lucide="rotate-cw" class="w-4 h-4"></i>
+                    Lật thẻ xem Pinyin & Nghĩa
+                  </button>
+                </div>
+              </div>
+
+              <!-- MẶT SAU: Pinyin & Nghĩa & Ví dụ -->
+              <div
+                class="flashcard-back bg-gradient-to-b from-indigo-50/50 to-white border-2 border-indigo-200 p-8 text-center flex flex-col justify-between">
+                <div class="flex items-center justify-between text-xs text-slate-400">
+                  <span class="font-semibold uppercase tracking-wider text-indigo-600">Mặt sau - Đáp án</span>
+                  <button onclick="App.flipFlashcard()"
+                    class="text-indigo-600 font-semibold hover:underline flex items-center gap-1">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                    Lật lại
+                  </button>
+                </div>
+
+                <div class="my-auto space-y-4">
+                  <!-- Chữ Hán nhỏ hơn một chút -->
+                  <div id="fcBackHanzi" class="text-4xl font-extrabold text-slate-800 chinese-text">
+                    学习
+                  </div>
+
+                  <!-- Pinyin có dấu thanh chuẩn to rõ -->
+                  <div class="inline-flex items-center gap-2 bg-indigo-100/70 px-4 py-1.5 rounded-2xl">
+                    <span id="fcBackPinyin" class="text-2xl font-black text-indigo-700 tracking-wide">
+                      xuéxí
+                    </span>
+                    <button onclick="App.speakCurrentFlashcard()" class="text-indigo-600 hover:text-indigo-800">
+                      <i data-lucide="volume-2" class="w-5 h-5"></i>
+                    </button>
+                  </div>
+
+                  <!-- Nghĩa tiếng Việt -->
+                  <div id="fcBackMeaning" class="text-xl font-bold text-slate-900">
+                    Học tập
+                  </div>
+
+                  <!-- Ví dụ minh họa -->
+                  <div id="fcBackExampleBox"
+                    class="bg-white rounded-xl p-3 border border-indigo-100 text-xs text-slate-600 max-w-md mx-auto">
+                    <p id="fcBackExample" class="italic">我喜欢学习汉语。(Tôi thích học tiếng Trung.)</p>
+                  </div>
+                </div>
+
+                <!-- Các nút điều khiển nhanh -->
+                <div class="flex items-center justify-center gap-3">
+                  <button onclick="App.toggleFlashcardPinyin()"
+                    class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold">
+                    Hiện/Ẩn Pinyin
+                  </button>
+                  <button onclick="App.toggleFlashcardMeaning()"
+                    class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold">
+                    Hiện/Ẩn Nghĩa
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Nút đánh giá: Đã nhớ / Chưa nhớ -->
+          <div class="grid grid-cols-2 gap-4">
+            <button onclick="App.handleFlashcardAnswer(false)"
+              class="py-3 px-4 bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 font-bold text-sm rounded-2xl shadow-sm transition flex items-center justify-center gap-2">
+              <i data-lucide="x-circle" class="w-5 h-5 text-amber-600"></i>
+              <span>Chưa nhớ (Cần ôn)</span>
+            </button>
+
+            <button onclick="App.handleFlashcardAnswer(true)"
+              class="py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-2xl shadow-md shadow-emerald-200 transition flex items-center justify-center gap-2">
+              <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+              <span>Đã nhớ rất rõ</span>
+            </button>
+          </div>
+
+          <!-- Điều hướng trước / sau nổi bật -->
+          <div class="flex items-center justify-between gap-4 pt-1">
+            <button onclick="App.prevFlashcard()"
+              class="px-5 py-2.5 bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-200 hover:border-rose-300 font-bold text-sm rounded-xl shadow-xs transition flex items-center gap-2 cursor-pointer">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i> Thẻ trước
+            </button>
+            <span class="hidden sm:inline text-xs text-slate-400">Phím tắt: [Space] Lật thẻ • [←] Trước • [→] Sau</span>
+            <button onclick="App.nextFlashcard()"
+              class="px-5 py-2.5 bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-200 hover:border-rose-300 font-bold text-sm rounded-xl shadow-xs transition flex items-center gap-2 cursor-pointer">
+              Thẻ sau <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+        </div>
+
+        <!-- 3. VIEW: CHẾ ĐỘ KIỂM TRA (PINYIN / CHỮ HÁN / TỔNG HỢP) -->
+        <div id="viewQuiz" class="hidden max-w-4xl mx-auto space-y-5">
+
+          <!-- Header bài kiểm tra -->
+          <div class="flex items-center justify-between">
+            <button onclick="App.confirmExitQuiz()"
+              class="px-4 py-2 bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-200 hover:border-rose-300 font-bold text-xs rounded-xl shadow-xs transition flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="x" class="w-4 h-4"></i>
+              Thoát bài kiểm tra
+            </button>
+
+            <div class="flex items-center gap-4 text-xs font-semibold">
+              <span id="quizModeBadge" class="bg-indigo-100 text-indigo-700 px-2.5 py-1 rounded-full">
+                Kiểm tra Pinyin
+              </span>
+              <span class="text-slate-500">
+                Câu <span id="quizCurrentNum" class="text-slate-800 font-bold">1</span>/<span
+                  id="quizTotalNum">10</span>
+              </span>
+              <div id="quizTimerBox" class="hidden text-amber-600 font-mono font-bold flex items-center gap-1">
+                <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                <span id="quizTimeRemaining">30s</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Thanh tiến trình -->
+          <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+            <div id="quizProgressBar" class="bg-indigo-600 h-full w-0 transition-all duration-300"></div>
+          </div>
+
+          <!-- Thẻ câu hỏi trung tâm -->
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-xl p-6 sm:p-8 space-y-6">
+
+            <!-- Câu hỏi -->
+            <div class="text-center space-y-2">
+              <div id="quizQuestionTypeHint" class="text-xs font-bold uppercase tracking-wider text-indigo-600">
+                <span class="bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
+                  Nhìn nghĩa tiếng Việt → Nhập Pinyin chuẩn
+                </span>
+              </div>
+
+              <!-- Nội dung câu hỏi lớn ở giữa -->
+              <div id="quizQuestionMain" class="text-3xl sm:text-4xl font-extrabold text-slate-900 py-3">
+                Giáo viên
+              </div>
+
+              <!-- Câu ví dụ minh họa (gợi ý ngữ cảnh) -->
+              <div id="quizQuestionContext" class="text-xs text-slate-400 italic">
+                Ví dụ: 李...很热心。(Thầy Lý rất nhiệt tình.)
+              </div>
+            </div>
+
+            <!-- Ô NHẬP CÂU TRẢ LỜI CỐT LÕI -->
+            <div class="space-y-3">
+              <label id="quizInputLabel" for="quizAnswerInput" class="block text-xs font-bold text-slate-700">
+                Câu trả lời của bạn:
+              </label>
+              <div class="relative">
+                <input type="text" id="quizAnswerInput" autocomplete="off" autocorrect="off" autocapitalize="off"
+                  spellcheck="false" placeholder="Nhập Pinyin (ví dụ: lǎoshī hoặc gõ số lao3shi1)..."
+                  class="quiz-input w-full px-5 py-4 text-lg font-bold text-slate-800 bg-slate-50 border-2 border-slate-200 rounded-2xl transition placeholder:text-slate-400 placeholder:font-normal">
+                <button id="quizCheckBtn" onclick="App.checkCurrentAnswer()"
+                  class="absolute right-2 top-2 bottom-2 px-5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl shadow-md shadow-indigo-200 transition flex items-center gap-1.5">
+                  <span>Kiểm tra</span>
+                  <i data-lucide="corner-down-left" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-slate-400">
+                <span>Mẹo: Bạn có thể gõ số thanh như <code
+                    class="bg-slate-100 text-slate-700 px-1 py-0.5 rounded">lao3shi1</code> hệ thống sẽ tự nhận
+                  diện!</span>
+                <span id="toneStrictIndicator" class="text-indigo-600 font-semibold">Chấm nghiêm ngặt dấu thanh</span>
+              </div>
+            </div>
+
+            <!-- BÀN PHÍM ẢO PINYIN NHANH CHO HỌC SINH -->
+            <div id="virtualPinyinKeyboard" class="bg-slate-50 rounded-2xl p-3 border border-slate-200 space-y-2">
+              <div class="flex items-center justify-between text-[11px] text-slate-500 font-semibold">
+                <span class="flex items-center gap-1">
+                  <i data-lucide="keyboard" class="w-3.5 h-3.5"></i> Bàn phím ký tự Pinyin có dấu (nhấp để chèn):
+                </span>
+                <button onclick="App.toggleVirtualKeyboard()" id="toggleVkBtn"
+                  class="text-indigo-600 hover:underline">Ẩn bớt</button>
+              </div>
+              <div id="virtualKeysContainer" class="flex flex-wrap gap-1.5">
+                <!-- Render danh sách phím Pinyin -->
+              </div>
+            </div>
+
+            <!-- KHUNG PHẢN HỒI KẾT QUẢ TỨC THÌ (KHI BẤM KIỂM TRA) -->
+            <div id="quizFeedbackBox" class="hidden rounded-2xl p-5 border space-y-3 transition-all">
+              <div class="flex items-start justify-between">
+                <div class="flex items-center gap-3">
+                  <div id="feedbackIconBox"
+                    class="w-10 h-10 rounded-xl flex items-center justify-center font-bold text-white">
+                    <i id="feedbackIcon" data-lucide="check" class="w-6 h-6"></i>
+                  </div>
+                  <div>
+                    <h4 id="feedbackTitle" class="text-base font-extrabold text-slate-900">Chính xác! Rất tốt! 🎉</h4>
+                    <p id="feedbackMessage" class="text-xs text-slate-600">Bạn đã nhớ rất chuẩn xác.</p>
+                  </div>
+                </div>
+                <!-- Nút phát âm đáp án -->
+                <button id="feedbackAudioBtn" onclick="App.speakQuizTargetWord()"
+                  class="p-2 bg-white hover:bg-slate-100 text-indigo-600 rounded-xl border border-slate-200 shadow-sm transition"
+                  title="Nghe phát âm chuẩn">
+                  <i data-lucide="volume-2" class="w-5 h-5"></i>
+                </button>
+              </div>
+
+              <!-- Chi tiết đáp án chuẩn -->
+              <div
+                class="bg-white/80 rounded-xl p-3.5 border border-slate-200/60 flex flex-wrap items-center justify-between gap-3 text-sm">
+                <div>
+                  <span class="text-xs text-slate-400 block font-semibold">Chữ Hán chuẩn:</span>
+                  <span id="feedbackHanzi" class="text-2xl font-black text-slate-900 chinese-text">老师</span>
+                </div>
+                <div>
+                  <span class="text-xs text-slate-400 block font-semibold">Pinyin chuẩn:</span>
+                  <span id="feedbackPinyin" class="text-xl font-black text-indigo-600">lǎoshī</span>
+                </div>
+                <div>
+                  <span class="text-xs text-slate-400 block font-semibold">Nghĩa tiếng Việt:</span>
+                  <span id="feedbackMeaning" class="font-bold text-slate-800">Giáo viên</span>
+                </div>
+              </div>
+
+              <!-- Nút hành động tiếp tục hoặc thử lại -->
+              <div class="flex items-center justify-end gap-3 pt-1">
+                <button id="quizRetryBtn" onclick="App.retryCurrentQuestion()"
+                  class="hidden px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs rounded-xl transition flex items-center gap-1.5">
+                  <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                  Thử gõ lại lần nữa
+                </button>
+                <button id="quizNextBtn" onclick="App.goToNextQuestion()"
+                  class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-md shadow-indigo-200 transition flex items-center gap-1.5">
+                  <span>Câu tiếp theo</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div id="mountDictationView"></div>
+        <!-- 4. VIEW: MÀN HÌNH TỔNG KẾT KẾT QUẢ BÀI THI -->
+        <div id="viewResult" class="hidden max-w-3xl mx-auto space-y-6">
+
+          <!-- Card Vinh Danh Thành Tích -->
+          <div
+            class="bg-gradient-to-br from-indigo-700 to-indigo-900 rounded-3xl p-6 sm:p-8 text-white text-center shadow-xl relative overflow-hidden">
+            <div
+              class="w-16 h-16 rounded-3xl bg-white/10 backdrop-blur-md text-amber-300 mx-auto flex items-center justify-center mb-4 border border-white/20 shadow-inner">
+              <i data-lucide="award" class="w-9 h-9"></i>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-1">
+              Hoàn thành bài kiểm tra!
+            </h2>
+            <p id="resultEncouragement" class="text-indigo-200 text-sm max-w-md mx-auto mb-6">
+              Rất xuất sắc! Bạn đang tiến bộ từng ngày trong việc nhớ từ vựng và Pinyin.
+            </p>
+
+            <!-- 4 Chỉ Số Kết Quả -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-xl mx-auto">
+              <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3 border border-white/15">
+                <span class="text-[11px] text-indigo-200 uppercase font-semibold block">Độ chính xác</span>
+                <span id="resAccuracyPercent" class="text-2xl font-extrabold text-white">90%</span>
+              </div>
+              <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3 border border-white/15">
+                <span class="text-[11px] text-indigo-200 uppercase font-semibold block">Số câu đúng</span>
+                <span id="resCorrectCount" class="text-2xl font-extrabold text-emerald-300">9/10</span>
+              </div>
+              <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3 border border-white/15">
+                <span class="text-[11px] text-indigo-200 uppercase font-semibold block">Số câu sai</span>
+                <span id="resWrongCount" class="text-2xl font-extrabold text-rose-300">1</span>
+              </div>
+              <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3 border border-white/15">
+                <span class="text-[11px] text-indigo-200 uppercase font-semibold block">Thời gian</span>
+                <span id="resDuration" class="text-2xl font-extrabold text-amber-300">1m 24s</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Nút hành động chính sau khi thi -->
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button onclick="App.shareQuizResultToTeacher()"
+              class="px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-md shadow-emerald-200 transition flex items-center gap-2">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              Gửi kết quả cho Thầy/Cô (Zalo)
+            </button>
+            <button id="resPracticeWeakBtn" onclick="App.practiceWeakWordsFromQuiz()"
+              class="px-5 py-3 bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs rounded-xl shadow-md transition flex items-center gap-2">
+              <i data-lucide="repeat" class="w-4 h-4"></i>
+              Luyện tập lại các câu sai ngay
+            </button>
+            <button onclick="App.restartQuiz()"
+              class="px-5 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-md shadow-indigo-200 transition flex items-center gap-2">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              Làm lại bài kiểm tra này
+            </button>
+            <button onclick="App.navigateTo('dashboard')"
+              class="px-5 py-3 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs rounded-xl border border-slate-200 shadow-sm transition flex items-center gap-2">
+              <i data-lucide="home" class="w-4 h-4"></i>
+              Về trang chủ
+            </button>
+          </div>
+
+          <!-- Danh sách từ đã nhớ & Từ chưa nhớ -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+            <!-- Cột: Từ đã nhớ chính xác -->
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h4 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                  Từ đã nhớ tốt (<span id="resCountMastered">0</span>)
+                </h4>
+                <span class="text-[11px] text-emerald-600 font-semibold bg-emerald-50 px-2 py-0.5 rounded-full">Chính
+                  xác</span>
+              </div>
+              <div id="resListCorrect" class="space-y-2 max-h-72 overflow-y-auto">
+                <!-- Render danh sách từ đúng -->
+              </div>
+            </div>
+
+            <!-- Cột: Từ chưa nhớ (cần ôn tập) -->
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h4 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                  Từ cần ôn tập lại (<span id="resCountWrong">0</span>)
+                </h4>
+                <span class="text-[11px] text-rose-600 font-semibold bg-rose-50 px-2 py-0.5 rounded-full">Xem lại</span>
+              </div>
+              <div id="resListWrong" class="space-y-2 max-h-72 overflow-y-auto">
+                <!-- Render danh sách từ sai -->
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- 5. VIEW: SỔ TAY TỪ CẦN ÔN TẬP (SPACED REPETITION NOTEBOOK) -->
+        <div id="viewReviewNotebook" class="hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
+                <i data-lucide="bookmark" class="w-6 h-6 text-amber-600"></i>
+                Sổ tay từ vựng cần ôn tập
+              </h2>
+              <p class="text-xs text-slate-500 mt-1">Danh sách các từ học sinh thường làm sai hoặc chưa ghi nhớ vững
+                vàng.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="App.startQuiz('pinyin', true)"
+                class="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs rounded-xl shadow-sm transition flex items-center gap-1.5">
+                <i data-lucide="play" class="w-4 h-4"></i>
+                Luyện tập ngay danh sách này
+              </button>
+            </div>
+          </div>
+
+          <!-- Bảng thống kê từ khó -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto overflow-y-auto max-h-[calc(100vh-250px)]">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead class="sticky top-0 z-10 bg-slate-50 shadow-[0_1px_0_0_#e2e8f0]">
+                  <tr class="text-slate-500 font-bold uppercase tracking-wider text-[11px]">
+                    <th class="p-3.5">Chữ Hán</th>
+                    <th class="p-3.5">Pinyin chuẩn</th>
+                    <th class="p-3.5">Nghĩa tiếng Việt</th>
+                    <th class="p-3.5 text-center">Trạng thái ghi nhớ</th>
+                    <th class="p-3.5 text-center">Số lần sai</th>
+                    <th class="p-3.5 text-right">Hành động</th>
+                  </tr>
+                </thead>
+                <tbody id="weakWordsTableBody" class="divide-y divide-slate-100 text-slate-700">
+                  <!-- Render danh sách từ yếu -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. VIEW: KHO NỘI DUNG ĐÃ HỌC CỦA HỌC SINH -->
+        <div id="viewLearnedContent" class="hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
+                <i data-lucide="folder-check" class="w-6 h-6 text-indigo-600"></i>
+                Kho nội dung đã học của học sinh
+              </h2>
+              <p class="text-xs text-slate-500 mt-1">Lưu trữ toàn bộ từ vựng đã học (HSK 1 - HSK 4) và nhật ký từng buổi luyện tập.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="App.exportLearnedContentCSV()"
+                class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span>Xuất file đã học (CSV)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Thống kê tổng quan nội dung đã học -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-2xs">
+              <span class="text-[11px] font-semibold text-slate-400 uppercase block">Từ đã chạm tới</span>
+              <span id="learnedTotalWordsCount" class="text-2xl font-black text-indigo-700">0 từ</span>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-emerald-200 bg-emerald-50/40 shadow-2xs">
+              <span class="text-[11px] font-semibold text-emerald-700 uppercase block">Từ đã thuộc vững</span>
+              <span id="learnedMasteredCount" class="text-2xl font-black text-emerald-700">0 từ</span>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-2xs">
+              <span class="text-[11px] font-semibold text-slate-400 uppercase block">Buổi học đã lưu</span>
+              <span id="learnedSessionsCount" class="text-2xl font-black text-slate-800">0 buổi</span>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-amber-200 bg-amber-50/40 shadow-2xs">
+              <span class="text-[11px] font-semibold text-amber-700 uppercase block">Độ chính xác TB</span>
+              <span id="learnedAvgAccuracy" class="text-2xl font-black text-amber-700">0%</span>
+            </div>
+          </div>
+
+          <!-- Thanh chuyển Tab & Bộ lọc -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="inline-flex bg-slate-100 p-1 rounded-2xl border border-slate-200 w-fit">
+              <button id="learnedTabWordsBtn" onclick="App.setLearnedTab('words')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-white text-indigo-700 shadow-xs cursor-pointer">
+                Từ vựng đã học
+              </button>
+              <button id="learnedTabSessionsBtn" onclick="App.setLearnedTab('sessions')" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">
+                Nhật ký buổi học
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="learnedFilterSet" onchange="App.renderLearnedContent()" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700">
+                <option value="all">Tất cả bộ từ (HSK 1 - HSK 4)</option>
+              </select>
+              <select id="learnedFilterStatus" onchange="App.renderLearnedContent()" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700">
+                <option value="all">Tất cả trạng thái</option>
+                <option value="mastered">Đã thuộc vững</option>
+                <option value="learning">Đang học</option>
+                <option value="review">Cần ôn lại</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Tab 1: Bảng từ vựng đã học -->
+          <div id="learnedWordsPane" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto overflow-y-auto max-h-[calc(100vh-340px)]">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead class="sticky top-0 z-10 bg-slate-50 shadow-[0_1px_0_0_#e2e8f0]">
+                  <tr class="text-slate-500 font-bold uppercase tracking-wider text-[11px]">
+                    <th class="p-3.5">Chữ Hán</th>
+                    <th class="p-3.5">Pinyin chuẩn</th>
+                    <th class="p-3.5">Nghĩa tiếng Việt</th>
+                    <th class="p-3.5 text-center">Trạng thái</th>
+                    <th class="p-3.5 text-center">Đúng / Sai</th>
+                    <th class="p-3.5 text-right">Nghe</th>
+                  </tr>
+                </thead>
+                <tbody id="learnedWordsTableBody" class="divide-y divide-slate-100 text-slate-700"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tab 2: Nhật ký chi tiết các buổi học -->
+          <div id="learnedSessionsPane" class="hidden space-y-3">
+            <div id="learnedSessionsList" class="space-y-3"></div>
+          </div>
+        </div>
+
+        <div id="mountTeacherView"></div>
+      </main>
+
+      <!-- ==================== FOOTER ==================== -->
+      <footer class="bg-white border-t border-slate-200 py-3 mt-auto">
+        <div class="w-full px-6 text-center text-xs text-slate-400">
+          Chinese Vocabulary Master (中华词汇通) • Phần mềm giáo dục học và kiểm tra Pinyin tiếng Trung
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div id="mountModals"></div>
+  <!-- ==================== SCRIPTS (MODULAR) ==================== -->
+  <script src="js/vendor/xlsx.full.min.js"></script>
+  <script src="js/vendor/qrcode-helper.js"></script>
+  <script src="js/templates/role-view.js"></script>
+  <script src="js/templates/sidebar.js"></script>
+  <script src="js/templates/dictation-view.js"></script>
+  <script src="js/templates/teacher-view.js"></script>
+  <script src="js/templates/accounts-view.js"></script>
+  <script src="js/templates/modals.js"></script>
+  <script src="js/core/pinyin-utils.js"></script>
+  <script src="js/core/srs-engine.js"></script>
+  <script src="js/core/audio-service.js"></script>
+  <script src="js/core/dictation-engine.js"></script>
+  <script src="js/data/hsk1.js"></script>
+  <script src="js/data/hsk1_extra.js"></script>
+  <script src="js/data/hsk1_v3.js"></script>
+  <script src="js/data/hsk2.js"></script>
+  <script src="js/data/hsk2_extra.js"></script>
+  <script src="js/data/hsk2_v3.js"></script>
+  <script src="js/data/hsk3.js"></script>
+  <script src="js/data/hsk3_extra.js"></script>
+  <script src="js/data/hsk3_v3.js"></script>
+  <script src="js/data/hsk4.js"></script>
+  <script src="js/data/hsk4_part2.js"></script>
+  <script src="js/data/hsk4_v3.js"></script>
+  <script src="js/store/import-export.js"></script>
+  <script src="js/store/auth-store.js"></script>
+  <script src="js/store/data-store.js"></script>
+  <script src="js/ui/ui-helpers.js"></script>
+  <script src="js/ui/login-effects.js"></script>
+  <script src="js/ui/auth-ui.js"></script>
+  <script src="js/features/flashcard.js"></script>
+  <script src="js/features/quiz.js"></script>
+  <script src="js/features/dictation.js"></script>
+  <script src="js/features/learned-history.js"></script>
+  <script src="js/features/teacher-vocab.js"></script>
+  <script src="js/features/teacher-admin.js"></script>
+  <script src="js/features/teacher-accounts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>

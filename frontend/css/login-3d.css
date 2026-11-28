@@ -1,0 +1,39 @@
+/* Fixed-Camera Chinese Pavilion Login + Organic Wind-Swaying Lanterns & Blossoms */
+
+.login-scene-3d {
+  background-color: #160409;
+  transition: opacity 0.4s ease;
+}
+
+.login-scene-3d.login-scene-leaving {
+  opacity: 0;
+}
+
+.login-bg-cinema {
+  transform: none;
+}
+
+.login-card-3d {
+  animation: cardFadeIn 0.55s ease-out both;
+}
+
+@keyframes cardFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wind-pivot-top {
+  transform-origin: top center;
+  will-change: transform;
+}
+
+.wind-pivot-left {
+  transform-origin: top left;
+  will-change: transform;
+}
