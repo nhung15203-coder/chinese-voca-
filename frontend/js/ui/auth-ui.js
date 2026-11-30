@@ -32,7 +32,9 @@
     if (appShell) appShell.classList.add('hidden');
 
     const roleView = document.getElementById('viewRoleSelect');
-    if (roleView) roleView.classList.remove('hidden');
+    if (roleView) {
+      roleView.classList.remove('hidden', 'login-scene-leaving');
+    }
 
     const errBox = document.getElementById('loginErrorBox');
     if (errBox) errBox.classList.add('hidden');
@@ -98,6 +100,10 @@
         applyRoleUI('student');
         navigateTo('dashboard');
       }
+    } catch (err) {
+      console.error('Lỗi đăng nhập:', err);
+      if (errBox) errBox.classList.remove('hidden');
+      if (errText) errText.textContent = 'Không thể kết nối xác thực. Vui lòng thử lại.';
     } finally {
       if (btn) btn.disabled = false;
     }

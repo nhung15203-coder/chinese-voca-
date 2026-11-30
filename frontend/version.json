@@ -1,5 +1,5 @@
 {
-  "version": "4.1.0",
-  "releasedAt": "2026-11-29",
-  "notes": "Cập nhật chuẩn HSK 3.0 (HSK 1-4: 1.141 từ) và Kho nội dung đã học"
+  "version": "4.1.1",
+  "releasedAt": "2026-12-01",
+  "notes": "Sửa lỗi đăng nhập trên GitHub Pages / môi trường tĩnh và cải thiện xử lý lỗi"
 }

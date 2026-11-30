@@ -82,6 +82,23 @@ function run() {
   assert.strictEqual(DataStore.verifyTeacherPin('5678'), true);
   DataStore.resetTeacherPinToDefault();
   assert.strictEqual(DataStore.verifyTeacherPin('1234'), true);
+
+  // Đăng nhập cục bộ & fallback khi static host trả về 405
+  global.window = { location: { protocol: 'https:' } };
+  global.fetch = async () => ({
+    ok: false,
+    status: 405,
+    headers: { get: () => 'text/html' },
+    json: async () => { throw new Error('Not JSON'); }
+  });
+  DataStore.loginWithCredentials('admin', '1234').then(res => {
+    assert.strictEqual(res.ok, true);
+    assert.strictEqual(res.account.role, 'admin');
+  });
+  DataStore.loginWithCredentials('hs01', '123456').then(res => {
+    assert.strictEqual(res.ok, true);
+    assert.strictEqual(res.account.role, 'student');
+  });
 }
 
 module.exports = {
