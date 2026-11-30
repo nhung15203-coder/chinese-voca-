@@ -125,6 +125,43 @@
       saveDatabase();
     }
 
+    function authenticateLocally(uname, pwd) {
+      const state = getState();
+      const lowerUname = uname.toLowerCase();
+
+      if (Array.isArray(state.accounts) && state.accounts.length > 0) {
+        const matched = state.accounts.find(a => (a.username || '').toLowerCase() === lowerUname);
+        if (matched) {
+          if (matched.isActive === false) {
+            return { ok: false, error: 'Tài khoản đã bị khóa. Vui lòng liên hệ Giáo viên.' };
+          }
+          const isPinAdminMatch = matched.role === 'admin' && verifyTeacherPin(pwd);
+          if (matched.password === pwd || isPinAdminMatch) {
+            const safeAcc = { ...matched };
+            delete safeAcc.password;
+            return { ok: true, account: safeAcc };
+          }
+          return { ok: false, error: 'Tên đăng nhập hoặc mật khẩu không chính xác.' };
+        }
+      }
+
+      if (lowerUname === 'admin' && verifyTeacherPin(pwd)) {
+        return {
+          ok: true,
+          account: { id: 'acc_admin_01', username: 'admin', role: 'admin', displayName: 'Quản trị viên', studentId: null, isActive: true }
+        };
+      }
+
+      const stu = (state.students || []).find(s => (s.code || '').toLowerCase() === lowerUname);
+      if (stu && pwd === '123456') {
+        return {
+          ok: true,
+          account: { id: 'acc_' + stu.id, username: lowerUname, role: 'student', displayName: stu.name, studentId: stu.id, isActive: true }
+        };
+      }
+      return { ok: false, error: 'Tên đăng nhập hoặc mật khẩu không chính xác.' };
+    }
+
     async function loginWithCredentials(username, password) {
       const uname = String(username || '').trim();
       const pwd = String(password || '');
@@ -132,34 +169,28 @@
         return { ok: false, error: 'Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.' };
       }
 
-      if (typeof window !== 'undefined' && window.location && window.location.protocol && window.location.protocol.startsWith('http') && typeof fetch === 'function') {
-        const resp = await fetch('/api/auth/login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ username: uname, password: pwd })
-        });
-        const data = await resp.json();
-        if (!resp.ok || !data.ok) {
-          return { ok: false, error: (data && data.error) || 'Đăng nhập thất bại.' };
+      const isHttp = typeof window !== 'undefined' && window.location && window.location.protocol && window.location.protocol.startsWith('http');
+      if (isHttp && typeof fetch === 'function') {
+        try {
+          const resp = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: uname, password: pwd })
+          });
+          const ctype = (resp.headers && resp.headers.get && resp.headers.get('content-type')) || '';
+          if (resp.status !== 404 && resp.status !== 405 && resp.status !== 501 && ctype.includes('application/json')) {
+            const data = await resp.json();
+            if (!resp.ok || !data.ok) {
+              return { ok: false, error: (data && data.error) || 'Đăng nhập thất bại.' };
+            }
+            return { ok: true, account: data.account };
+          }
+        } catch (e) {
+          // Static host (GitHub Pages / Netlify) hoặc lỗi mạng: chuyển sang xác thực cục bộ
         }
-        return { ok: true, account: data.account };
       }
 
-      // Fallback offline (nếu mở trực tiếp file://)
-      if (uname.toLowerCase() === 'admin' && verifyTeacherPin(pwd)) {
-        return {
-          ok: true,
-          account: { id: 'acc_admin_01', username: 'admin', role: 'admin', displayName: 'Quản trị viên', studentId: null, isActive: true }
-        };
-      }
-      const stu = getState().students.find(s => (s.code || '').toLowerCase() === uname.toLowerCase());
-      if (stu && pwd === '123456') {
-        return {
-          ok: true,
-          account: { id: 'acc_' + stu.id, username: uname.toLowerCase(), role: 'student', displayName: stu.name, studentId: stu.id, isActive: true }
-        };
-      }
-      return { ok: false, error: 'Tên đăng nhập hoặc mật khẩu không chính xác.' };
+      return authenticateLocally(uname, pwd);
     }
 
     return {

@@ -114,6 +114,10 @@
               <i data-lucide="log-in" class="w-4 h-4"></i>
               <span>Đăng nhập</span>
             </button>
+
+            <p class="text-[11px] text-center text-amber-200/85 pt-1">
+              Mặc định — Học sinh: <code class="font-mono font-bold text-white">hs01</code> / <code class="font-mono font-bold text-white">123456</code> • Giáo viên: <code class="font-mono font-bold text-white">admin</code> / <code class="font-mono font-bold text-white">1234</code>
+            </p>
           </form>
         </div>
       </div>
