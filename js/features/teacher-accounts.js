@@ -9,21 +9,7 @@
   let cachedAccounts = [];
 
   async function fetchAccountsList() {
-    if (typeof window !== 'undefined' && window.location && window.location.protocol && window.location.protocol.startsWith('http')) {
-      try {
-        const resp = await fetch('/api/admin/accounts', { cache: 'no-store' });
-        if (resp.ok) {
-          const data = await resp.json();
-          if (data && data.ok && Array.isArray(data.accounts)) {
-            cachedAccounts = data.accounts;
-            return cachedAccounts;
-          }
-        }
-      } catch (e) {
-        // Fallback offline
-      }
-    }
-    cachedAccounts = DataStore.getState().accounts || [];
+    cachedAccounts = await DataStore.listAccounts();
     return cachedAccounts;
   }
 
@@ -97,30 +83,30 @@
     const currentPassword = document.getElementById('adminProfileCurrentPwd')?.value || '';
     const newPassword = (document.getElementById('adminProfileNewPwd')?.value || '').trim();
 
-    try {
-      const resp = await fetch('/api/admin/profile', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ accountId, username, displayName, currentPassword, newPassword })
-      });
-      const data = await resp.json();
-      if (!resp.ok || !data.ok) {
-        alert(data.error || 'Không thể cập nhật thông tin Quản trị.');
-        return;
-      }
-      if (data.state) {
-        DataStore.loadDatabase();
-        await DataStore.syncFromServer();
-      }
-      DataStore.setCurrentAccount(data.account);
-      R.applyRoleUI('admin');
-      document.getElementById('adminProfileCurrentPwd').value = '';
-      document.getElementById('adminProfileNewPwd').value = '';
-      R.showToast('Đã cập nhật thông tin tài khoản Quản trị!');
-      await renderAccountsTab();
-    } catch (e) {
-      alert('Lỗi kết nối server khi cập nhật tài khoản.');
+    const data = await DataStore.updateAdminProfile({
+      accountId,
+      username,
+      displayName,
+      currentPassword,
+      newPassword
+    });
+    if (!data || !data.ok) {
+      R.showToast((data && data.error) || 'Không thể cập nhật thông tin Quản trị.', 'error');
+      return;
     }
+
+    if (data.state && !data.offline) {
+      DataStore.loadDatabase();
+      await DataStore.syncFromServer();
+    }
+    DataStore.setCurrentAccount(data.account);
+    R.applyRoleUI('admin');
+    const curPwdEl = document.getElementById('adminProfileCurrentPwd');
+    const newPwdEl = document.getElementById('adminProfileNewPwd');
+    if (curPwdEl) curPwdEl.value = '';
+    if (newPwdEl) newPwdEl.value = '';
+    R.showToast('Đã cập nhật thông tin tài khoản Quản trị!', 'success');
+    await renderAccountsTab();
   }
 
   async function submitCreateAccount() {
@@ -130,77 +116,59 @@
     const password = (document.getElementById('newAccPassword')?.value || '').trim();
 
     if (!username || !password) {
-      alert('Vui lòng nhập tên đăng nhập và mật khẩu.');
+      R.showToast('Vui lòng nhập tên đăng nhập và mật khẩu.', 'warning');
       return;
     }
 
-    try {
-      const resp = await fetch('/api/admin/accounts', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, role, displayName, password })
-      });
-      const data = await resp.json();
-      if (!resp.ok || !data.ok) {
-        alert(data.error || 'Không thể tạo tài khoản.');
-        return;
-      }
-      await DataStore.syncFromServer();
-      document.getElementById('newAccUsername').value = '';
-      document.getElementById('newAccDisplayName').value = '';
-      R.showToast(`Đã tạo tài khoản @${data.account.username} thành công!`);
-      await renderAccountsTab();
-      R.renderTeacherStudents();
-    } catch (e) {
-      alert('Lỗi kết nối server khi tạo tài khoản.');
+    const data = await DataStore.createAccount({ username, role, displayName, password });
+    if (!data || !data.ok) {
+      R.showToast((data && data.error) || 'Không thể tạo tài khoản.', 'error');
+      return;
     }
+
+    if (!data.offline) {
+      await DataStore.syncFromServer();
+    }
+    const uEl = document.getElementById('newAccUsername');
+    const dEl = document.getElementById('newAccDisplayName');
+    if (uEl) uEl.value = '';
+    if (dEl) dEl.value = '';
+    R.showToast(`Đã tạo tài khoản @${data.account.username} thành công!`, 'success');
+    await renderAccountsTab();
+    R.renderTeacherStudents();
   }
 
   async function resetAccountPasswordPrompt(accountId, username) {
     const newPassword = prompt(`Nhập mật khẩu mới để Reset cho tài khoản @${username} (tối thiểu 4 ký tự):`, '123456');
     if (newPassword === null) return;
     if (newPassword.trim().length < 4) {
-      alert('Mật khẩu mới phải có tối thiểu 4 ký tự.');
+      R.showToast('Mật khẩu mới phải có tối thiểu 4 ký tự.', 'warning');
       return;
     }
 
-    try {
-      const resp = await fetch('/api/admin/accounts/reset-password', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ accountId, newPassword: newPassword.trim() })
-      });
-      const data = await resp.json();
-      if (!resp.ok || !data.ok) {
-        alert(data.error || 'Không thể đặt lại mật khẩu.');
-        return;
-      }
-      await DataStore.syncFromServer();
-      R.showToast(`Đã Reset mật khẩu cho @${username}!`);
-      await renderAccountsTab();
-    } catch (e) {
-      alert('Lỗi kết nối server khi đặt lại mật khẩu.');
+    const data = await DataStore.resetAccountPassword(accountId, newPassword.trim());
+    if (!data || !data.ok) {
+      R.showToast((data && data.error) || 'Không thể đặt lại mật khẩu.', 'error');
+      return;
     }
+    if (!data.offline) {
+      await DataStore.syncFromServer();
+    }
+    R.showToast(`Đã Reset mật khẩu cho @${username}!`, 'success');
+    await renderAccountsTab();
   }
 
   async function toggleAccountStatus(accountId, isActive) {
-    try {
-      const resp = await fetch('/api/admin/accounts/toggle', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ accountId, isActive })
-      });
-      const data = await resp.json();
-      if (!resp.ok || !data.ok) {
-        alert(data.error || 'Không thể thay đổi trạng thái tài khoản.');
-        return;
-      }
-      await DataStore.syncFromServer();
-      R.showToast(isActive ? 'Đã mở khóa tài khoản!' : 'Đã khóa tài khoản!');
-      await renderAccountsTab();
-    } catch (e) {
-      alert('Lỗi kết nối server.');
+    const data = await DataStore.toggleAccountActive(accountId, isActive);
+    if (!data || !data.ok) {
+      R.showToast((data && data.error) || 'Không thể thay đổi trạng thái tài khoản.', 'error');
+      return;
     }
+    if (!data.offline) {
+      await DataStore.syncFromServer();
+    }
+    R.showToast(isActive ? 'Đã mở khóa tài khoản!' : 'Đã khóa tài khoản!', 'success');
+    await renderAccountsTab();
   }
 
   Object.assign(R, {

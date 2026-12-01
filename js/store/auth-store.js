@@ -125,40 +125,286 @@
       saveDatabase();
     }
 
-    function authenticateLocally(uname, pwd) {
+    function ensureDefaultAccounts() {
       const state = getState();
-      const lowerUname = uname.toLowerCase();
+      if (!Array.isArray(state.accounts)) state.accounts = [];
+      const now = Date.now();
 
-      if (Array.isArray(state.accounts) && state.accounts.length > 0) {
-        const matched = state.accounts.find(a => (a.username || '').toLowerCase() === lowerUname);
-        if (matched) {
-          if (matched.isActive === false) {
-            return { ok: false, error: 'Tài khoản đã bị khóa. Vui lòng liên hệ Giáo viên.' };
+      if (!state.accounts.some(a => a.role === 'admin')) {
+        const pin = String(state.teacherPin || '1234').trim();
+        state.accounts.unshift({
+          id: 'acc_admin_01',
+          username: 'admin',
+          password: pin,
+          role: 'admin',
+          displayName: 'Quản trị viên',
+          studentId: null,
+          isActive: true,
+          createdAt: now,
+          updatedAt: now
+        });
+      }
+
+      const existingStuIds = new Set(state.accounts.filter(a => a.studentId).map(a => a.studentId));
+      const existingUsernames = new Set(state.accounts.map(a => (a.username || '').toLowerCase()));
+
+      (state.students || []).forEach(stu => {
+        if (!stu || !stu.id || existingStuIds.has(stu.id)) return;
+        let base = String(stu.code || stu.id).trim().toLowerCase().replace(/[^a-z0-9_-]/g, '') || 'student';
+        let uname = base;
+        let idx = 1;
+        while (existingUsernames.has(uname)) {
+          uname = `${base}${idx++}`;
+        }
+        existingUsernames.add(uname);
+        state.accounts.push({
+          id: 'acc_' + stu.id,
+          username: uname,
+          password: '123456',
+          role: 'student',
+          displayName: stu.name || uname,
+          studentId: stu.id,
+          isActive: true,
+          createdAt: now,
+          updatedAt: now
+        });
+      });
+
+      return state.accounts;
+    }
+
+    function sanitizeAccount(acc) {
+      if (!acc) return null;
+      const copy = { ...acc };
+      delete copy.password;
+      delete copy.passwordHash;
+      return copy;
+    }
+
+    async function callAdminApiWithFallback(endpoint, payload, localHandler) {
+      const isHttp = typeof window !== 'undefined' && window.location && window.location.protocol && window.location.protocol.startsWith('http');
+      if (isHttp && typeof fetch === 'function') {
+        try {
+          const resp = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload || {})
+          });
+          const ctype = (resp.headers && resp.headers.get && resp.headers.get('content-type')) || '';
+          if (resp.status !== 404 && resp.status !== 405 && resp.status !== 501 && ctype.includes('application/json')) {
+            const data = await resp.json();
+            if (!resp.ok || !data.ok) {
+              return { ok: false, error: (data && data.error) || 'Thao tác thất bại.' };
+            }
+            return { ok: true, ...data };
           }
-          const isPinAdminMatch = matched.role === 'admin' && verifyTeacherPin(pwd);
-          if (matched.password === pwd || isPinAdminMatch) {
-            const safeAcc = { ...matched };
-            delete safeAcc.password;
-            return { ok: true, account: safeAcc };
+        } catch (e) {
+          // Static host (GitHub Pages / Netlify) hoặc offline: chuyển sang xử lý cục bộ
+        }
+      }
+      return localHandler(payload || {});
+    }
+
+    async function listAccounts() {
+      const isHttp = typeof window !== 'undefined' && window.location && window.location.protocol && window.location.protocol.startsWith('http');
+      if (isHttp && typeof fetch === 'function') {
+        try {
+          const resp = await fetch('/api/admin/accounts', { cache: 'no-store' });
+          const ctype = (resp.headers && resp.headers.get && resp.headers.get('content-type')) || '';
+          if (resp.ok && ctype.includes('application/json')) {
+            const data = await resp.json();
+            if (data && data.ok && Array.isArray(data.accounts)) {
+              return data.accounts;
+            }
           }
-          return { ok: false, error: 'Tên đăng nhập hoặc mật khẩu không chính xác.' };
+        } catch (e) {
+          // Fallback cục bộ
+        }
+      }
+      return ensureDefaultAccounts().map(sanitizeAccount);
+    }
+
+    function updateAdminProfileLocally(payload) {
+      const accounts = ensureDefaultAccounts();
+      const state = getState();
+      const accountId = String(payload.accountId || 'acc_admin_01');
+      const account = accounts.find(a => a.id === accountId && a.role === 'admin');
+      if (!account) {
+        return { ok: false, error: 'Không tìm thấy tài khoản Quản trị viên.' };
+      }
+
+      const newUsername = String(payload.username || account.username).trim().toLowerCase();
+      const newDisplay = String(payload.displayName || account.displayName).trim();
+      const currentPwd = String(payload.currentPassword || '');
+      const newPwd = String(payload.newPassword || '').trim();
+
+      if (newUsername.length < 3) {
+        return { ok: false, error: 'Tên đăng nhập phải có ít nhất 3 ký tự.' };
+      }
+      const duplicate = accounts.some(a => a.id !== accountId && (a.username || '').toLowerCase() === newUsername);
+      if (duplicate) {
+        return { ok: false, error: `Tên đăng nhập '${newUsername}' đã được sử dụng.` };
+      }
+
+      if (newPwd) {
+        const matchesCurrent = (account.password !== undefined && account.password === currentPwd) ||
+          (account.id === 'acc_admin_01' && verifyTeacherPin(currentPwd));
+        if (!matchesCurrent) {
+          return { ok: false, error: 'Mật khẩu hiện tại không chính xác.' };
+        }
+        if (newPwd.length < 4) {
+          return { ok: false, error: 'Mật khẩu mới phải có tối thiểu 4 ký tự.' };
+        }
+        account.password = newPwd;
+        if (account.id === 'acc_admin_01') {
+          state.teacherPin = newPwd;
         }
       }
 
-      if (lowerUname === 'admin' && verifyTeacherPin(pwd)) {
-        return {
-          ok: true,
-          account: { id: 'acc_admin_01', username: 'admin', role: 'admin', displayName: 'Quản trị viên', studentId: null, isActive: true }
-        };
+      account.username = newUsername;
+      account.displayName = newDisplay || newUsername;
+      account.updatedAt = Date.now();
+      saveDatabase();
+      return { ok: true, account: sanitizeAccount(account), offline: true };
+    }
+
+    function createAccountLocally(payload) {
+      const accounts = ensureDefaultAccounts();
+      const state = getState();
+      const username = String(payload.username || '').trim().toLowerCase();
+      const password = String(payload.password || '').trim();
+      const displayName = String(payload.displayName || '').trim();
+      const role = String(payload.role || 'student').trim().toLowerCase();
+
+      if (role !== 'admin' && role !== 'student') {
+        return { ok: false, error: 'Vai trò không hợp lệ (chỉ nhận admin hoặc student).' };
+      }
+      if (username.length < 3) {
+        return { ok: false, error: 'Tên đăng nhập phải có ít nhất 3 ký tự.' };
+      }
+      if (password.length < 4) {
+        return { ok: false, error: 'Mật khẩu phải có ít nhất 4 ký tự.' };
+      }
+      if (accounts.some(a => (a.username || '').toLowerCase() === username)) {
+        return { ok: false, error: `Tên đăng nhập '${username}' đã tồn tại.` };
       }
 
-      const stu = (state.students || []).find(s => (s.code || '').toLowerCase() === lowerUname);
-      if (stu && pwd === '123456') {
-        return {
-          ok: true,
-          account: { id: 'acc_' + stu.id, username: lowerUname, role: 'student', displayName: stu.name, studentId: stu.id, isActive: true }
-        };
+      const now = Date.now();
+      let studentId = null;
+      if (role === 'student') {
+        if (!Array.isArray(state.students)) state.students = [];
+        studentId = 'stu_' + now;
+        const colors = ['indigo', 'rose', 'emerald', 'amber', 'purple', 'sky', 'teal'];
+        state.students.push({
+          id: studentId,
+          name: displayName || username,
+          code: username.toUpperCase(),
+          avatarColor: colors[state.students.length % colors.length],
+          createdAt: now,
+          wordStats: {},
+          studyHistory: [],
+          learnedLog: [],
+          checkpoints: {}
+        });
       }
+
+      const newAcc = {
+        id: 'acc_' + now + '_' + Math.random().toString(36).slice(2, 6),
+        username,
+        password,
+        role,
+        displayName: displayName || username,
+        studentId,
+        isActive: true,
+        createdAt: now,
+        updatedAt: now
+      };
+      accounts.push(newAcc);
+      saveDatabase();
+      return { ok: true, account: sanitizeAccount(newAcc), offline: true };
+    }
+
+    function resetAccountPasswordLocally(payload) {
+      const accounts = ensureDefaultAccounts();
+      const state = getState();
+      const accountId = String(payload.accountId || '');
+      const pwd = String(payload.newPassword || '').trim();
+      if (pwd.length < 4) {
+        return { ok: false, error: 'Mật khẩu mới phải có tối thiểu 4 ký tự.' };
+      }
+      const account = accounts.find(a => a.id === accountId);
+      if (!account) {
+        return { ok: false, error: 'Không tìm thấy tài khoản cần đặt lại mật khẩu.' };
+      }
+      account.password = pwd;
+      account.updatedAt = Date.now();
+      if (account.id === 'acc_admin_01') {
+        state.teacherPin = pwd;
+      }
+      saveDatabase();
+      return { ok: true, account: sanitizeAccount(account), offline: true };
+    }
+
+    function toggleAccountActiveLocally(payload) {
+      const accounts = ensureDefaultAccounts();
+      const accountId = String(payload.accountId || '');
+      const isActive = Boolean(payload.isActive);
+      const account = accounts.find(a => a.id === accountId);
+      if (!account) {
+        return { ok: false, error: 'Không tìm thấy tài khoản.' };
+      }
+      if (!isActive && account.role === 'admin') {
+        const activeAdmins = accounts.filter(a => a.role === 'admin' && a.isActive !== false);
+        if (activeAdmins.length <= 1 && account.isActive !== false) {
+          return { ok: false, error: 'Không thể khóa tài khoản Quản trị viên hoạt động cuối cùng.' };
+        }
+      }
+      account.isActive = isActive;
+      account.updatedAt = Date.now();
+      saveDatabase();
+      return { ok: true, account: sanitizeAccount(account), offline: true };
+    }
+
+    function updateAdminProfile(payload) {
+      return callAdminApiWithFallback('/api/admin/profile', payload, updateAdminProfileLocally);
+    }
+
+    function createAccount(payload) {
+      return callAdminApiWithFallback('/api/admin/accounts', payload, createAccountLocally);
+    }
+
+    function resetAccountPassword(accountId, newPassword) {
+      return callAdminApiWithFallback(
+        '/api/admin/accounts/reset-password',
+        { accountId, newPassword },
+        resetAccountPasswordLocally
+      );
+    }
+
+    function toggleAccountActive(accountId, isActive) {
+      return callAdminApiWithFallback(
+        '/api/admin/accounts/toggle',
+        { accountId, isActive },
+        toggleAccountActiveLocally
+      );
+    }
+
+    function authenticateLocally(uname, pwd) {
+      const accounts = ensureDefaultAccounts();
+      const lowerUname = uname.toLowerCase();
+
+      const matched = accounts.find(a => (a.username || '').toLowerCase() === lowerUname);
+      if (matched) {
+        if (matched.isActive === false) {
+          return { ok: false, error: 'Tài khoản đã bị khóa. Vui lòng liên hệ Giáo viên.' };
+        }
+        const isPinAdminMatch = matched.role === 'admin' && verifyTeacherPin(pwd);
+        if (matched.password === pwd || isPinAdminMatch) {
+          return { ok: true, account: sanitizeAccount(matched) };
+        }
+        return { ok: false, error: 'Tên đăng nhập hoặc mật khẩu không chính xác.' };
+      }
+
       return { ok: false, error: 'Tên đăng nhập hoặc mật khẩu không chính xác.' };
     }
 
@@ -210,6 +456,11 @@
       getCurrentAccount,
       setCurrentAccount,
       loginWithCredentials,
+      listAccounts,
+      updateAdminProfile,
+      createAccount,
+      resetAccountPassword,
+      toggleAccountActive,
       logout
     };
   }
