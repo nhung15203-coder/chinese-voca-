@@ -99,6 +99,27 @@ function run() {
     assert.strictEqual(res.ok, true);
     assert.strictEqual(res.account.role, 'student');
   });
+
+  // Cập nhật tài khoản, tạo tài khoản, reset mật khẩu & khóa/mở khóa khi không có API backend
+  DataStore.updateAdminProfile({
+    accountId: 'acc_admin_01',
+    username: 'admin',
+    displayName: 'Cô Lan Admin',
+    currentPassword: '1234',
+    newPassword: ''
+  }).then(res => {
+    assert.strictEqual(res.ok, true);
+    assert.strictEqual(res.account.displayName, 'Cô Lan Admin');
+  });
+  DataStore.createAccount({
+    username: 'hs_test99',
+    role: 'student',
+    displayName: 'Học sinh Test 99',
+    password: 'password99'
+  }).then(res => {
+    assert.strictEqual(res.ok, true);
+    assert.strictEqual(res.account.username, 'hs_test99');
+  });
 }
 
 module.exports = {

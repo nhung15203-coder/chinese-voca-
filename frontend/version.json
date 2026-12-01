@@ -1,5 +1,5 @@
 {
-  "version": "4.1.1",
+  "version": "4.1.2",
   "releasedAt": "2026-12-01",
-  "notes": "Sửa lỗi đăng nhập trên GitHub Pages / môi trường tĩnh và cải thiện xử lý lỗi"
+  "notes": "Sửa lỗi kết nối server khi cập nhật/tạo/reset tài khoản trên môi trường web tĩnh"
 }
