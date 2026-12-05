@@ -29,7 +29,7 @@
           </div>
           <div class="sidebar-label min-w-0">
             <h1 class="font-black text-slate-900 text-sm tracking-tight truncate">Chinese Vocab</h1>
-            <p class="text-[11px] text-rose-700 font-bold truncate">中华词汇通 • HSK 1-4</p>
+            <p class="text-[11px] text-rose-700 font-bold truncate">中华词汇通 • HSK 1-6</p>
           </div>
         </div>
 

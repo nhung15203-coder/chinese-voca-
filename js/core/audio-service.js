@@ -33,7 +33,28 @@
   }
 
   /**
-   * Tải và lựa chọn giọng đọc tiếng Trung chất lượng cao nhất trong hệ thống
+   * Chấm điểm ưu tiên giọng đọc tiếng Trung trong trẻo, nhẹ nhàng, tự nhiên
+   */
+  function scoreChineseVoice(voice) {
+    const name = (voice.name || '').toLowerCase();
+    const lang = (voice.lang || '').toLowerCase();
+    let score = 0;
+
+    if (lang === 'zh-cn' || lang.includes('cmn-hans')) score += 50;
+    else if (lang.startsWith('zh')) score += 20;
+
+    // Ưu tiên cao nhất cho giọng nữ tự nhiên / Online trong trẻo (Xiaoxiao, Xiaoyi, Yaoyao, Huihui, Tingting, Google)
+    if (/xiaoxiao|xiaoyi/.test(name)) score += 100;
+    else if (/yaoyao|huihui|tingting|meijia/.test(name)) score += 85;
+    else if (/google.*(普通话|chinese|mandarin)/.test(name)) score += 80;
+    else if (/natural|online|neural/.test(name)) score += 70;
+    else if (/kangkang|zhiwei/.test(name)) score += 30;
+
+    return score;
+  }
+
+  /**
+   * Tải và lựa chọn giọng đọc tiếng Trung trong trẻo, chất lượng cao nhất trong hệ thống
    */
   function initVoices() {
     if (!('speechSynthesis' in window)) {
@@ -43,7 +64,6 @@
 
     const voices = window.speechSynthesis.getVoices();
     if (voices.length > 0) {
-      // Ưu tiên các giọng tiếng Trung phổ thông zh-CN, cmn-Hans
       const zhVoices = voices.filter(v =>
         v.lang.startsWith('zh') ||
         v.lang.includes('cmn') ||
@@ -51,12 +71,12 @@
         v.lang === 'zh-TW'
       );
 
-      // Ưu tiên Microsoft Huihui, Yaoyao, Google 普通话, v.v.
-      const preferred = zhVoices.find(v =>
-        /huihui|yaoyao|kangkang|zhiwei|natural|google|chinese/i.test(v.name)
-      );
-
-      selectedVoice = preferred || zhVoices[0] || null;
+      if (zhVoices.length > 0) {
+        zhVoices.sort((a, b) => scoreChineseVoice(b) - scoreChineseVoice(a));
+        selectedVoice = zhVoices[0];
+      } else {
+        selectedVoice = null;
+      }
       isVoicesLoaded = true;
     }
   }
@@ -94,8 +114,10 @@
 
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = 'zh-CN';
-    utterance.rate = rate; // 0.75 đến 1.0
-    utterance.pitch = 1.0;
+    // Nhịp đọc nhẹ nhàng, thanh thoát (0.94x ở mức chuẩn giúp nghe rõ từng thanh điệu)
+    utterance.rate = Math.max(0.45, Math.min(1.5, Number(rate || 1.0) * 0.94));
+    utterance.pitch = 1.05;
+    utterance.volume = 1.0;
 
     if (selectedVoice) {
       utterance.voice = selectedVoice;
@@ -441,9 +463,14 @@
       });
   }
 
+  function getSelectedVoiceName() {
+    return selectedVoice ? selectedVoice.name : 'Mặc định hệ thống (zh-CN)';
+  }
+
   return {
     speakChinese,
     stopSpeaking,
+    getSelectedVoiceName,
     playCorrectSound,
     playWrongSound,
     playCompletionFanfare,

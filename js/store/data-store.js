@@ -15,7 +15,7 @@
   const STORAGE_KEY = 'CHINESE_VOCAB_MASTER_DB_V2';
 
   function resolveVocabData() {
-    if (root.VocabData && root.VocabData.HSK1 && root.VocabData.HSK2 && root.VocabData.HSK3 && root.VocabData.HSK4) {
+    if (root.VocabData && root.VocabData.HSK1 && root.VocabData.HSK2 && root.VocabData.HSK3 && root.VocabData.HSK4 && root.VocabData.HSK5 && root.VocabData.HSK6) {
       return root.VocabData;
     }
     if (typeof require === 'function') {
@@ -39,6 +39,14 @@
           ...require('../data/hsk4.js'),
           ...require('../data/hsk4_part2.js'),
           ...require('../data/hsk4_v3.js')
+        ],
+        HSK5: [
+          ...require('../data/hsk5.js'),
+          ...require('../data/hsk5_part2.js')
+        ],
+        HSK6: [
+          ...require('../data/hsk6.js'),
+          ...require('../data/hsk6_part2.js')
         ]
       };
     }
@@ -46,7 +54,9 @@
       HSK1: (root.VocabData && root.VocabData.HSK1) || [],
       HSK2: (root.VocabData && root.VocabData.HSK2) || [],
       HSK3: (root.VocabData && root.VocabData.HSK3) || [],
-      HSK4: (root.VocabData && root.VocabData.HSK4) || []
+      HSK4: (root.VocabData && root.VocabData.HSK4) || [],
+      HSK5: (root.VocabData && root.VocabData.HSK5) || [],
+      HSK6: (root.VocabData && root.VocabData.HSK6) || []
     };
   }
 
@@ -55,15 +65,19 @@
   const DEFAULT_HSK2_WORDS = vocabData.HSK2 || [];
   const DEFAULT_HSK3_WORDS = vocabData.HSK3 || [];
   const DEFAULT_HSK4_WORDS = vocabData.HSK4 || [];
+  const DEFAULT_HSK5_WORDS = vocabData.HSK5 || [];
+  const DEFAULT_HSK6_WORDS = vocabData.HSK6 || [];
   const DEFAULT_SAMPLE_WORDS = [
     ...DEFAULT_HSK1_WORDS,
     ...DEFAULT_HSK2_WORDS,
     ...DEFAULT_HSK3_WORDS,
-    ...DEFAULT_HSK4_WORDS
+    ...DEFAULT_HSK4_WORDS,
+    ...DEFAULT_HSK5_WORDS,
+    ...DEFAULT_HSK6_WORDS
   ];
 
   const DEFAULT_INITIAL_STATE = {
-    version: '4.1',
+    version: '5.0',
     vocabularySets: [
       {
         id: 'set_hsk1',
@@ -98,11 +112,27 @@
         words: DEFAULT_HSK4_WORDS
       },
       {
-        id: 'set_default_01',
-        title: `Trọn bộ Giáo trình HSK 3.0 (Cấp 1 - Cấp 4: ${DEFAULT_SAMPLE_WORDS.length} từ)`,
-        description: `Tổng hợp toàn bộ ${DEFAULT_SAMPLE_WORDS.length} từ vựng chuẩn giáo trình HSK 3.0 (Cấp 1 đến Cấp 4) kèm câu ví dụ song ngữ.`,
+        id: 'set_hsk5',
+        title: `HSK 3.0 - Cấp 5 Cao cấp (${DEFAULT_HSK5_WORDS.length} từ)`,
+        description: `Bộ từ vựng chuẩn HSK 5 (${DEFAULT_HSK5_WORDS.length} từ): Báo chí, văn hóa, kinh tế, học thuật và diễn đạt chuyên sâu.`,
         createdAt: 1700000000005,
         updatedAt: 1700000000005,
+        words: DEFAULT_HSK5_WORDS
+      },
+      {
+        id: 'set_hsk6',
+        title: `HSK 3.0 - Cấp 6 Cao cấp (${DEFAULT_HSK6_WORDS.length} từ)`,
+        description: `Bộ từ vựng & thành ngữ chuẩn HSK 6 (${DEFAULT_HSK6_WORDS.length} từ): Thành ngữ điển cố, tranh luận và đọc hiểu đỉnh cao.`,
+        createdAt: 1700000000006,
+        updatedAt: 1700000000006,
+        words: DEFAULT_HSK6_WORDS
+      },
+      {
+        id: 'set_default_01',
+        title: `Trọn bộ Giáo trình HSK 1 - HSK 6 (${DEFAULT_SAMPLE_WORDS.length} từ)`,
+        description: `Tổng hợp toàn bộ ${DEFAULT_SAMPLE_WORDS.length} từ vựng cốt lõi từ HSK 1 đến HSK 6 kèm Pinyin chuẩn và câu ví dụ song ngữ.`,
+        createdAt: 1700000000007,
+        updatedAt: 1700000000007,
         words: DEFAULT_SAMPLE_WORDS
       }
     ],
