@@ -1,5 +1,5 @@
 {
-  "version": "4.1.2",
-  "releasedAt": "2026-12-01",
-  "notes": "Sửa lỗi kết nối server khi cập nhật/tạo/reset tài khoản trên môi trường web tĩnh"
+  "version": "4.2.0",
+  "releasedAt": "2026-12-05",
+  "notes": "Thêm chế độ Giao tiếp với AI (6 tình huống HSK 1-4, hỗ trợ giọng nói & lưu hội thoại)"
 }

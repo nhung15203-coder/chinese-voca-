@@ -317,6 +317,32 @@
                 </div>
               </div>
 
+              <!-- Chế độ 6: Giao tiếp với AI -->
+              <div onclick="App.navigateTo('ai-chat')"
+                class="bg-gradient-to-br from-sky-50/80 to-white rounded-2xl p-5 border-2 border-sky-300 shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-sky-500 transition-all duration-200 flex flex-col justify-between relative overflow-hidden group cursor-pointer">
+                <div
+                  class="absolute top-3 right-3 bg-sky-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow-sm flex items-center gap-1">
+                  <i data-lucide="bot" class="w-3 h-3"></i> AI
+                </div>
+                <div>
+                  <div
+                    class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-sky-600 to-indigo-600 text-white flex items-center justify-center mb-3 group-hover:scale-110 transition shadow-md shadow-sky-200">
+                    <i data-lucide="messages-square" class="w-5 h-5"></i>
+                  </div>
+                  <span class="text-[11px] font-bold text-sky-700 tracking-wider uppercase">Chế độ 6</span>
+                  <h4 class="text-base font-extrabold text-slate-900 mt-1 mb-1.5 group-hover:text-sky-700 transition">
+                    Giao tiếp với AI</h4>
+                  <p class="text-xs text-slate-600 leading-relaxed">
+                    Thực hành hội thoại 6 tình huống (HSK 1–4) bằng <strong>gõ chữ hoặc giọng nói</strong>.
+                  </p>
+                </div>
+                <div
+                  class="mt-4 pt-3 border-t border-sky-100 flex items-center justify-between text-xs font-bold text-sky-700">
+                  <span>Trò chuyện ngay</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                </div>
+              </div>
+
             </div>
           </div>
 
@@ -876,6 +902,7 @@
         </div>
 
         <div id="mountTeacherView"></div>
+        <div id="mountAiChatView"></div>
       </main>
 
       <!-- ==================== FOOTER ==================== -->
@@ -894,6 +921,7 @@
   <script src="js/templates/role-view.js"></script>
   <script src="js/templates/sidebar.js"></script>
   <script src="js/templates/dictation-view.js"></script>
+  <script src="js/templates/ai-chat-view.js"></script>
   <script src="js/templates/teacher-view.js"></script>
   <script src="js/templates/accounts-view.js"></script>
   <script src="js/templates/modals.js"></script>
@@ -901,6 +929,7 @@
   <script src="js/core/srs-engine.js"></script>
   <script src="js/core/audio-service.js"></script>
   <script src="js/core/dictation-engine.js"></script>
+  <script src="js/core/ai-chat-engine.js"></script>
   <script src="js/core/auto-updater.js"></script>
   <script src="js/data/hsk1.js"></script>
   <script src="js/data/hsk1_extra.js"></script>
@@ -923,6 +952,7 @@
   <script src="js/features/flashcard.js"></script>
   <script src="js/features/quiz.js"></script>
   <script src="js/features/dictation.js"></script>
+  <script src="js/features/ai-chat.js"></script>
   <script src="js/features/learned-history.js"></script>
   <script src="js/features/teacher-vocab.js"></script>
   <script src="js/features/teacher-admin.js"></script>

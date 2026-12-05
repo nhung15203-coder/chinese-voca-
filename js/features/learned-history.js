@@ -171,7 +171,8 @@
       hanzi: { label: 'Kiểm tra Chữ Hán', cls: 'bg-purple-50 text-purple-700 border-purple-200' },
       mixed: { label: 'Kiểm tra Tổng hợp', cls: 'bg-amber-50 text-amber-700 border-amber-200' },
       dictation: { label: 'Nghe chép lại', cls: 'bg-orange-50 text-orange-700 border-orange-200' },
-      speaking: { label: 'Luyện nói câu', cls: 'bg-rose-50 text-rose-700 border-rose-200' }
+      speaking: { label: 'Luyện nói câu', cls: 'bg-rose-50 text-rose-700 border-rose-200' },
+      ai_chat: { label: 'Giao tiếp AI', cls: 'bg-sky-50 text-sky-700 border-sky-200' }
     };
 
     container.innerHTML = learnedLog.map(entry => {
