@@ -1,15 +1,15 @@
 /**
  * CHINESE VOCABULARY MASTER - AI CONVERSATION ENGINE
- * Trợ lý AI luyện hội thoại tiếng Trung theo tình huống thực tế (HSK 1 - HSK 4)
- * Hoạt động 100% ngoại tuyến & trên GitHub Pages không cần API Key.
+ * Trợ lý AI luyện hội thoại tiếng Trung thông minh (HSK 1 - HSK 4)
+ * Hỗ trợ: Tra cứu từ vựng HSK 1-4, Hỏi đáp giao tiếp tự nhiên, và 6 tình huống thực tế.
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
-    module.exports = factory();
+    module.exports = factory(root);
   } else {
-    root.AiChatEngine = factory();
+    root.AiChatEngine = factory(root);
   }
-})(typeof self !== 'undefined' ? self : (typeof global !== 'undefined' ? global : this), function () {
+})(typeof self !== 'undefined' ? self : (typeof global !== 'undefined' ? global : this), function (root) {
   'use strict';
 
   const SCENARIOS = [
@@ -48,7 +48,7 @@
           tip: 'Cấu trúc hay: "说得很好" (nói rất tốt) dùng trợ từ trình độ 得 (de).'
         },
         {
-          keywords: ['喜欢', '听音乐', '看书', '运动', '再见', '谢谢', 'xihuan', 'xiexie', 'zaijian'],
+          keywords: ['喜欢', '听音乐', '看书', '运动', '爱好', 'xihuan', 'aihao'],
           reply: {
             hanzi: '我的爱好也是听音乐和看书！很高兴和你聊天，明天见！',
             pinyin: 'Wǒ de àihào yě shì tīng yīnyuè hé kànshū! Hěn gāoxìng hé nǐ liáotiān, míngtiān jiàn!',
@@ -93,7 +93,7 @@
           tip: 'Mẹo: Dùng lượng từ 一碗 (yì wǎn - một bát), 一杯 (yì bēi - một cốc) khi gọi đồ.'
         },
         {
-          keywords: ['不用', '多少钱', '买单', '结账', '好吃', '谢谢', 'duoshao', 'qian'],
+          keywords: ['不用', '多少钱', '买单', '结账', '好吃', 'duoshao', 'qian'],
           reply: {
             hanzi: '一共八十五块钱。谢谢光临，欢迎下次再来！',
             pinyin: 'Yígòng bāshíwǔ kuài qián. Xièxie guānglín, huānyíng xiàcì zài lái!',
@@ -165,13 +165,13 @@
           tip: 'Mẫu câu chỉ đường: 一直往前走 (đi thẳng), 往左/右拐 (rẽ trái/phải).'
         },
         {
-          keywords: ['谢谢', '感谢', '明白', '懂', 'xiexie', 'ganxie'],
+          keywords: ['明白', '懂', '到了', '远吗', '怎么去'],
           reply: {
-            hanzi: '不客气！祝你在北京玩得开心，一路平安！',
-            pinyin: 'Bú kèqi! Zhù nǐ zài Běijīng wán de kāixīn, yílù píng'ān!',
-            meaning: 'Không có gì! Chúc bạn chơi vui vẻ ở Bắc Kinh, thượng lộ bình an!'
+            hanzi: '祝你在北京玩得开心，一路平安！',
+            pinyin: 'Zhù nǐ zài Běijīng wán de kāixīn, yílù píng\'ān!',
+            meaning: 'Chúc bạn chơi vui vẻ ở Bắc Kinh, thượng lộ bình an!'
           },
-          tip: 'Câu chúc hay: 一路平安 (yílù píng'ān - thượng lộ bình an).'
+          tip: 'Câu chúc hay: 一路平安 (yílù píng\'ān - thượng lộ bình an).'
         }
       ]
     },
@@ -201,7 +201,7 @@
           tip: 'Từ vựng HSK 3: 结合 (jiéhé - kết hợp), 效果 (xiàoguǒ - hiệu quả).'
         },
         {
-          keywords: ['练习', '提高', '听写', '口语', '明白', '谢谢', 'lianxi', 'tigao'],
+          keywords: ['练习', '提高', '听写', '口语', '明白', 'lianxi', 'tigao'],
           reply: {
             hanzi: '坚持下去，你的汉语水平一定会不断提高！加油！',
             pinyin: 'Jiānchí xiàqù, nǐ de Hànyǔ shuǐpíng yídìng huì búduàn tígāo! Jiāyóu!',
@@ -237,7 +237,7 @@
           tip: 'Từ vựng HSK 4: 团队合作 (hợp tác nhóm), 负责 (chịu trách nhiệm), 加班 (tăng ca).'
         },
         {
-          keywords: ['要求', '加班', '工作', '计划', '努力', '愿意', 'jiaban', 'yaoqiú', 'nuli'],
+          keywords: ['要求', '加班', '工作', '计划', '努力', '愿意', 'jiaban', 'yaoqiu', 'nuli'],
           reply: {
             hanzi: '你的态度非常积极！如果工作需要，能合理安排时间就很好。期待和你一起合作！',
             pinyin: 'Nǐ de tàidù fēicháng jījí! Rúguǒ gōngzuò xūyào, néng hélǐ ānpái shíjiān jiù hěn hǎo. Qīdài hé nǐ yìqǐ hézuò!',
@@ -248,6 +248,152 @@
       ]
     }
   ];
+
+  function getAllVocabPool() {
+    const vd = root.VocabData || {};
+    return [
+      ...(vd.HSK1 || []),
+      ...(vd.HSK2 || []),
+      ...(vd.HSK3 || []),
+      ...(vd.HSK4 || [])
+    ];
+  }
+
+  function findVocabMatch(text) {
+    const pool = getAllVocabPool();
+    if (pool.length === 0) return null;
+
+    const cleaned = String(text || '').trim();
+    const isLookupQuery = /nghĩa là|là gì|pinyin|cách đọc|tra từ|từ\s+/i.test(cleaned);
+    const hanziTokens = cleaned.match(/[\u4e00-\u9fff]{1,6}/g) || [];
+
+    // Ưu tiên khớp chính xác từ dài nhất trước
+    if (hanziTokens.length > 0) {
+      const sorted = [...pool].sort((a, b) => (b.hanzi || '').length - (a.hanzi || '').length);
+      for (const word of sorted) {
+        if (word.hanzi && (cleaned === word.hanzi || (isLookupQuery && cleaned.includes(word.hanzi)))) {
+          return word;
+        }
+      }
+      if (isLookupQuery) {
+        for (const tok of hanziTokens) {
+          const hit = pool.find(w => w.hanzi === tok);
+          if (hit) return hit;
+        }
+      }
+    }
+    return null;
+  }
+
+  function matchGeneralIntent(cleaned, scenario) {
+    const lower = cleaned.toLowerCase();
+
+    if (/^(你好|您好|早上好|下午好|晚上好|hello|hi|xin chào|chào)/i.test(cleaned)) {
+      return {
+        reply: {
+          hanzi: `你好！我是${scenario.aiName}。今天你想用中文聊点什么？`,
+          pinyin: `Nǐ hǎo! Wǒ shì ${scenario.aiName}. Jīntiān nǐ xiǎng yòng Zhōngwén liáo diǎn shénme?`,
+          meaning: `Chào bạn! Mình là ${scenario.aiName}. Hôm nay bạn muốn trò chuyện gì bằng tiếng Trung nào?`
+        },
+        tip: 'Mẹo: Dùng 您好 (nín hǎo) khi chào người lớn tuổi hoặc thầy cô để thể hiện sự kính trọng.'
+      };
+    }
+
+    if (/你好吗|怎么样|khỏe không|thế nào/i.test(lower) && !/天气|复习/.test(lower)) {
+      return {
+        reply: {
+          hanzi: '我很好，谢谢！你呢？今天学习忙不忙？',
+          pinyin: 'Wǒ hěn hǎo, xièxie! Nǐ ne? Jīntiān xuéxí máng bu máng?',
+          meaning: 'Mình rất khỏe, cảm ơn bạn! Còn bạn thì sao? Hôm nay học tập có bận không?'
+        },
+        tip: 'Câu hỏi phản hồi tự nhiên: "我很好，谢谢！你呢？" (Mình rất khỏe, cảm ơn! Còn bạn?).'
+      };
+    }
+
+    if (/谢谢|感谢|cảm ơn|thank/i.test(lower)) {
+      return {
+        reply: {
+          hanzi: '不客气！很高兴能帮到你，我们继续练习吧！',
+          pinyin: 'Bú kèqi! Hěn gāoxìng néng bāngdào nǐ, wǒmen jìxù liànxí ba!',
+          meaning: 'Không có gì! Rất vui được giúp bạn, chúng ta tiếp tục luyện tập nhé!'
+        },
+        tip: 'Đáp lại lời cảm ơn: 不客气 (bú kèqi) hoặc 不用谢 (bú yòng xiè).'
+      };
+    }
+
+    if (/对不起|不好意思|xin lỗi|sorry/i.test(lower)) {
+      return {
+        reply: {
+          hanzi: '没关系！学语言本来就要多尝试，不用紧张。',
+          pinyin: 'Méi guānxi! Xué yǔyán běnlái jiù yào duō chángshì, bú yòng jǐnzhāng.',
+          meaning: 'Không sao đâu! Học ngôn ngữ vốn dĩ phải thử nhiều lần, đừng căng thẳng nhé.'
+        },
+        tip: 'Đáp lại lời xin lỗi: 没关系 (méi guānxi - không sao đâu).'
+      };
+    }
+
+    if (/再见|拜拜|tạm biệt|bye/i.test(lower)) {
+      return {
+        reply: {
+          hanzi: '再见！祝你每天进步，下次再一起聊天！',
+          pinyin: 'Zàijiàn! Zhù nǐ měitiān jìnbù, xiàcì zài yìqǐ liáotiān!',
+          meaning: 'Tạm biệt! Chúc bạn mỗi ngày một tiến bộ, lần sau lại cùng trò chuyện nhé!'
+        },
+        tip: 'Chào tạm biệt: 再见 (zàijiàn) hoặc 明天见 (míngtiān jiàn - mai gặp lại).'
+      };
+    }
+
+    if (/几点|时间|星期几|几号|mấy giờ|thứ mấy|ngày bao nhiêu/i.test(lower)) {
+      const now = new Date();
+      const days = ['星期天', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+      const dayZh = days[now.getDay()];
+      const hh = now.getHours();
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      return {
+        reply: {
+          hanzi: `现在是 ${hh}点${mm}分，今天是${dayZh}。`,
+          pinyin: `Xiànzài shì ${hh} diǎn ${mm} fēn, jīntiān shì ${dayZh}.`,
+          meaning: `Bây giờ là ${hh} giờ ${mm} phút, hôm nay là ${dayZh}.`
+        },
+        tip: 'Cách nói giờ: [Số] 点 [Phút] 分. Thứ tự ngày: 星期一 (Thứ Hai) đến 星期六 (Thứ Bảy), Chủ Nhật là 星期天/星期日.'
+      };
+    }
+
+    if (/天气|下雨|冷|热|thời tiết|nắng|mưa/i.test(lower)) {
+      return {
+        reply: {
+          hanzi: '今天天气很不错，不冷也不热，非常适合学习汉语！',
+          pinyin: 'Jīntiān tiānqì hěn búcuò, bù lěng yě bú rè, fēicháng shìhé xuéxí Hànyǔ!',
+          meaning: 'Thời tiết hôm nay rất đẹp, không lạnh cũng không nóng, vô cùng thích hợp để học tiếng Trung!'
+        },
+        tip: 'Từ vựng thời tiết: 天气 (tiānqì), 暖和 (nuǎnhuo - ấm áp), 凉快 (liángkuai - mát mẻ).'
+      };
+    }
+
+    if (/你是谁|你叫什么|bạn là ai|ai vậy/i.test(lower)) {
+      return {
+        reply: {
+          hanzi: `我是你的中文AI学习伙伴——${scenario.aiName}！我可以陪你练习听说和词汇。`,
+          pinyin: `Wǒ shì nǐ de Zhōngwén AI xuéxí huǒbàn — ${scenario.aiName}! Wǒ kěyǐ péi nǐ liànxí tīngshuō hé cíhuì.`,
+          meaning: `Mình là trợ lý AI học tiếng Trung của bạn — ${scenario.aiName}! Mình có thể đồng hành cùng bạn luyện nghe nói và từ vựng.`
+        },
+        tip: 'Bạn có thể hỏi nghĩa từ vựng (ví dụ: "爱 nghĩa là gì?") hoặc thực hành đối thoại trực tiếp!'
+      };
+    }
+
+    if (/怎么学|难|记不住|cách học|bí quyết|khó quá/i.test(lower)) {
+      return {
+        reply: {
+          hanzi: '学好汉语的秘诀是：每天坚持听写、大声跟读，并用Flashcard复习！',
+          pinyin: 'Xuéhǎo Hànyǔ de mìjué shì: měitiān jiānchí tīngxiě, dàshēng gēndú, bìng yòng Flashcard fùxí!',
+          meaning: 'Bí quyết học tốt tiếng Trung là: mỗi ngày kiên trì nghe chép, đọc to theo mẫu và ôn tập bằng Flashcard!'
+        },
+        tip: 'Hãy kết hợp Chế độ 1 (Flashcard), Chế độ 5 (Nghe chép & Nói) và Chế độ 6 (Giao tiếp AI) nhé!'
+      };
+    }
+
+    return null;
+  }
 
   function getScenarios() {
     return SCENARIOS.map(s => ({
@@ -278,7 +424,33 @@
       };
     }
 
-    // Tìm lượt hội thoại khớp từ khóa
+    // 1. Kiểm tra tra cứu từ vựng HSK 1-4
+    const vocabHit = findVocabMatch(cleaned);
+    if (vocabHit) {
+      return {
+        reply: {
+          hanzi: `“${vocabHit.hanzi}” (${vocabHit.pinyin}) 的意思是：${vocabHit.meaning}。例句：${vocabHit.example || '请多用这个词造句！'}`,
+          pinyin: `“${vocabHit.hanzi}” (${vocabHit.pinyin}) — ${vocabHit.meaning}`,
+          meaning: `Giải thích từ vựng "${vocabHit.hanzi}": ${vocabHit.meaning}. Ví dụ: ${vocabHit.example || ''}`
+        },
+        tip: `Đã tra cứu từ vựng chuẩn HSK! Bạn có thể bấm "Nghe chuẩn" để luyện phát âm từ "${vocabHit.hanzi}".`,
+        suggestions: scenario.suggestions,
+        matched: true
+      };
+    }
+
+    // 2. Kiểm tra các câu hỏi giao tiếp tổng quát (thời gian, thời tiết, chào hỏi, cảm ơn, hỏi cách học...)
+    const generalHit = matchGeneralIntent(cleaned, scenario);
+    if (generalHit) {
+      return {
+        reply: generalHit.reply,
+        tip: generalHit.tip,
+        suggestions: scenario.suggestions,
+        matched: true
+      };
+    }
+
+    // 3. Khớp từ khóa theo tình huống đang chọn
     let matchedTurn = null;
     for (const t of scenario.turns) {
       if (t.keywords.some(kw => lower.includes(kw.toLowerCase()))) {
@@ -287,20 +459,40 @@
       }
     }
 
-    if (!matchedTurn) {
-      matchedTurn = scenario.turns[turnIndex % scenario.turns.length];
+    if (matchedTurn) {
+      return {
+        reply: matchedTurn.reply,
+        tip: matchedTurn.tip,
+        suggestions: scenario.suggestions,
+        matched: /[\u4e00-\u9fff]/.test(cleaned)
+      };
     }
 
+    // 4. Phản hồi thông minh theo ngữ cảnh khi người dùng đặt câu hỏi tự do
     const hasChinese = /[\u4e00-\u9fff]/.test(cleaned);
-    const feedbackNote = hasChinese
-      ? matchedTurn.tip
-      : `Gợi ý: Bạn vừa nhập không phải chữ Hán ("${cleaned}"). Hãy thử nhấn vào câu gợi ý hoặc nói bằng tiếng Trung nhé! ${matchedTurn.tip}`;
+    const fallbackTurn = scenario.turns[turnIndex % scenario.turns.length];
+    if (hasChinese) {
+      return {
+        reply: {
+          hanzi: `我明白你的意思！在“${scenario.title}”的情境下，${fallbackTurn.reply.hanzi}`,
+          pinyin: `Wǒ míngbai nǐ de yìsi! ${fallbackTurn.reply.pinyin}`,
+          meaning: `Mình hiểu ý bạn rồi! Trong tình huống "${scenario.title}": ${fallbackTurn.reply.meaning}`
+        },
+        tip: fallbackTurn.tip,
+        suggestions: scenario.suggestions,
+        matched: true
+      };
+    }
 
     return {
-      reply: matchedTurn.reply,
-      tip: feedbackNote,
+      reply: {
+        hanzi: `我收到了你的消息！请试着用中文回答，比如：${scenario.suggestions[0].hanzi}`,
+        pinyin: `Wǒ shōudào le nǐ de xiāoxi! Qǐng shìzhe yòng Zhōngwén huídá, bǐrú: ${scenario.suggestions[0].pinyin}`,
+        meaning: `Mình đã nhận được câu hỏi của bạn! Bạn có thể thử hỏi nghĩa từ (ví dụ: "爱 nghĩa là gì?") hoặc trả lời bằng tiếng Trung theo gợi ý bên dưới.`
+      },
+      tip: `Gợi ý nhanh: Bạn vừa nhập "${cleaned}". Hãy thử gõ chữ Hán, Pinyin hoặc bấm 1 câu gợi ý bên dưới!`,
       suggestions: scenario.suggestions,
-      matched: hasChinese
+      matched: false
     };
   }
 

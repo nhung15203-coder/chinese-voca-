@@ -162,13 +162,37 @@
 
   function sendAiChatMessage() {
     const input = document.getElementById('aiChatInput');
-    const text = (input ? input.value : '').trim();
-    if (!text) return;
+    const rawText = (input ? input.value : '').trim();
+    if (!rawText) {
+      if (typeof R.showToast === 'function') {
+        R.showToast('Vui lòng nhập câu hỏi hoặc chọn 1 gợi ý bên dưới!', 'warning');
+      }
+      if (input) input.focus();
+      return;
+    }
+
+    const text = (typeof PinyinUtils !== 'undefined' && PinyinUtils.numberedToAccented && !/[\u4e00-\u9fff]/.test(rawText) && /[a-zA-ZüÜ]+[1-5]/.test(rawText))
+      ? PinyinUtils.numberedToAccented(rawText)
+      : rawText;
 
     chatHistory.push({ sender: 'user', hanzi: text });
     if (input) input.value = '';
 
-    const result = AiChatEngine.generateReply(text, activeScenarioId, chatTurnIndex);
+    let result;
+    try {
+      result = AiChatEngine.generateReply(text, activeScenarioId, chatTurnIndex);
+    } catch (err) {
+      console.error('AiChatEngine error:', err);
+      result = {
+        reply: {
+          hanzi: '抱歉，刚才信号有点问题，请再说一遍好吗？',
+          pinyin: 'Bàoqiàn, gāngcái xìnhào yǒudiǎn wèntí, qǐng zài shuō yíbiàn hǎo ma?',
+          meaning: 'Xin lỗi, vừa rồi tín hiệu có chút trục trặc, bạn nói lại lần nữa được không?'
+        },
+        tip: 'Đã khôi phục phiên trò chuyện.',
+        suggestions: AiChatEngine.getScenarioById(activeScenarioId).suggestions
+      };
+    }
     chatTurnIndex++;
 
     chatHistory.push({
@@ -183,8 +207,12 @@
     renderSuggestions(result.suggestions);
 
     const autoSpeak = document.getElementById('aiChatAutoSpeak');
-    if (autoSpeak && autoSpeak.checked) {
-      AudioService.speakChinese(result.reply.hanzi);
+    if (autoSpeak && autoSpeak.checked && typeof AudioService !== 'undefined') {
+      try {
+        AudioService.speakChinese(result.reply.hanzi);
+      } catch (e) {
+        // Bỏ qua lỗi TTS nếu trình duyệt không hỗ trợ
+      }
     }
   }
 

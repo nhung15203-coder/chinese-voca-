@@ -1,5 +1,5 @@
 {
-  "version": "4.2.0",
+  "version": "4.2.1",
   "releasedAt": "2026-12-05",
-  "notes": "Thêm chế độ Giao tiếp với AI (6 tình huống HSK 1-4, hỗ trợ giọng nói & lưu hội thoại)"
+  "notes": "Nâng cấp AI Giao tiếp: hỗ trợ tra từ vựng HSK 1-4 và trả lời câu hỏi tự nhiên"
 }
