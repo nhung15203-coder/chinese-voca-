@@ -137,6 +137,12 @@ class TestBackendApi(unittest.TestCase):
         self.assertIn("javascript", js_ctype)
         self.assertIn("AutoUpdater", js_body.decode("utf-8"))
 
+    def test_ai_chat_modules_served(self) -> None:
+        for asset in ("/js/core/ai-chat-engine.js", "/js/templates/ai-chat-view.js", "/js/features/ai-chat.js"):
+            status, ctype, _ = self._get(asset)
+            self.assertEqual(status, 200)
+            self.assertIn("javascript", ctype)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -9,6 +9,7 @@ const suites = [
   require('./frontend/test_pinyin.js'),
   require('./frontend/test_srs.js'),
   require('./frontend/test_dictation.js'),
+  require('./frontend/test_ai_chat.js'),
   require('./frontend/test_store.js'),
   require('./architecture/test_structure.js')
 ];

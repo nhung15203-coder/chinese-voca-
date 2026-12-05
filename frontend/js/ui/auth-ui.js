@@ -19,6 +19,7 @@
     flashcard: 'Học Flashcard 3D',
     quiz: 'Kiểm tra Pinyin & Chữ Hán',
     dictation: 'Nghe chép & Luyện nói',
+    'ai-chat': 'Giao tiếp với AI (AI 会话)',
     'review-notebook': 'Sổ tay từ cần ôn tập',
     review: 'Sổ tay từ cần ôn tập',
     'learned-content': 'Kho nội dung đã học',
@@ -318,6 +319,7 @@
       'viewFlashcard',
       'viewQuiz',
       'viewDictation',
+      'viewAiChat',
       'viewResult',
       'viewReviewNotebook',
       'viewLearnedContent',
@@ -349,6 +351,10 @@
       const dictEl = document.getElementById('viewDictation');
       if (dictEl) dictEl.classList.remove('hidden');
       R.initDictationView();
+    } else if (normalizedView === 'ai-chat') {
+      const aiEl = document.getElementById('viewAiChat');
+      if (aiEl) aiEl.classList.remove('hidden');
+      R.initAiChatView();
     } else if (normalizedView === 'flashcard') {
       document.getElementById('viewFlashcard').classList.remove('hidden');
     } else if (normalizedView === 'quiz') {
