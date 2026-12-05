@@ -24,6 +24,15 @@ function run() {
   const r3 = AiChatEngine.generateReply('', 'work', 0);
   assert.strictEqual(r3.matched, false);
   assert.ok(r3.reply.hanzi.length > 0);
+
+  // Hỏi đáp tự nhiên (thời gian, cảm ơn, hỏi cách học)
+  const rTime = AiChatEngine.generateReply('现在几点？', 'greeting', 0);
+  assert.strictEqual(rTime.matched, true);
+  assert.ok(rTime.reply.hanzi.includes('点'));
+
+  const rThanks = AiChatEngine.generateReply('谢谢', 'restaurant', 0);
+  assert.strictEqual(rThanks.matched, true);
+  assert.ok(rThanks.reply.hanzi.includes('不客气'));
 }
 
 module.exports = {
