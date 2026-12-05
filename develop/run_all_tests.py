@@ -76,6 +76,34 @@ def _run_python_architecture_checks() -> bool:
             print(f"[FAIL] Thiếu file tham chiếu trong {rel_html}:", ", ".join(missing))
             return False
     print("[PASS] Toàn bộ tham chiếu script/stylesheet đều hợp lệ")
+
+    # Kiểm tra nhanh lỗi nháy đơn chưa escape trong thuộc tính JS (tránh SyntaxError khi thiếu Node.js)
+    quote_errors = []
+    for js_file in (ROOT_DIR / "frontend" / "js").rglob("*.js"):
+        if "vendor" in js_file.parts:
+            continue
+        for lineno, line in enumerate(js_file.read_text(encoding="utf-8").splitlines(), 1):
+            s = line.strip()
+            for key in ("pinyin:", "meaning:", "hanzi:", "tip:", "title:"):
+                if s.startswith(key):
+                    val = s[len(key):].strip()
+                    if val.startswith("'"):
+                        inner = val[1:]
+                        idx = 0
+                        while idx < len(inner):
+                            if inner[idx] == "\\":
+                                idx += 2
+                                continue
+                            if inner[idx] == "'":
+                                break
+                            idx += 1
+                        rest = inner[idx + 1:].strip()
+                        if rest and rest not in (",", ""):
+                            quote_errors.append(f"{js_file.relative_to(ROOT_DIR)}:{lineno}")
+    if quote_errors:
+        print("[FAIL] Phát hiện chuỗi JS chưa escape dấu nháy đơn:", ", ".join(quote_errors))
+        return False
+    print("[PASS] Kiểm tra cú pháp chuỗi JS hợp lệ")
     return True
 
 

@@ -1,5 +1,5 @@
 {
-  "version": "5.1.0",
+  "version": "5.1.1",
   "releasedAt": "2026-12-05",
-  "notes": "Mở rộng 18 chủ đề Giao tiếp AI và 1.741 từ vựng HSK 1-6 (HSK 5: 300 từ, HSK 6: 300 từ)"
+  "notes": "Sửa lỗi cú pháp trong ai-chat-engine.js giúp Giao tiếp AI phản hồi tức thì"
 }

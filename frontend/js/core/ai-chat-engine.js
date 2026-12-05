@@ -560,7 +560,7 @@
       aiName: 'Biên tập viên Vi (薇编辑)',
       opening: {
         hanzi: '如今数字阅读越来越普及，但不少人依然偏爱纸质书。你平时习惯用哪种方式阅读？',
-        pinyin: 'Rújīn shùzì yuèdú yuèláiyuè pǔjí, dàn bùshǎo rén yīrán piān'ài zhǐzhìshū. Nǐ píngshí xíguàn yòng nǎ zhǒng fāngshì yuèdú?',
+        pinyin: 'Rújīn shùzì yuèdú yuèláiyuè pǔjí, dàn bùshǎo rén yīrán piān\'ài zhǐzhìshū. Nǐ píngshí xíguàn yòng nǎ zhǒng fāngshì yuèdú?',
         meaning: 'Ngày nay đọc sách điện tử ngày càng phổ biến, nhưng không ít người vẫn thích sách giấy. Bình thường bạn quen đọc theo cách nào?'
       },
       suggestions: [
