@@ -246,6 +246,204 @@
           tip: 'Từ vựng HSK 4: 态度积极 (thái độ tích cực), 合理安排 (sắp xếp hợp lý).'
         }
       ]
+    },
+    {
+      id: 'health',
+      title: 'Sức khỏe & Y tế',
+      level: 'HSK 4',
+      aiName: 'Bác sĩ Trần (陈医生)',
+      opening: {
+        hanzi: '你好，请坐！今天哪里不舒服？这种症状持续几天了？',
+        pinyin: 'Nǐ hǎo, qǐng zuò! Jīntiān nǎlǐ bù shūfu? Zhè zhǒng zhèngzhuàng chíxù jǐ tiān le?',
+        meaning: 'Chào bạn, mời ngồi! Hôm nay bạn thấy khó chịu ở đâu? Triệu chứng này kéo dài mấy ngày rồi?'
+      },
+      suggestions: [
+        { hanzi: '我有点儿发烧，喉咙也很疼。', pinyin: 'Wǒ yǒudiǎnr fāshāo, hóulóng yě hěn téng.', meaning: 'Tôi hơi bị sốt, cổ họng cũng rất đau.' },
+        { hanzi: '请问需要吃什么药，注意些什么？', pinyin: 'Qǐngwèn xūyào chī shénme yào, zhùyì xiē shénme?', meaning: 'Xin hỏi cần uống thuốc gì và chú ý những gì ạ?' },
+        { hanzi: '我会按时吃药，多喝水休息的。', pinyin: 'Wǒ huì ànshí chīyào, duō hē shuǐ xiūxi de.', meaning: 'Tôi sẽ uống thuốc đúng giờ, uống nhiều nước và nghỉ ngơi.' }
+      ],
+      turns: [
+        {
+          keywords: ['发烧', '头疼', '感冒', '咳嗽', '疼', '舒服', 'fashao', 'ganmao'],
+          reply: {
+            hanzi: '别太担心，只是普通感冒。按时吃药、多喝温水，保证充足的睡眠很快就会好。',
+            pinyin: 'Bié tài dānxīn, zhǐshì pǔtōng gǎnmào. Ànshí chīyào, duō hē wēnshuǐ, bǎozhèng chōngzú de shuìmián hěn kuài jiù huì hǎo.',
+            meaning: 'Đừng quá lo lắng, chỉ là cảm lạnh thông thường thôi. Uống thuốc đúng giờ, uống nhiều nước ấm và ngủ đủ giấc sẽ nhanh khỏi.'
+          },
+          tip: 'Từ vựng HSK 4: 症状 (triệu chứng), 充足的睡眠 (giấc ngủ đầy đủ), 按时 (đúng giờ).'
+        },
+        {
+          keywords: ['药', '休息', '注意', '锻炼', '健康', 'yao', 'xiuxi'],
+          reply: {
+            hanzi: '每天坚持适量锻炼，饮食均衡，免疫力自然就会提高。祝你早日康复！',
+            pinyin: 'Měitiān jiānchí shìliàng duànliàn, yǐnshí jūnhéng, miǎnyìlì zìrán jiù huì tígāo. Zhù nǐ zǎorì kāngfù!',
+            meaning: 'Mỗi ngày kiên trì tập luyện vừa sức, ăn uống cân bằng, sức đề kháng tự nhiên sẽ nâng cao. Chúc bạn sớm bình phục!'
+          },
+          tip: 'Mẫu câu chúc: 祝你早日康复！(Chúc bạn sớm bình phục!)'
+        }
+      ]
+    },
+    {
+      id: 'culture',
+      title: 'Văn hóa & Lễ hội',
+      level: 'HSK 5',
+      aiName: 'Cô Lâm (林老师)',
+      opening: {
+        hanzi: '中国和越南都有丰富的传统文化。你最感兴趣的是哪个传统节日或习俗？',
+        pinyin: 'Zhōngguó hé Yuènán dōu yǒu fēngfù de chuántǒng wénhuà. Nǐ zuì gǎn xìngqù de shì nǎge chuántǒng jiérì huò xísú?',
+        meaning: 'Trung Quốc và Việt Nam đều có nền văn hóa truyền thống phong phú. Bạn hứng thú nhất với ngày lễ hoặc phong tục truyền thống nào?'
+      },
+      suggestions: [
+        { hanzi: '我对春节和中秋节的传统习俗最感兴趣。', pinyin: 'Wǒ duì Chūnjié hé Zhōngqiūjié de chuántǒng xísú zuì gǎn xìngqù.', meaning: 'Tôi hứng thú nhất với phong tục truyền thống dịp Tết Nguyên Đán và Trung Thu.' },
+        { hanzi: '书法和京剧体现了深厚的东方美学。', pinyin: 'Shūfǎ hé Jīngjù tǐxiàn le shēnhòu de Dōngfāng měixué.', meaning: 'Thư pháp và Kinh kịch thể hiện mỹ học phương Đông sâu sắc.' },
+        { hanzi: '文化交流能够增进两国人民的理解。', pinyin: 'Wénhuà jiāoliú nénggòu zēngjìn liǎng guó rénmín de lǐjiě.', meaning: 'Giao lưu văn hóa có thể tăng cường sự thấu hiểu giữa nhân dân hai nước.' }
+      ],
+      turns: [
+        {
+          keywords: ['春节', '中秋', '端午', '习俗', '节日', '书法', '京剧', '茶', 'chunjie', 'wenhua'],
+          reply: {
+            hanzi: '说得真有道理！传统节日不仅象征着团圆，更承载着代代相传的文化记忆。',
+            pinyin: 'Shuō de zhēn yǒu dàolǐ! Chuántǒng jiérì bùjǐn xiàngzhēngzhe tuányuán, gèng chéngzàizhe dàidài xiāngchuán de wénhuà jìyì.',
+            meaning: 'Nói có lý thật đấy! Ngày lễ truyền thống không chỉ tượng trưng cho sự đoàn viên, mà còn lưu giữ ký ức văn hóa truyền từ đời này sang đời khác.'
+          },
+          tip: 'Từ vựng HSK 5: 象征 (tượng trưng), 承载 (gánh vác/lưu giữ), 代代相传 (truyền từ đời này sang đời khác).'
+        },
+        {
+          keywords: ['交流', '理解', '影响', '保护', '继承', '发展', 'jiaoliu'],
+          reply: {
+            hanzi: '在现代社会中，如何在创新中传承传统文化，是一个非常值得探讨的话题。',
+            pinyin: 'Zài xiàndài shèhuì zhōng, rúhé zài chuàngxīn zhōng chuánchéng chuántǒng wénhuà, shì yígè fēicháng zhídé tàntǎo de huàtí.',
+            meaning: 'Trong xã hội hiện đại, làm thế nào để kế thừa văn hóa truyền thống trong sự đổi mới là một chủ đề rất đáng thảo luận.'
+          },
+          tip: 'Cụm từ HSK 5: 值得探讨 (đáng thảo luận), 传承 (kế thừa và phát huy).'
+        }
+      ]
+    },
+    {
+      id: 'tech',
+      title: 'Công nghệ & AI',
+      level: 'HSK 5',
+      aiName: 'Kỹ sư Minh (明工程师)',
+      opening: {
+        hanzi: '人工智能和移动支付正在深刻改变我们的生活。你平时常用哪些智能工具？',
+        pinyin: 'Réngōng zhìnéng hé yídòng zhīfù zhèngzài shēnkè gǎibiàn wǒmen de shēnghuó. Nǐ píngshí cháng yòng nǎxiē zhìnéng gōngjù?',
+        meaning: 'Trí tuệ nhân tạo và thanh toán di động đang thay đổi sâu sắc cuộc sống của chúng ta. Bình thường bạn hay dùng công cụ thông minh nào?'
+      },
+      suggestions: [
+        { hanzi: '我经常用语音识别软件练习中文发音。', pinyin: 'Wǒ jīngcháng yòng yǔyīn shíbié ruǎnjiàn liànxí Zhōngwén fāyīn.', meaning: 'Tôi thường dùng phần mềm nhận diện giọng nói để luyện phát âm tiếng Trung.' },
+        { hanzi: '数字技术提高了学习效率，但也需要合理使用。', pinyin: 'Shùzì jìshù tígāo le xuéxí xiàolǜ, dàn yě xūyào hélǐ shǐyòng.', meaning: 'Công nghệ số nâng cao hiệu suất học tập, nhưng cũng cần sử dụng hợp lý.' },
+        { hanzi: '未来人工智能会取代人类教师吗？', pinyin: 'Wèilái réngōng zhìnéng huì qǔdài rénlèi jiàoshī ma?', meaning: 'Trong tương lai trí tuệ nhân tạo có thay thế giáo viên con người không?' }
+      ],
+      turns: [
+        {
+          keywords: ['人工智能', '软件', '语音', '效率', '手机', '网络', 'ai', 'jishu'],
+          reply: {
+            hanzi: '确实如此！科技只是辅助手段，真正决定学习成果的还是人的主动思考与坚持。',
+            pinyin: 'Quèshí rúcǐ! Kējì zhǐshì fǔzhù shǒuduàn, zhēnzhèng juédìng xuéxí chéngguǒ de háishi rén de zhǔdòng sīkǎo yǔ jiānchí.',
+            meaning: 'Quả thực như vậy! Công nghệ chỉ là phương tiện hỗ trợ, điều thực sự quyết định thành quả học tập vẫn là tư duy chủ động và sự kiên trì của con người.'
+          },
+          tip: 'Từ vựng HSK 5: 辅助手段 (phương tiện hỗ trợ), 主动思考 (tư duy chủ động).'
+        },
+        {
+          keywords: ['取代', '未来', '隐私', '安全', '信息', '影响', 'qudai', 'weilai'],
+          reply: {
+            hanzi: 'AI不会完全取代人类，但它会赋能各行各业，让有准备的人发挥出更大的创造力。',
+            pinyin: 'AI búhuì wánquán qǔdài rénlèi, dàn tā huì fùnéng gèháng gèyè, ràng yǒu zhǔnbèi de rén fāhuī chū gèng dà de chuàngzàolì.',
+            meaning: 'AI sẽ không thay thế hoàn toàn con người, nhưng nó sẽ trao quyền cho mọi ngành nghề, giúp người có sự chuẩn bị phát huy sức sáng tạo lớn hơn.'
+          },
+          tip: 'Từ vựng HSK 5–6: 赋能 (trao quyền/nâng tầm), 各行各业 (mọi ngành nghề), 创造力 (sức sáng tạo).'
+        }
+      ]
+    },
+    {
+      id: 'economy',
+      title: 'Kinh tế & Thương mại',
+      level: 'HSK 5–6',
+      aiName: 'Giám đốc Châu (周总监)',
+      opening: {
+        hanzi: '随着跨境电商的蓬勃发展，中越贸易合作迎来了前所未有的机遇。你怎么看这一趋势？',
+        pinyin: 'Suízhe kuàjìng diànshāng de péngbó fāzhǎn, Zhōng-Yuè màoyì hézuò yínglái le qiánsuǒwèiyǒu de jīyù. Nǐ zěnme kàn zhè yì qūshì?',
+        meaning: 'Cùng với sự phát triển mạnh mẽ của thương mại điện tử xuyên biên giới, hợp tác thương mại Trung-Việt đang đón nhận cơ hội chưa từng có. Bạn nhìn nhận xu hướng này thế nào?'
+      },
+      suggestions: [
+        { hanzi: '这为中小企业拓展国际市场提供了便利。', pinyin: 'Zhè wèi zhōng-xiǎo qǐyè tuòzhǎn guójì shìchǎng tígōng le biànlì.', meaning: 'Điều này mang lại thuận lợi cho doanh nghiệp vừa và nhỏ mở rộng thị trường quốc tế.' },
+        { hanzi: '品牌质量和售后服务才是核心竞争力。', pinyin: 'Pǐnpái zhìliàng hé shòuhòu fúwù cái shì héxīn jìngzhēnglì.', meaning: 'Chất lượng thương hiệu và dịch vụ hậu mãi mới là năng lực cạnh tranh cốt lõi.' },
+        { hanzi: '精通中文在跨国商务谈判中非常有优势。', pinyin: 'Jīngtōng Zhōngwén zài kuàguó shāngwù tánpàn zhōng fēicháng yǒu yōushì.', meaning: 'Thành thạo tiếng Trung rất có lợi thế trong đàm phán thương mại xuyên quốc gia.' }
+      ],
+      turns: [
+        {
+          keywords: ['企业', '市场', '品牌', '竞争', '贸易', '合作', '发展', 'shichang', 'pinpai'],
+          reply: {
+            hanzi: '你的见解非常深刻！在激烈的市场竞争中，企业必须注重创新研发与可持续发展。',
+            pinyin: 'Nǐ de jiànjiě fēicháng shēnkè! Zài jīliè de shìchǎng jìngzhēng zhōng, qǐyè bìxū zhùzhòng chuàngxīn yánfā yǔ kě chíxù fāzhǎn.',
+            meaning: 'Nhận định của bạn vô cùng sâu sắc! Trong cạnh tranh thị trường khốc liệt, doanh nghiệp phải chú trọng đổi mới R&D và phát triển bền vững.'
+          },
+          tip: 'Thành ngữ & từ HSK 6: 前所未有 (chưa từng có), 核心竞争力 (năng lực cạnh tranh cốt lõi), 见解深刻 (nhận định sâu sắc).'
+        },
+        {
+          keywords: ['谈判', '中文', '消费', '投资', '风险', '经济', 'tanpan', 'jingji'],
+          reply: {
+            hanzi: '语言是商业合作的桥梁，掌握双语表达能帮你准确把握合作方的真实诉求。',
+            pinyin: 'Yǔyán shì shāngyè hézuò de qiáoliáng, zhǎngwò shuāngyǔ biǎodá néng bāng nǐ zhǔnquè bǎwò hézuòfāng de zhēnshí sùqiú.',
+            meaning: 'Ngôn ngữ là cầu nối hợp tác thương mại, nắm vững diễn đạt song ngữ giúp bạn nắm bắt chính xác nhu cầu thực sự của đối tác.'
+          },
+          tip: 'Từ vựng HSK 6: 诉求 (nhu cầu/nguyện vọng), 桥梁 (cầu nối), 把握 (nắm bắt).'
+        }
+      ]
+    },
+    {
+      id: 'environment',
+      title: 'Môi trường & Bền vững',
+      level: 'HSK 6',
+      aiName: 'Chuyên gia Hà (何专家)',
+      opening: {
+        hanzi: '面对全球气候变化与环境污染的挑战，个人和企业应当采取哪些切实可行的措施？',
+        pinyin: 'Miànduì quánqiú qìhòu biànhuà yǔ huánjìng wūrǎn de tiǎozhàn, gèrén hé qǐyè yīngdāng cǎiqǔ nǎxiē qièshí kěxíng de cuòshī?',
+        meaning: 'Đối mặt với thách thức biến đổi khí hậu toàn cầu và ô nhiễm môi trường, cá nhân và doanh nghiệp nên áp dụng những biện pháp thiết thực khả thi nào?'
+      },
+      suggestions: [
+        { hanzi: '应当倡导绿色出行，减少一次性塑料制品的使用。', pinyin: 'Yīngdāng chàngdǎo lǜsè chūxíng, jiǎnshǎo yícìxìng sùliào zhìpǐn de shǐyòng.', meaning: 'Nên đề xướng di chuyển xanh, giảm sử dụng đồ nhựa dùng một lần.' },
+        { hanzi: '发展清洁能源是实现低碳转型的必由之路。', pinyin: 'Fāzhǎn qīngjié néngyuán shì shíxiàn dītàn zhuǎnxíng de bìyóuzhīlù.', meaning: 'Phát triển năng lượng sạch là con đường tất yếu để thực hiện chuyển đổi carbon thấp.' },
+        { hanzi: '保护生态环境需要全社会达成共识并付诸行动。', pinyin: 'Bǎohù shēngtài huánjìng xūyào quán shèhuì dáchéng gòngshí bìng fùzhū xíngdòng.', meaning: 'Bảo vệ môi trường sinh thái cần toàn xã hội đạt được đồng thuận và bắt tay hành động.' }
+      ],
+      turns: [
+        {
+          keywords: ['塑料', '能源', '气候', '环保', '绿色', '生态', '低碳', '污染', 'huanbao'],
+          reply: {
+            hanzi: '非常赞同！环保不仅是一项政策议题，更应该融入我们日常生活的点点滴滴。',
+            pinyin: 'Fēicháng zàntóng! Huánbǎo bùjǐn shì yí xiàng zhèngcè yìtí, gèng yīnggāi róngrù wǒmen rìcháng shēnghuó de diǎndiǎndīdī.',
+            meaning: 'Hoàn toàn tán thành! Bảo vệ môi trường không chỉ là một nghị trình chính sách, mà còn phải hòa nhập vào từng chi tiết nhỏ trong đời sống hằng ngày.'
+          },
+          tip: 'Thành ngữ HSK 6: 切实可行 (thiết thực khả thi), 必由之路 (con đường tất yếu), 付诸行动 (biến thành hành động).'
+        }
+      ]
+    },
+    {
+      id: 'philosophy',
+      title: 'Tranh luận & Triết lý sống',
+      level: 'HSK 6',
+      aiName: 'Giáo sư Tống (宋教授)',
+      opening: {
+        hanzi: '在快节奏的现代社会里，有人追求效率与成功，也有人向往从容与内心的平静。你如何看待这两者的平衡？',
+        pinyin: 'Zài kuài jiézòu de xiàndài shèhuì lǐ, yǒurén zhuīqiú xiàolǜ yǔ chénggōng, yě yǒurén xiàngwǎng cóngróng yǔ nèixīn de píngjìng. Nǐ rúhé kàndài zhè liǎngzhě de pínghéng?',
+        meaning: 'Trong xã hội hiện đại nhịp độ nhanh, có người theo đuổi hiệu suất và thành công, cũng có người hướng tới sự ung dung và bình yên nội tâm. Bạn nhìn nhận sự cân bằng giữa hai điều này thế nào?'
+      },
+      suggestions: [
+        { hanzi: '我认为效率与平静并不矛盾，关键在于明确人生的优先级。', pinyin: 'Wǒ rènwéi xiàolǜ yǔ píngjìng bìng bù máodùn, guānjiàn zàiyú míngquè rénshēng de yōuxiānjí.', meaning: 'Tôi cho rằng hiệu suất và bình yên không hề mâu thuẫn, mấu chốt là xác định rõ thứ tự ưu tiên của cuộc đời.' },
+        { hanzi: '厚积薄发，才能在关键时刻从容应对挑战。', pinyin: 'Hòujī bófā, cáinéng zài guānjiàn shíkè cóngróng yìngduì tiǎozhàn.', meaning: 'Tích lũy dày dặn mới có thể ung dung ứng phó thử thách vào thời khắc then chốt.' },
+        { hanzi: '保持终身学习的态度，本身就是一种智慧。', pinyin: 'Bǎochí zhōngshēng xuéxí de tàidù, běnshēn jiùshì yì zhǒng zhìhuì.', meaning: 'Duy trì thái độ học tập suốt đời, bản thân nó đã là một loại trí tuệ.' }
+      ],
+      turns: [
+        {
+          keywords: ['平衡', '矛盾', '效率', '平静', '学习', '成功', '智慧', '心态', 'rensheng'],
+          reply: {
+            hanzi: '妙语连珠！正所谓“宁静致远”，只有内心从容笃定，才能在漫长的人生道路上走得更稳、更远。',
+            pinyin: 'Miàoyǔ liánzhū! Zhèng suǒwèi “níngjìng zhìyuǎn”, zhǐyǒu nèixīn cóngróng dǔdìng, cáinéng zài màncháng de rénshēng dàolù shàng zǒu de gèng wěn, gèng yuǎn.',
+            meaning: 'Lời hay ý đẹp! Đúng như câu "Tĩnh lặng để đi xa", chỉ khi nội tâm ung dung vững vàng mới có thể bước đi vững chãi và xa hơn trên đường đời dài rộng.'
+          },
+          tip: 'Thành ngữ HSK 6: 厚积薄发 (tích lũy dày dặn để bứt phá), 宁静致远 (tĩnh tâm để vươn xa), 妙语连珠 (lời nói uyên bác).'
+        }
+      ]
     }
   ];
 
@@ -255,7 +453,9 @@
       ...(vd.HSK1 || []),
       ...(vd.HSK2 || []),
       ...(vd.HSK3 || []),
-      ...(vd.HSK4 || [])
+      ...(vd.HSK4 || []),
+      ...(vd.HSK5 || []),
+      ...(vd.HSK6 || [])
     ];
   }
 

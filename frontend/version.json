@@ -1,5 +1,5 @@
 {
-  "version": "4.2.1",
+  "version": "5.0.0",
   "releasedAt": "2026-12-05",
-  "notes": "Nâng cấp AI Giao tiếp: hỗ trợ tra từ vựng HSK 1-4 và trả lời câu hỏi tự nhiên"
+  "notes": "Giọng đọc trong trẻo tự nhiên, 12 chủ đề Giao tiếp AI đến HSK 6, và bộ từ vựng HSK 1-6 (1.541 từ)"
 }

@@ -298,6 +298,42 @@
       pinyin: 'lǚ xíng bù jǐn néng kāi kuò wǒ men de shì yě , gèng néng ràng wǒ men tǐ yàn bù tóng dì yù de wén huà mèi lì yǔ fēng tǔ rén qíng .',
       meaning: 'Du lịch không những có thể mở rộng tầm nhìn của chúng ta, mà còn giúp chúng ta trải nghiệm sức hút văn hóa và phong tục tập quán của các vùng miền khác nhau.',
       hint: 'Cấu trúc 不仅...更... (Không những... mà còn...).'
+    },
+    {
+      id: 'dict_h5_01',
+      level: 'HSK 5',
+      topic: 'school',
+      hanzi: '学习外语不仅需要积累词汇，更要在实际语境中反复运用。',
+      pinyin: 'xué xí wài yǔ bù jǐn xū yào jī lěi cí huì , gèng yào zài shí jì yǔ jìng zhōng fǎn fù yùn yòng .',
+      meaning: 'Học ngoại ngữ không chỉ cần tích lũy từ vựng, mà còn phải vận dụng lặp đi lặp lại trong ngữ cảnh thực tế.',
+      hint: 'HSK 5: 积累词汇 (tích lũy từ vựng), 实际语境 (ngữ cảnh thực tế).'
+    },
+    {
+      id: 'dict_h5_02',
+      level: 'HSK 5',
+      topic: 'work',
+      hanzi: '面对激烈的市场竞争，团队合作与创新精神显得尤为重要。',
+      pinyin: 'miàn duì jī liè de shì chǎng jìng zhēng , tuán duì hé zuò yǔ chuàng xīn jīng shén xiǎn de yóu wéi zhòng yào .',
+      meaning: 'Đối mặt với sự cạnh tranh thị trường khốc liệt, tinh thần hợp tác nhóm và đổi mới sáng tạo trở nên đặc biệt quan trọng.',
+      hint: 'HSK 5: 尤为重要 (đặc biệt quan trọng).'
+    },
+    {
+      id: 'dict_h6_01',
+      level: 'HSK 6',
+      topic: 'work',
+      hanzi: '唯有保持终身学习的态度，才能在日新月异的时代中立于不败之地。',
+      pinyin: 'wéi yǒu bǎo chí zhōng shēng xué xí de tài dù , cái néng zài rì xīn yuè yì de shí dài zhōng lì yú bú bài zhī dì .',
+      meaning: 'Chỉ có duy trì thái độ học tập suốt đời mới có thể đứng vững trong thời đại đổi mới từng ngày.',
+      hint: 'Thành ngữ HSK 6: 日新月异 (đổi mới từng ngày), 立于不败之地 (đứng ở thế bất bại).'
+    },
+    {
+      id: 'dict_h6_02',
+      level: 'HSK 6',
+      topic: 'daily',
+      hanzi: '保护生态环境与推动绿色发展，需要全社会达成共识并付诸实践。',
+      pinyin: 'bǎo hù shēng tài huán jìng yǔ tuī dòng lǜ sè fā zhǎn , xū yào quán shè huì dá chéng gòng shí bìng fù zhū shí jiàn .',
+      meaning: 'Bảo vệ môi trường sinh thái và thúc đẩy phát triển xanh đòi hỏi toàn xã hội đạt được đồng thuận và đưa vào thực tiễn.',
+      hint: 'HSK 6: 达成共识 (đạt đồng thuận), 付诸实践 (đưa vào thực tiễn).'
     }
   ];
 

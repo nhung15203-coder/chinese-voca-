@@ -20,9 +20,10 @@ function run() {
   setupMockEnv();
   const DataStore = require(path.resolve(__dirname, '../../frontend/js/store/data-store.js'));
 
-  assert.strictEqual(DataStore.DEFAULT_SAMPLE_WORDS.length, 1141, 'Phải có đúng 1141 từ HSK 3.0 (Cấp 1-4)');
-  assert.ok(DataStore.getVocabularySets().length >= 5, 'Phải có ít nhất 5 bộ từ mặc định (HSK1-4 & Tổng hợp)');
-  assert.strictEqual(DataStore.getVocabularySetById('set_hsk4').words.length, 340, 'HSK 4 chuẩn 3.0 phải có 340 từ');
+  assert.strictEqual(DataStore.DEFAULT_SAMPLE_WORDS.length, 1541, 'Phải có đúng 1541 từ HSK 1-6');
+  assert.ok(DataStore.getVocabularySets().length >= 7, 'Phải có ít nhất 7 bộ từ mặc định (HSK 1-6 & Tổng hợp)');
+  assert.strictEqual(DataStore.getVocabularySetById('set_hsk5').words.length, 200, 'HSK 5 phải có 200 từ');
+  assert.strictEqual(DataStore.getVocabularySetById('set_hsk6').words.length, 200, 'HSK 6 phải có 200 từ');
 
   // CRUD Bộ từ & Từ vựng
   const newSet = DataStore.createVocabularySet('Bộ Test', 'Mô tả test');

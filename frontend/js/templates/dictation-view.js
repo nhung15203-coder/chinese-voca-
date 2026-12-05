@@ -56,11 +56,13 @@
 
             <div class="grid grid-cols-2 gap-2">
               <select id="dictFilterLevel" onchange="App.handleDictationFilterChange()" class="w-full bg-slate-50 border border-slate-200 text-slate-800 font-bold text-xs rounded-xl px-2.5 py-2 focus:ring-2 focus:ring-amber-400">
-                <option value="Tất cả">HSK 1 - 4</option>
+                <option value="Tất cả">HSK 1 - 6</option>
                 <option value="HSK 1">HSK 1</option>
                 <option value="HSK 2">HSK 2</option>
                 <option value="HSK 3">HSK 3</option>
                 <option value="HSK 4">HSK 4</option>
+                <option value="HSK 5">HSK 5</option>
+                <option value="HSK 6">HSK 6</option>
               </select>
               <select id="dictFilterTopic" onchange="App.handleDictationFilterChange()" class="w-full bg-slate-50 border border-slate-200 text-slate-800 font-bold text-xs rounded-xl px-2.5 py-2 focus:ring-2 focus:ring-amber-400">
                 <option value="all">Tất cả chủ đề</option>
