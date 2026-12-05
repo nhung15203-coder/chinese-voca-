@@ -42,11 +42,13 @@
         ],
         HSK5: [
           ...require('../data/hsk5.js'),
-          ...require('../data/hsk5_part2.js')
+          ...require('../data/hsk5_part2.js'),
+          ...require('../data/hsk5_part3.js')
         ],
         HSK6: [
           ...require('../data/hsk6.js'),
-          ...require('../data/hsk6_part2.js')
+          ...require('../data/hsk6_part2.js'),
+          ...require('../data/hsk6_part3.js')
         ]
       };
     }

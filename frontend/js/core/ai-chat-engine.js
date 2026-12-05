@@ -444,6 +444,166 @@
           tip: 'Thành ngữ HSK 6: 厚积薄发 (tích lũy dày dặn để bứt phá), 宁静致远 (tĩnh tâm để vươn xa), 妙语连珠 (lời nói uyên bác).'
         }
       ]
+    },
+    {
+      id: 'weather_seasons',
+      title: 'Thời tiết & Bốn mùa',
+      level: 'HSK 1–2',
+      aiName: 'Tiểu Tinh (小晴)',
+      opening: {
+        hanzi: '今天的阳光真好！你最喜欢春天、夏天、秋天还是冬天？',
+        pinyin: 'Jīntiān de yángguāng zhēn hǎo! Nǐ zuì xǐhuan chūntiān, xiàtiān, qiūtiān háishi dōngtiān?',
+        meaning: 'Ánh nắng hôm nay đẹp thật! Bạn thích nhất mùa xuân, mùa hạ, mùa thu hay mùa đông?'
+      },
+      suggestions: [
+        { hanzi: '我最喜欢秋天，因为天气很凉快。', pinyin: 'Wǒ zuì xǐhuan qiūtiān, yīnwèi tiānqì hěn liángkuai.', meaning: 'Mình thích nhất mùa thu, vì thời tiết rất mát mẻ.' },
+        { hanzi: '明天可能会下雨，记得带雨伞。', pinyin: 'Míngtiān kěnéng huì xiàyǔ, jìde dài yǔsǎn.', meaning: 'Ngày mai có thể sẽ mưa, nhớ mang theo ô nhé.' },
+        { hanzi: '冬天的早上有点冷，适合喝热茶。', pinyin: 'Dōngtiān de zǎoshang yǒudiǎn lěng, shìhé hē rèchá.', meaning: 'Buổi sáng mùa đông hơi lạnh, thích hợp uống trà nóng.' }
+      ],
+      turns: [
+        {
+          keywords: ['春天', '夏天', '秋天', '冬天', '凉快', '暖和', '冷', '热', 'qiutian', 'chuntian'],
+          reply: {
+            hanzi: '我也喜欢凉爽的秋天！周末我们可以去公园散步赏花。',
+            pinyin: 'Wǒ yě xǐhuan liángshuǎng de qiūtiān! Zhōumò wǒmen kěyǐ qù gōngyuán sànbù shǎnghuā.',
+            meaning: 'Mình cũng thích mùa thu mát mẻ! Cuối tuần chúng ta có thể đi dạo ngắm hoa ở công viên.'
+          },
+          tip: 'Từ vựng: 凉快 (mát mẻ), 暖和 (ấm áp), 刮风 (gió thổi), 下雪 (tuyết rơi).'
+        }
+      ]
+    },
+    {
+      id: 'hobbies_sports',
+      title: 'Sở thích & Thể thao',
+      level: 'HSK 2–3',
+      aiName: 'Tiểu Vũ (小宇)',
+      opening: {
+        hanzi: '下课以后我经常去操场跑步。你平时有什么运动或兴趣爱好？',
+        pinyin: 'Xiàkè yǐhòu wǒ jīngcháng qù cāochǎng pǎobù. Nǐ píngshí yǒu shénme yùndòng huò xìngqù àihào?',
+        meaning: 'Sau giờ học mình thường ra sân vận động chạy bộ. Bình thường bạn có môn thể thao hay sở thích nào không?'
+      },
+      suggestions: [
+        { hanzi: '我喜欢打羽毛球和游泳。', pinyin: 'Wǒ xǐhuan dǎ yǔmáoqiú hé yóuyǒng.', meaning: 'Mình thích đánh cầu lông và bơi lội.' },
+        { hanzi: '每天锻炼半小时对身体很有好处。', pinyin: 'Měitiān duànliàn bàn xiǎoshí duì shēntǐ hěn yǒu hǎochu.', meaning: 'Mỗi ngày tập luyện nửa tiếng rất có lợi cho sức khỏe.' },
+        { hanzi: '周末我们一起去爬山吧！', pinyin: 'Zhōumò wǒmen yìqǐ qù páshān ba!', meaning: 'Cuối tuần chúng ta cùng đi leo núi nhé!' }
+      ],
+      turns: [
+        {
+          keywords: ['游泳', '跑步', '球', '爬山', '锻炼', '音乐', '看书', 'youyong', 'paobu'],
+          reply: {
+            hanzi: '太棒了！运动不仅能强身健体，还能让我们保持充沛的精力去学习。',
+            pinyin: 'Tài bàng le! Yùndòng bùjǐn néng qiángshēn jiàntǐ, hái néng ràng wǒmen bǎochí chōngpèi de jīnglì qù xuéxí.',
+            meaning: 'Tuyệt quá! Vận động không những giúp khỏe mạnh cơ thể mà còn giúp chúng ta giữ tinh lực dồi dào để học tập.'
+          },
+          tip: 'Động từ thể thao: 打 (chơi dùng tay: 打篮球/羽毛球), 踢 (đá: 踢足球), 游泳 (bơi lội).'
+        }
+      ]
+    },
+    {
+      id: 'banking_post',
+      title: 'Ngân hàng & Bưu điện',
+      level: 'HSK 3–4',
+      aiName: 'Nhân viên Quầy (柜员)',
+      opening: {
+        hanzi: '您好，欢迎来到中国银行！请问您今天需要办理什么业务？',
+        pinyin: 'Nínhǎo, huānyíng láidào Zhōngguó Yínháng! Qǐngwèn nín jīntiān xūyào bànlǐ shénme yèwù?',
+        meaning: 'Xin chào, chào mừng đến Ngân hàng Trung Quốc! Xin hỏi hôm nay quý khách cần làm giao dịch gì ạ?'
+      },
+      suggestions: [
+        { hanzi: '您好，我想办一张新的银行卡。', pinyin: 'Nínhǎo, wǒ xiǎng bàn yì zhāng xīn de yínhángkǎ.', meaning: 'Xin chào, tôi muốn làm một chiếc thẻ ngân hàng mới.' },
+        { hanzi: '请问怎么把钱存进账户里？', pinyin: 'Qǐngwèn zěnme bǎ qián cúnjìn zhànghù lǐ?', meaning: 'Xin hỏi làm sao để gửi tiền vào tài khoản ạ?' },
+        { hanzi: '我想寄一个国际快递包裹。', pinyin: 'Wǒ xiǎng jì yígè guójì kuàidì bāoguǒ.', meaning: 'Tôi muốn gửi một bưu kiện chuyển phát nhanh quốc tế.' }
+      ],
+      turns: [
+        {
+          keywords: ['银行卡', '存钱', '取钱', '换钱', '寄', '包裹', '护照', 'yinhang', 'baoguo'],
+          reply: {
+            hanzi: '好的，请出示您的护照并填写这张登记表，我们马上为您办理！',
+            pinyin: 'Hǎo de, qǐng chūshì nín de hùzhào bìng tiánxiě zhè zhāng dēngjìbiǎo, wǒmen mǎshàng wèi nín bànlǐ!',
+            meaning: 'Vâng, xin vui lòng xuất trình hộ chiếu và điền vào phiếu đăng ký này, chúng tôi sẽ làm ngay cho quý khách!'
+          },
+          tip: 'Từ vựng HSK 3–4: 办理业务 (làm thủ tục giao dịch), 出示护照 (xuất trình hộ chiếu), 填写表格 (điền biểu mẫu).'
+        }
+      ]
+    },
+    {
+      id: 'housing_rent',
+      title: 'Thuê nhà & Đời sống',
+      level: 'HSK 4',
+      aiName: 'Cô Chủ nhà (房东阿姨)',
+      opening: {
+        hanzi: '小伙子，你来看房子吗？这套两居室交通很方便，附近就有地铁站。',
+        pinyin: 'Xiǎohuǒzi, nǐ lái kàn fángzi ma? Zhè tào liǎngjūshì jiāotōng hěn fāngbiàn, fùjìn jiù yǒu dìtiězhàn.',
+        meaning: 'Cháu trai, cháu đến xem nhà à? Căn hai phòng ngủ này giao thông rất tiện, ngay gần có ga tàu điện ngầm.'
+      },
+      suggestions: [
+        { hanzi: '房间很亮堂，请问每个月房租多少？', pinyin: 'Fángjiān hěn liàngtang, qǐngwèn měi ge yuè fángzū duōshao?', meaning: 'Phòng sáng sủa quá, xin hỏi tiền thuê nhà mỗi tháng bao nhiêu ạ?' },
+        { hanzi: '家电和家具都齐全吗？', pinyin: 'Jiādiàn hé jiājù dōu qíquán ma?', meaning: 'Đồ điện gia dụng và nội thất đều đầy đủ cả chứ ạ?' },
+        { hanzi: '如果租一年的话可以签正式合同吗？', pinyin: 'Rúguǒ zū yì nián dehuà kěyǐ qiān zhèngshì hétong ma?', meaning: 'Nếu thuê một năm thì có thể ký hợp đồng chính thức không ạ?' }
+      ],
+      turns: [
+        {
+          keywords: ['房租', '家具', '合同', '押金', '水电', '地铁', 'fangzu', 'hetong'],
+          reply: {
+            hanzi: '空调、冰箱、洗衣机一应俱全，房租合理，我们可以按规定签订正式租房合同！',
+            pinyin: 'Kōngtiáo, bīngxiāng, xǐyījī yìyīng-jùquán, fángzū hélǐ, wǒmen kěyǐ àn guīdìng qiāndìng zhèngshì zūfáng hétong!',
+            meaning: 'Điều hòa, tủ lạnh, máy giặt đầy đủ cả, tiền thuê hợp lý, chúng ta có thể ký hợp đồng thuê nhà chính thức theo quy định!'
+          },
+          tip: 'Thành ngữ HSK 4–5: 一应俱全 (đầy đủ mọi thứ cần thiết).'
+        }
+      ]
+    },
+    {
+      id: 'media_reading',
+      title: 'Sách báo & Truyền thông',
+      level: 'HSK 5',
+      aiName: 'Biên tập viên Vi (薇编辑)',
+      opening: {
+        hanzi: '如今数字阅读越来越普及，但不少人依然偏爱纸质书。你平时习惯用哪种方式阅读？',
+        pinyin: 'Rújīn shùzì yuèdú yuèláiyuè pǔjí, dàn bùshǎo rén yīrán piān'ài zhǐzhìshū. Nǐ píngshí xíguàn yòng nǎ zhǒng fāngshì yuèdú?',
+        meaning: 'Ngày nay đọc sách điện tử ngày càng phổ biến, nhưng không ít người vẫn thích sách giấy. Bình thường bạn quen đọc theo cách nào?'
+      },
+      suggestions: [
+        { hanzi: '纸质书更有质感，而电子书携带非常方便。', pinyin: 'Zhǐzhìshū gèng yǒu zhìgǎn, ér diànzǐshū xiédài fēicháng fāngbiàn.', meaning: 'Sách giấy có cảm giác chân thực hơn, còn sách điện tử thì mang theo rất tiện.' },
+        { hanzi: '阅读原版书籍能帮我迅速积累地道词汇。', pinyin: 'Yuèdú yuánbǎn shūjí néng bāng wǒ xùnsù jīlěi dìdào cíhuì.', meaning: 'Đọc sách nguyên bản giúp mình nhanh chóng tích lũy từ vựng chuẩn bản xứ.' }
+      ],
+      turns: [
+        {
+          keywords: ['纸质', '电子书', '阅读', '新闻', '媒体', '书籍', 'yuedu', 'shuji'],
+          reply: {
+            hanzi: '说得真好！无论载体怎么变化，“开卷有益”的本质永远不会改变。',
+            pinyin: 'Shuō de zhēn hǎo! Wúlùn zàitǐ zěnme biànhuà, “kāijuàn-yǒuyì” de běnzhì yǒngyuǎn búhuì gǎibiàn.',
+            meaning: 'Nói hay lắm! Dù hình thức mang tải có thay đổi thế nào, bản chất "mở sách ắt có ích" mãi mãi không thay đổi.'
+          },
+          tip: 'Từ vựng HSK 5–6: 普及 (phổ cập), 载体 (vật mang tải), 开卷有益 (mở sách ắt có ích).'
+        }
+      ]
+    },
+    {
+      id: 'history_heritage',
+      title: 'Lịch sử & Di sản',
+      level: 'HSK 6',
+      aiName: 'Nhà sử học Triệu (赵教授)',
+      opening: {
+        hanzi: '历史遗产是一座城市最宝贵的精神名片。你参观过哪些令你印象深刻的名胜古迹？',
+        pinyin: 'Lìshǐ yíchǎn shì yí zuò chéngshì zuì bǎoguì de jīngshén míngpiàn. Nǐ cānguānguò nǎxiē lìng nǐ yìnxiàng shēnkè de míngshèng-gǔjì?',
+        meaning: 'Di sản lịch sử là danh thiếp tinh thần quý giá nhất của một thành phố. Bạn từng tham quan những danh lam thắng cảnh nào để lại ấn tượng sâu sắc?'
+      },
+      suggestions: [
+        { hanzi: '北京故宫和河内文庙都蕴含着深厚的历史底蕴。', pinyin: 'Běijīng Gùgōng hé Hénèi Wénmiào dōu yùnhánzhe shēnhòu de lìshǐ dǐyùn.', meaning: 'Cố Cung Bắc Kinh và Văn Miếu Hà Nội đều ẩn chứa bề dày lịch sử sâu sắc.' },
+        { hanzi: '保护与传承文化遗产是我们这一代人的责任。', pinyin: 'Bǎohù yǔ chuánchéng wénhuà yíchǎn shì wǒmen zhè yídài rén de zérèn.', meaning: 'Bảo vệ và kế thừa di sản văn hóa là trách nhiệm của thế hệ chúng ta.' }
+      ],
+      turns: [
+        {
+          keywords: ['故宫', '长城', '文庙', '遗产', '历史', '传承', '保护', 'gugong', 'lishi'],
+          reply: {
+            hanzi: '正是如此！这些饱经沧桑的建筑凝聚着先人的智慧，让后人得以温故知新、启迪未来。',
+            pinyin: 'Zhèngshì rúcǐ! Zhèxiē bǎojīng-cāngsāng de jiànzhù níngjùzhe xiānrén de zhìhuì, ràng hòurén déyǐ wēngù-zhīxīn, qǐdí wèilái.',
+            meaning: 'Chính xác như vậy! Những công trình trải qua bao thăng trầm này kết tinh trí tuệ của người xưa, giúp thế hệ sau ôn cũ biết mới và khai sáng tương lai.'
+          },
+          tip: 'Thành ngữ HSK 6: 饱经沧桑 (trải qua nhiều thăng trầm), 凝聚 (kết tinh), 温故知新 (ôn cũ biết mới).'
+        }
+      ]
     }
   ];
 

@@ -7,7 +7,7 @@ const AiChatEngine = require(path.resolve(__dirname, '../../frontend/js/core/ai-
 
 function run() {
   const scenarios = AiChatEngine.getScenarios();
-  assert.strictEqual(scenarios.length, 12, 'Phải có đủ 12 chủ đề giao tiếp AI (HSK 1-6)');
+  assert.strictEqual(scenarios.length, 18, 'Phải có đủ 18 chủ đề giao tiếp AI (HSK 1-6)');
 
   const greeting = AiChatEngine.getScenarioById('greeting');
   assert.ok(greeting && greeting.opening && greeting.opening.hanzi);
