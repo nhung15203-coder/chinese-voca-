@@ -20,6 +20,7 @@
     quiz: 'Kiểm tra Pinyin & Chữ Hán',
     dictation: 'Nghe chép & Luyện nói',
     'ai-chat': 'Giao tiếp với AI (AI 会话)',
+    grammar: 'Thẻ học Ngữ pháp HSK 1–6',
     'review-notebook': 'Sổ tay từ cần ôn tập',
     review: 'Sổ tay từ cần ôn tập',
     'learned-content': 'Kho nội dung đã học',
@@ -320,6 +321,7 @@
       'viewQuiz',
       'viewDictation',
       'viewAiChat',
+      'viewGrammar',
       'viewResult',
       'viewReviewNotebook',
       'viewLearnedContent',
@@ -355,6 +357,10 @@
       const aiEl = document.getElementById('viewAiChat');
       if (aiEl) aiEl.classList.remove('hidden');
       R.initAiChatView();
+    } else if (normalizedView === 'grammar') {
+      const grammarEl = document.getElementById('viewGrammar');
+      if (grammarEl) grammarEl.classList.remove('hidden');
+      R.initGrammarView();
     } else if (normalizedView === 'flashcard') {
       document.getElementById('viewFlashcard').classList.remove('hidden');
     } else if (normalizedView === 'quiz') {

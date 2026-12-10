@@ -56,6 +56,10 @@
             <i data-lucide="bot" class="w-5 h-5 shrink-0"></i>
             <span class="sidebar-label truncate">Giao tiếp với AI</span>
           </button>
+          <button onclick="App.navigateTo('grammar'); App.toggleMobileSidebar(false);" data-nav="grammar" data-tooltip="Thẻ học Ngữ pháp" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-amber-50/80 hover:text-amber-700 transition cursor-pointer">
+            <i data-lucide="book-open-check" class="w-5 h-5 shrink-0"></i>
+            <span class="sidebar-label truncate">Thẻ học Ngữ pháp</span>
+          </button>
           <button onclick="App.navigateTo('review'); App.toggleMobileSidebar(false);" data-nav="review" data-tooltip="Sổ tay từ cần ôn" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-rose-50/70 hover:text-rose-700 transition cursor-pointer">
             <i data-lucide="bookmark-check" class="w-5 h-5 shrink-0"></i>
             <span class="sidebar-label truncate">Sổ tay từ cần ôn</span>

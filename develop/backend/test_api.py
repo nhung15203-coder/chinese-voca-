@@ -143,6 +143,18 @@ class TestBackendApi(unittest.TestCase):
             self.assertEqual(status, 200)
             self.assertIn("javascript", ctype)
 
+    def test_grammar_modules_served(self) -> None:
+        for asset in (
+            "/js/templates/grammar-view.js",
+            "/js/features/grammar.js",
+            "/js/data/grammar_hsk1_2.js",
+            "/js/data/grammar_hsk3_4.js",
+            "/js/data/grammar_hsk5_6.js",
+        ):
+            status, ctype, _ = self._get(asset)
+            self.assertEqual(status, 200)
+            self.assertIn("javascript", ctype)
+
 
 if __name__ == "__main__":
     unittest.main()

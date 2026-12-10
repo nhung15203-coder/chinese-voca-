@@ -1,5 +1,5 @@
 {
-  "version": "5.1.1",
-  "releasedAt": "2026-12-05",
-  "notes": "Sửa lỗi cú pháp trong ai-chat-engine.js giúp Giao tiếp AI phản hồi tức thì"
+  "version": "5.2.0",
+  "releasedAt": "2026-12-10",
+  "notes": "Thêm Chế độ 7: Thẻ học Ngữ pháp HSK 1-6 với 90 cấu trúc chuẩn, thẻ lật 3D, phát âm ví dụ và bài tập nhanh"
 }
