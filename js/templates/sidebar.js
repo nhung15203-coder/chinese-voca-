@@ -60,6 +60,10 @@
             <i data-lucide="book-open-check" class="w-5 h-5 shrink-0"></i>
             <span class="sidebar-label truncate">Thẻ học Ngữ pháp</span>
           </button>
+          <button onclick="App.navigateTo('exam'); App.toggleMobileSidebar(false);" data-nav="exam" data-tooltip="Bài thi & Kiểm tra" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-indigo-50/80 hover:text-indigo-700 transition cursor-pointer">
+            <i data-lucide="clipboard-check" class="w-5 h-5 shrink-0"></i>
+            <span class="sidebar-label truncate">Bài thi & Kiểm tra</span>
+          </button>
           <button onclick="App.navigateTo('review'); App.toggleMobileSidebar(false);" data-nav="review" data-tooltip="Sổ tay từ cần ôn" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-rose-50/70 hover:text-rose-700 transition cursor-pointer">
             <i data-lucide="bookmark-check" class="w-5 h-5 shrink-0"></i>
             <span class="sidebar-label truncate">Sổ tay từ cần ôn</span>
@@ -80,6 +84,10 @@
           <button onclick="App.navigateTo('teacher'); App.switchTeacherTab('settings'); App.toggleMobileSidebar(false);" data-nav="teacher-settings" data-tooltip="Cài đặt Đề thi" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 transition cursor-pointer">
             <i data-lucide="sliders-horizontal" class="w-5 h-5 shrink-0"></i>
             <span class="sidebar-label truncate">Cài đặt Đề thi</span>
+          </button>
+          <button onclick="App.navigateTo('teacher'); App.switchTeacherTab('exams'); App.toggleMobileSidebar(false);" data-nav="teacher-exams" data-tooltip="Phát bài thi & Điểm" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 transition cursor-pointer">
+            <i data-lucide="send" class="w-5 h-5 shrink-0"></i>
+            <span class="sidebar-label truncate">Phát bài thi & Điểm</span>
           </button>
           <button onclick="App.navigateTo('teacher'); App.switchTeacherTab('students'); App.toggleMobileSidebar(false);" data-nav="teacher-students" data-tooltip="Học sinh & Tiến độ" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 transition cursor-pointer">
             <i data-lucide="graduation-cap" class="w-5 h-5 shrink-0"></i>
