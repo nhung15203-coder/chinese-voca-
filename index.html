@@ -343,6 +343,26 @@
                 </div>
               </div>
 
+              <!-- Chế độ 7: Thẻ học Ngữ pháp HSK 1-6 -->
+              <div onclick="App.navigateTo('grammar')"
+                class="group bg-gradient-to-br from-amber-50 via-white to-orange-50 rounded-2xl p-5 border border-amber-200 hover:border-amber-400 hover:shadow-lg hover:shadow-amber-100/70 transition-all cursor-pointer flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-amber-600 text-white text-[10px] font-extrabold tracking-wide flex items-center gap-1 shadow-sm">
+                  <i data-lucide="book-open-check" class="w-3 h-3"></i> HSK 1–6
+                </div>
+                <div>
+                  <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-amber-500 to-orange-500 text-white flex items-center justify-center mb-3 group-hover:scale-110 transition shadow-md shadow-amber-200">
+                    <i data-lucide="layers" class="w-5 h-5"></i>
+                  </div>
+                  <span class="text-[11px] font-bold text-amber-700 tracking-wider uppercase">Chế độ 7</span>
+                  <h4 class="text-base font-extrabold text-slate-900 mt-1 mb-1.5 group-hover:text-amber-700 transition">Thẻ học Ngữ pháp</h4>
+                  <p class="text-xs text-slate-600 leading-relaxed">90 cấu trúc ngữ pháp <strong>HSK 1–6</strong> với thẻ lật 3D, ví dụ phát âm và bài tập nhanh.</p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-amber-100 flex items-center justify-between text-xs font-bold text-amber-700">
+                  <span>Học ngữ pháp ngay</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                </div>
+              </div>
+
             </div>
           </div>
 
@@ -903,6 +923,7 @@
 
         <div id="mountTeacherView"></div>
         <div id="mountAiChatView"></div>
+        <div id="mountGrammarView"></div>
       </main>
 
       <!-- ==================== FOOTER ==================== -->
@@ -922,6 +943,7 @@
   <script src="js/templates/sidebar.js"></script>
   <script src="js/templates/dictation-view.js"></script>
   <script src="js/templates/ai-chat-view.js"></script>
+  <script src="js/templates/grammar-view.js"></script>
   <script src="js/templates/teacher-view.js"></script>
   <script src="js/templates/accounts-view.js"></script>
   <script src="js/templates/modals.js"></script>
@@ -949,6 +971,9 @@
   <script src="js/data/hsk6.js"></script>
   <script src="js/data/hsk6_part2.js"></script>
   <script src="js/data/hsk6_part3.js"></script>
+  <script src="js/data/grammar_hsk1_2.js"></script>
+  <script src="js/data/grammar_hsk3_4.js"></script>
+  <script src="js/data/grammar_hsk5_6.js"></script>
   <script src="js/store/import-export.js"></script>
   <script src="js/store/auth-store.js"></script>
   <script src="js/store/data-store.js"></script>
@@ -959,6 +984,7 @@
   <script src="js/features/quiz.js"></script>
   <script src="js/features/dictation.js"></script>
   <script src="js/features/ai-chat.js"></script>
+  <script src="js/features/grammar.js"></script>
   <script src="js/features/learned-history.js"></script>
   <script src="js/features/teacher-vocab.js"></script>
   <script src="js/features/teacher-admin.js"></script>
