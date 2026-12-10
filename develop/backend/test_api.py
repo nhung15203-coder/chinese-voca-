@@ -155,6 +155,41 @@ class TestBackendApi(unittest.TestCase):
             self.assertEqual(status, 200)
             self.assertIn("javascript", ctype)
 
+    def test_exam_modules_and_submit_api(self) -> None:
+        for asset in (
+            "/js/core/exam-generator.js",
+            "/js/store/exam-store.js",
+            "/js/templates/exam-view.js",
+            "/js/templates/teacher-exam-view.js",
+            "/js/features/exam-runner.js",
+            "/js/features/teacher-exam.js",
+        ):
+            status, ctype, _ = self._get(asset)
+            self.assertEqual(status, 200)
+            self.assertIn("javascript", ctype)
+
+        status, res = self._post_json(
+            "/api/exams/submit",
+            {
+                "submission": {
+                    "id": "sub_test_1",
+                    "examId": "EX123",
+                    "examTitle": "Đề mẫu",
+                    "studentId": "stu_1",
+                    "studentName": "An",
+                    "score10": 8.5,
+                    "score100": 85,
+                    "correctCount": 17,
+                    "totalCount": 20,
+                    "durationSec": 120,
+                }
+            },
+        )
+        self.assertEqual(status, 200)
+        self.assertTrue(res["ok"])
+        self.assertEqual(res["submission"]["examId"], "EX123")
+        self._post_json("/api/state/reset", {})
+
 
 if __name__ == "__main__":
     unittest.main()

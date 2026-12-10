@@ -21,6 +21,7 @@
     dictation: 'Nghe chép & Luyện nói',
     'ai-chat': 'Giao tiếp với AI (AI 会话)',
     grammar: 'Thẻ học Ngữ pháp HSK 1–6',
+    exam: 'Phòng Thi & Kiểm tra Tự động',
     'review-notebook': 'Sổ tay từ cần ôn tập',
     review: 'Sổ tay từ cần ôn tập',
     'learned-content': 'Kho nội dung đã học',
@@ -322,6 +323,7 @@
       'viewDictation',
       'viewAiChat',
       'viewGrammar',
+      'viewExam',
       'viewResult',
       'viewReviewNotebook',
       'viewLearnedContent',
@@ -361,6 +363,10 @@
       const grammarEl = document.getElementById('viewGrammar');
       if (grammarEl) grammarEl.classList.remove('hidden');
       R.initGrammarView();
+    } else if (normalizedView === 'exam') {
+      const examEl = document.getElementById('viewExam');
+      if (examEl) examEl.classList.remove('hidden');
+      R.initExamView();
     } else if (normalizedView === 'flashcard') {
       document.getElementById('viewFlashcard').classList.remove('hidden');
     } else if (normalizedView === 'quiz') {

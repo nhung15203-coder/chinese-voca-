@@ -59,6 +59,10 @@ const App = (function (root) {
       R.applyRoleUI('student');
       R.navigateTo('dashboard');
     }
+
+    if (typeof R.checkUrlForExamToken === 'function') {
+      R.checkUrlForExamToken();
+    }
   }
 
 

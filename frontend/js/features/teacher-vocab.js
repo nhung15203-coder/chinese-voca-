@@ -25,7 +25,7 @@
   }
 
   function switchTeacherTab(tabName) {
-    const tabs = ['vocab', 'settings', 'students', 'accounts', 'backup'];
+    const tabs = ['vocab', 'settings', 'exams', 'students', 'accounts', 'backup'];
     tabs.forEach(t => {
       const viewEl = document.getElementById('teacherSubView' + t.charAt(0).toUpperCase() + t.slice(1));
       const btnEl = document.getElementById('teacherTab' + t.charAt(0).toUpperCase() + t.slice(1));
@@ -49,6 +49,7 @@
     const tabTitles = {
       vocab: 'Quản lý Từ vựng',
       settings: 'Cài đặt Đề thi',
+      exams: 'Phát bài thi & Bảng điểm',
       students: 'Học sinh & Tiến độ',
       accounts: 'Tài khoản & Mật khẩu',
       backup: 'Sao lưu & Phục hồi'
@@ -66,6 +67,8 @@
 
     if (tabName === 'accounts' && R.renderAccountsTab) {
       R.renderAccountsTab();
+    } else if (tabName === 'exams' && R.renderTeacherExamsTab) {
+      R.renderTeacherExamsTab();
     } else if (tabName === 'students') {
       R.renderTeacherStudents();
     }

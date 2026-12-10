@@ -157,4 +157,14 @@ def handle_api_post(path: str, body_bytes: bytes, db: JsonDatabase) -> Tuple[int
             res["state"] = db.set_state(res["state"])
         return status, res
 
+    if path == "/api/exams/submit":
+        state = _get_or_init_state(db)
+        sub = payload.get("submission") if isinstance(payload, dict) else None
+        if not isinstance(sub, dict) or not sub.get("examId"):
+            return 400, {"ok": False, "error": "Invalid exam submission payload"}
+        submissions = state.setdefault("examSubmissions", [])
+        submissions.insert(0, sub)
+        saved = db.set_state(state)
+        return 200, {"ok": True, "submission": sub, "totalSubmissions": len(saved.get("examSubmissions", []))}
+
     return 404, {"ok": False, "error": f"API endpoint not found: {path}"}
